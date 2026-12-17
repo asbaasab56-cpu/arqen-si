@@ -269,8 +269,8 @@
           buy.href = course.checkout;
           buy.target = "_blank";
           buy.rel = "noopener noreferrer";
-          buy.textContent = "اشترِ عبر Gumroad";
-          buy.setAttribute("aria-label", "اشترِ " + course.name + " عبر Gumroad");
+          buy.textContent = "اشترِ عبر Ko-fi";
+          buy.setAttribute("aria-label", "اشترِ " + course.name + " عبر Ko-fi");
           controls.appendChild(buy);
         }
 
@@ -631,7 +631,7 @@
       if (course.checkout) {
         quizBuyBtn.href = course.checkout;
         quizBuyBtn.hidden = false;
-        quizBuyBtn.setAttribute("aria-label", "اشترِ " + course.name + " عبر Gumroad");
+        quizBuyBtn.setAttribute("aria-label", "اشترِ " + course.name + " عبر Ko-fi");
       } else {
         quizBuyBtn.hidden = true;
       }
@@ -953,13 +953,10 @@
       submitBtn.textContent = "جارٍ إرسال الطلب…";
     }
 
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: data.toString()
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error("Request failed: " + res.status);
+    var mailBody = "Name: " + (data.get("name")||"") + "\nEmail: " + (data.get("email")||"") + "\nPhone: " + (data.get("phone")||"") + "\nCourses: " + chosen.join(", ") + "\nTotal: " + totalText + "\nNotes: " + (data.get("notes")||"");
+    window.location.href = "mailto:support@arqen.si?subject=" + encodeURIComponent("Arqen enrollment request") + "&body=" + encodeURIComponent(mailBody);
+    Promise.resolve()
+      .then(function () {
         if (successCourses) successCourses.textContent = chosen.join("، ");
         if (successTotal) successTotal.textContent = totalText;
         form.hidden = true;
