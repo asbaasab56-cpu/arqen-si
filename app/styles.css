@@ -214,3 +214,9 @@ html[data-theme="dark"] .plan .price{color:var(--orange)}
   .hero{flex-direction:column;text-align:center}
   .msg{max-width:94%}
 }
+.btn.google{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1.5px solid var(--border)}
+.btn.google:hover{background:#f7f7f7}
+html[data-theme="dark"] .btn.google{background:#fff;color:#1f1f1f}
+.g-logo{width:22px;height:22px;flex:none}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0 2px;color:var(--muted,#666);font-size:.9rem}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--border)}

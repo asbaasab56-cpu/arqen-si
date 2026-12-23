@@ -320,6 +320,47 @@ async function handleAuth(e) {
     btn.textContent = authMode === "login" ? "تسجيل الدخول" : "إنشاء الحساب";
   }
 }
+/* تسجيل الدخول بـGoogle عبر Supabase Auth OAuth */
+function signInWithGoogle() {
+  if (!CLOUD) return authError("تسجيل الدخول بـGoogle غير متاح حاليًا. استعمل البريد الإلكتروني أو تابع كزائر.");
+  const btn = $("#google-btn");
+  btn.disabled = true;
+  btn.querySelector("span").textContent = "جارٍ التحويل إلى Google…";
+  const redirectTo = "https://arqen.si/app/";
+  location.assign(SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(redirectTo));
+}
+/* معالجة عودة OAuth: Supabase يعيد الجلسة في جزء الرابط (#access_token=...) */
+async function handleOAuthReturn() {
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+  const errDesc = hash.get("error_description") || hash.get("error");
+  const access = hash.get("access_token");
+  if (!errDesc && !access) return false;
+  history.replaceState(null, "", location.pathname + location.search);
+  if (errDesc) {
+    authError(/access_denied|cancel/i.test(errDesc)
+      ? "أُلغي تسجيل الدخول بـGoogle. يمكنك المحاولة مجددًا أو استعمال البريد الإلكتروني."
+      : "تعذّر تسجيل الدخول بـGoogle. حاول مجددًا أو استعمل البريد الإلكتروني.");
+    return false;
+  }
+  try {
+    session = {
+      access_token: access,
+      refresh_token: hash.get("refresh_token") || "",
+      expires_in: Number(hash.get("expires_in") || 3600),
+      token_type: hash.get("token_type") || "bearer"
+    };
+    const u = await sbFetch("/auth/v1/user");
+    const meta = u.user_metadata || {};
+    user = { id: u.id, email: u.email || "", name: meta.full_name || meta.name || (u.email || "").split("@")[0], mode: "cloud" };
+    store.set("arqen-session", session);
+    store.set("arqen-user", user);
+    return true;
+  } catch {
+    session = null;
+    authError("تعذّر إتمام تسجيل الدخول بـGoogle. تحقّق من الاتصال وحاول مجددًا.");
+    return false;
+  }
+}
 function friendlyAuthError(err) {
   const m = String(err && err.message || err);
   if (/invalid login credentials/i.test(m)) return "البريد أو كلمة المرور غير صحيحة.";
@@ -1001,6 +1042,7 @@ function init() {
   $("#tab-login").onclick = () => setAuthMode("login");
   $("#tab-signup").onclick = () => setAuthMode("signup");
   $("#auth-form").onsubmit = handleAuth;
+  $("#google-btn").onclick = signInWithGoogle;
   $("#toggle-pass").onclick = () => {
     const p = $("#auth-password");
     const showIt = p.type === "password";
@@ -1034,10 +1076,11 @@ function init() {
   if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
     navigator.serviceWorker.register("sw.js").catch(() => { /* يعمل دون تثبيت */ });
 
-  // استعادة الجلسة
+  // عودة OAuth من Google أولًا، ثم استعادة الجلسة المحفوظة
   user = store.get("arqen-user", null);
   session = store.get("arqen-session", null);
   loadLessons().then(async () => {
+    await handleOAuthReturn();
     if (user) await enterApp();
   });
 }
