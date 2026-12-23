@@ -1,597 +1,1794 @@
 {
- "version": 2,
- "lessons": {
   "nl": [
-   {
-    "id": "nl-a1-01-greetings",
-    "title": "التحيات",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "nl-a1-01-greetings-1",
-      "text": "Hallo",
-      "pron": "هالو",
-      "meaning": "مرحبًا"
-     },
-     {
-      "id": "nl-a1-01-greetings-2",
-      "text": "Goedemorgen",
-      "pron": "خوده مورخن",
-      "meaning": "صباح الخير"
-     },
-     {
-      "id": "nl-a1-01-greetings-3",
-      "text": "Goedenavond",
-      "pron": "خودنافنت",
-      "meaning": "مساء الخير"
-     },
-     {
-      "id": "nl-a1-01-greetings-4",
-      "text": "Hoe gaat het? — Goed, dank je.",
-      "pron": "هو خات هيت؟ خود، دانك يه",
-      "meaning": "كيف حالك؟ — بخير، شكرًا."
-     },
-     {
-      "id": "nl-a1-01-greetings-5",
-      "text": "Dank je wel",
-      "pron": "دانك يه ڤيل",
-      "meaning": "شكرًا جزيلًا لك"
-     },
-     {
-      "id": "nl-a1-01-greetings-6",
-      "text": "Alsjeblieft",
-      "pron": "ألشيبليفت",
-      "meaning": "من فضلك / تفضّل"
-     },
-     {
-      "id": "nl-a1-01-greetings-7",
-      "text": "Tot ziens",
-      "pron": "توت زينس",
-      "meaning": "إلى اللقاء"
-     }
-    ]
-   },
-   {
-    "id": "nl-a1-02-introducing-yourself",
-    "title": "التعريف بالنفس",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "nl-a1-02-introducing-yourself-1",
-      "text": "Hallo, ik heet Karim.",
-      "pron": "هالو، إك هيت كريم",
-      "meaning": "مرحبًا، اسمي كريم."
-     },
-     {
-      "id": "nl-a1-02-introducing-yourself-2",
-      "text": "Hoe heet jij?",
-      "pron": "هو هيت ياي؟",
-      "meaning": "ما اسمك؟"
-     },
-     {
-      "id": "nl-a1-02-introducing-yourself-3",
-      "text": "Waar kom je vandaan?",
-      "pron": "ڤار كوم يه ڤاندان؟",
-      "meaning": "من أين أنت؟"
-     },
-     {
-      "id": "nl-a1-02-introducing-yourself-4",
-      "text": "Ik kom uit Tunesië.",
-      "pron": "إك كوم آوت تونيزيي",
-      "meaning": "أنا من تونس."
-     },
-     {
-      "id": "nl-a1-02-introducing-yourself-5",
-      "text": "Ik woon in Nederland.",
-      "pron": "إك ڤون إن نيدرلاند",
-      "meaning": "أعيش في هولندا."
-     },
-     {
-      "id": "nl-a1-02-introducing-yourself-6",
-      "text": "Aangenaam!",
-      "pron": "آنخينام",
-      "meaning": "تشرّفت بمعرفتك!"
-     },
-     {
-      "id": "nl-a1-02-introducing-yourself-7",
-      "text": "Ik begrijp het niet.",
-      "pron": "إك بيخرايب هيت نيت",
-      "meaning": "لا أفهم."
-     }
-    ]
-   },
-   {
-    "id": "nl-a1-03-city-directions",
-    "title": "في المدينة والاتجاهات",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "nl-a1-03-city-directions-1",
-      "text": "Waar is het station?",
-      "pron": "ڤار إس هيت ستاشون؟",
-      "meaning": "أين المحطة؟"
-     },
-     {
-      "id": "nl-a1-03-city-directions-2",
-      "text": "Hoe kom ik bij het centrum?",
-      "pron": "هو كوم إك باي هيت سينتروم؟",
-      "meaning": "كيف أصل إلى وسط المدينة؟"
-     },
-     {
-      "id": "nl-a1-03-city-directions-3",
-      "text": "Is het ver? — Nee, vijf minuten lopen.",
-      "pron": "إس هيت ڤير؟ ني، ڤايف مينوتن لوبن",
-      "meaning": "هل هو بعيد؟ — لا، خمس دقائق مشيًا."
-     },
-     {
-      "id": "nl-a1-03-city-directions-4",
-      "text": "links / rechts",
-      "pron": "لينكس / ريختس",
-      "meaning": "يسار / يمين"
-     },
-     {
-      "id": "nl-a1-03-city-directions-5",
-      "text": "rechtdoor",
-      "pron": "ريختدور",
-      "meaning": "إلى الأمام مباشرة"
-     },
-     {
-      "id": "nl-a1-03-city-directions-6",
-      "text": "De trein heeft vertraging.",
-      "pron": "ده تراين هيفت ڤيرتراخينغ",
-      "meaning": "القطار متأخر."
-     },
-     {
-      "id": "nl-a1-03-city-directions-7",
-      "text": "Van welk perron vertrekt de trein?",
-      "pron": "ڤان ڤيلك بيرون ڤيرتريكت ده تراين؟",
-      "meaning": "من أي رصيف يغادر القطار؟"
-     }
-    ]
-   },
-   {
-    "id": "nl-a1-04-shop-food",
-    "title": "في المتجر والطعام",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "nl-a1-04-shop-food-1",
-      "text": "Hoeveel kost een kilo tomaten?",
-      "pron": "هوڤيل كوست إن كيلو توماتن؟",
-      "meaning": "كم ثمن كيلوغرام الطماطم؟"
-     },
-     {
-      "id": "nl-a1-04-shop-food-2",
-      "text": "Ik wil graag een brood.",
-      "pron": "إك ڤيل خراخ إن بروت",
-      "meaning": "أريد خبزًا من فضلك."
-     },
-     {
-      "id": "nl-a1-04-shop-food-3",
-      "text": "Heeft u ook eieren?",
-      "pron": "هيفت أو أوك آيرن؟",
-      "meaning": "هل لديك بيض أيضًا؟"
-     },
-     {
-      "id": "nl-a1-04-shop-food-4",
-      "text": "Dat is te duur.",
-      "pron": "دات إس ته دور",
-      "meaning": "هذا غالٍ جدًا."
-     },
-     {
-      "id": "nl-a1-04-shop-food-5",
-      "text": "Mag ik pinnen?",
-      "pron": "ماخ إك بينّن؟",
-      "meaning": "هل يمكنني الدفع بالبطاقة؟"
-     },
-     {
-      "id": "nl-a1-04-shop-food-6",
-      "text": "Ik neem de kip met rijst.",
-      "pron": "إك نيم ده كيب ميت رايست",
-      "meaning": "آخذ الدجاج مع الأرز."
-     },
-     {
-      "id": "nl-a1-04-shop-food-7",
-      "text": "Mag ik de rekening?",
-      "pron": "ماخ إك ده ريكننغ؟",
-      "meaning": "هل يمكنني الحصول على الفاتورة؟"
-     }
-    ]
-   },
-   {
-    "id": "nl-a1-05-work-appointments",
-    "title": "العمل والمواعيد",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "nl-a1-05-work-appointments-1",
-      "text": "Ik zoek werk.",
-      "pron": "إك زوك ڤيرك",
-      "meaning": "أبحث عن عمل."
-     },
-     {
-      "id": "nl-a1-05-work-appointments-2",
-      "text": "Ik werk in een winkel.",
-      "pron": "إك ڤيرك إن إن ڤينكل",
-      "meaning": "أعمل في متجر."
-     },
-     {
-      "id": "nl-a1-05-work-appointments-3",
-      "text": "Ik heb ervaring als kok.",
-      "pron": "إك هيب إرفارنغ ألس كوك",
-      "meaning": "لديّ خبرة طبّاخًا."
-     },
-     {
-      "id": "nl-a1-05-work-appointments-4",
-      "text": "Wanneer kan ik beginnen?",
-      "pron": "ڤانير كان إك بيخينّن؟",
-      "meaning": "متى يمكنني أن أبدأ؟"
-     },
-     {
-      "id": "nl-a1-05-work-appointments-5",
-      "text": "Ik heb een afspraak om tien uur.",
-      "pron": "إك هيب إن آفسبراك أوم تين أور",
-      "meaning": "لديّ موعد في الساعة العاشرة."
-     },
-     {
-      "id": "nl-a1-05-work-appointments-6",
-      "text": "Hoe laat is het?",
-      "pron": "هو لات إس هيت؟",
-      "meaning": "كم الساعة؟"
-     },
-     {
-      "id": "nl-a1-05-work-appointments-7",
-      "text": "Morgen om tien uur.",
-      "pron": "مورخن أوم تين أور",
-      "meaning": "غدًا في الساعة العاشرة."
-     }
-    ]
-   },
-   {
-    "id": "nl-a1-06-emergency-health",
-    "title": "الطوارئ والصحة",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "nl-a1-06-emergency-health-1",
-      "text": "Ik wil een afspraak maken bij de huisarts.",
-      "pron": "إك ڤيل إن آفسبراك ماكن باي ده هاوسارتس",
-      "meaning": "أريد حجز موعد عند طبيب الأسرة."
-     },
-     {
-      "id": "nl-a1-06-emergency-health-2",
-      "text": "Ik ben ziek. Ik heb koorts.",
-      "pron": "إك بين زيك. إك هيب كورتس",
-      "meaning": "أنا مريض. لديّ حمّى."
-     },
-     {
-      "id": "nl-a1-06-emergency-health-3",
-      "text": "Ik heb pijn in mijn rug.",
-      "pron": "إك هيب باين إن ماين روخ",
-      "meaning": "لديّ ألم في ظهري."
-     },
-     {
-      "id": "nl-a1-06-emergency-health-4",
-      "text": "Sinds wanneer? — Sinds gisteren.",
-      "pron": "سيندس ڤانير؟ سيندس خيسترن",
-      "meaning": "منذ متى؟ — منذ أمس."
-     },
-     {
-      "id": "nl-a1-06-emergency-health-5",
-      "text": "Beterschap!",
-      "pron": "بيترشاب",
-      "meaning": "أتمنى لك الشفاء العاجل!"
-     },
-     {
-      "id": "nl-a1-06-emergency-health-6",
-      "text": "Bel 112! Er is een ongeluk gebeurd.",
-      "pron": "بيل إين إين تفاي! إر إس إن أونخلوك خبورت",
-      "meaning": "اتصل برقم الطوارئ 112! وقع حادث."
-     },
-     {
-      "id": "nl-a1-06-emergency-health-7",
-      "text": "Ik heb hulp nodig.",
-      "pron": "إك هيب هولب نودخ",
-      "meaning": "أحتاج إلى مساعدة."
-     }
-    ]
-   }
+    {
+      "id": "nl-a1-01-greetings",
+      "title_ar": "التحيات",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Hallo",
+          "pron_ar": "هالو",
+          "meaning_ar": "مرحبًا"
+        },
+        {
+          "phrase": "Goedemorgen",
+          "pron_ar": "خوده مورخن",
+          "meaning_ar": "صباح الخير"
+        },
+        {
+          "phrase": "Goedenavond",
+          "pron_ar": "خودنافنت",
+          "meaning_ar": "مساء الخير"
+        },
+        {
+          "phrase": "Hoe gaat het? — Goed, dank je.",
+          "pron_ar": "هو خات هيت؟ خود، دانك يه",
+          "meaning_ar": "كيف حالك؟ — بخير، شكرًا."
+        },
+        {
+          "phrase": "Dank je wel",
+          "pron_ar": "دانك يه ڤيل",
+          "meaning_ar": "شكرًا جزيلًا لك"
+        },
+        {
+          "phrase": "Alsjeblieft",
+          "pron_ar": "ألشيبليفت",
+          "meaning_ar": "من فضلك / تفضّل"
+        },
+        {
+          "phrase": "Tot ziens",
+          "pron_ar": "توت زينس",
+          "meaning_ar": "إلى اللقاء"
+        }
+      ],
+      "objectives_ar": [
+        "أن تحيّي وتودّع في أوقات مختلفة من اليوم",
+        "أن تسأل عن الحال وتردّ باختصار",
+        "أن تشكر وتطلب بأدب"
+      ],
+      "exercises": [
+        {
+          "id": "nl-a1-01-greetings-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Goedemorgen»؟",
+          "options": [
+            "صباح الخير",
+            "كيف حالك؟ — بخير، شكرًا.",
+            "من فضلك / تفضّل",
+            "إلى اللقاء"
+          ],
+          "answer_index": 0,
+          "explanation_ar": "«Goedemorgen» تعني: صباح الخير (النطق التقريبي: خوده مورخن)."
+        },
+        {
+          "id": "nl-a1-01-greetings-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالهولندية: «كيف حالك؟ — بخير، شكرًا.»؟",
+          "options": [
+            "Alsjeblieft",
+            "Hoe gaat het? — Goed, dank je.",
+            "Hallo",
+            "Goedenavond"
+          ],
+          "answer_index": 1,
+          "explanation_ar": "«Hoe gaat het? — Goed, dank je.» تعني: كيف حالك؟ — بخير، شكرًا. (النطق التقريبي: هو خات هيت؟ خود، دانك يه)."
+        },
+        {
+          "id": "nl-a1-01-greetings-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "___ morgen! Ik ben Karim.",
+          "options": [
+            "Goeden",
+            "Tot",
+            "Dank",
+            "Goede"
+          ],
+          "answer_index": 3,
+          "answer": "Goede",
+          "explanation_ar": "تحية الصباح تبدأ بـ Goede."
+        },
+        {
+          "id": "nl-a1-01-greetings-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Tot ___!",
+          "options": [
+            "morgen",
+            "wel",
+            "ziens",
+            "het"
+          ],
+          "answer_index": 2,
+          "answer": "ziens",
+          "explanation_ar": "عبارة الوداع: Tot ziens."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "nl-a1-01-greetings-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Hallo»؟",
+            "options": [
+              "مرحبًا",
+              "صباح الخير",
+              "كيف حالك؟ — بخير، شكرًا.",
+              "من فضلك / تفضّل"
+            ],
+            "answer_index": 0,
+            "explanation_ar": "«Hallo» تعني: مرحبًا."
+          },
+          {
+            "id": "nl-a1-01-greetings-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالهولندية: «مساء الخير»؟",
+            "options": [
+              "Hoe gaat het? — Goed, dank je.",
+              "Alsjeblieft",
+              "Hallo",
+              "Goedenavond"
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Goedenavond» تعني: مساء الخير."
+          },
+          {
+            "id": "nl-a1-01-greetings-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Alsjeblieft»؟",
+            "options": [
+              "إلى اللقاء",
+              "صباح الخير",
+              "كيف حالك؟ — بخير، شكرًا.",
+              "من فضلك / تفضّل"
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Alsjeblieft» تعني: من فضلك / تفضّل."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nl-a1-02-introducing-yourself",
+      "title_ar": "التعريف بالنفس",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Hallo, ik heet Karim.",
+          "pron_ar": "هالو، إك هيت كريم",
+          "meaning_ar": "مرحبًا، اسمي كريم."
+        },
+        {
+          "phrase": "Hoe heet jij?",
+          "pron_ar": "هو هيت ياي؟",
+          "meaning_ar": "ما اسمك؟"
+        },
+        {
+          "phrase": "Waar kom je vandaan?",
+          "pron_ar": "ڤار كوم يه ڤاندان؟",
+          "meaning_ar": "من أين أنت؟"
+        },
+        {
+          "phrase": "Ik kom uit Tunesië.",
+          "pron_ar": "إك كوم آوت تونيزيي",
+          "meaning_ar": "أنا من تونس."
+        },
+        {
+          "phrase": "Ik woon in Nederland.",
+          "pron_ar": "إك ڤون إن نيدرلاند",
+          "meaning_ar": "أعيش في هولندا."
+        },
+        {
+          "phrase": "Aangenaam!",
+          "pron_ar": "آنخينام",
+          "meaning_ar": "تشرّفت بمعرفتك!"
+        },
+        {
+          "phrase": "Ik begrijp het niet.",
+          "pron_ar": "إك بيخرايب هيت نيت",
+          "meaning_ar": "لا أفهم."
+        }
+      ],
+      "objectives_ar": [
+        "أن تعرّف باسمك وتسأل عن اسم غيرك",
+        "أن تقول من أين أنت وأين تسكن",
+        "أن تقول إنك لا تفهم"
+      ],
+      "exercises": [
+        {
+          "id": "nl-a1-02-introducing-yourself-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Hoe heet jij?»؟",
+          "options": [
+            "ما اسمك؟",
+            "أنا من تونس.",
+            "تشرّفت بمعرفتك!",
+            "لا أفهم."
+          ],
+          "answer_index": 0,
+          "explanation_ar": "«Hoe heet jij?» تعني: ما اسمك؟ (النطق التقريبي: هو هيت ياي؟)."
+        },
+        {
+          "id": "nl-a1-02-introducing-yourself-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالهولندية: «أنا من تونس.»؟",
+          "options": [
+            "Aangenaam!",
+            "Hallo, ik heet Karim.",
+            "Ik kom uit Tunesië.",
+            "Waar kom je vandaan?"
+          ],
+          "answer_index": 2,
+          "explanation_ar": "«Ik kom uit Tunesië.» تعني: أنا من تونس. (النطق التقريبي: إك كوم آوت تونيزيي)."
+        },
+        {
+          "id": "nl-a1-02-introducing-yourself-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Hallo, ik ___ Karim.",
+          "options": [
+            "heet",
+            "woon",
+            "kom",
+            "begrijp"
+          ],
+          "answer_index": 0,
+          "answer": "heet",
+          "explanation_ar": "فعل الاسم: heten."
+        },
+        {
+          "id": "nl-a1-02-introducing-yourself-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Ik woon ___ Nederland.",
+          "options": [
+            "uit",
+            "bij",
+            "in",
+            "om"
+          ],
+          "answer_index": 2,
+          "answer": "in",
+          "explanation_ar": "السكن في بلد: in."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "nl-a1-02-introducing-yourself-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Hallo, ik heet Karim.»؟",
+            "options": [
+              "ما اسمك؟",
+              "أنا من تونس.",
+              "تشرّفت بمعرفتك!",
+              "مرحبًا، اسمي كريم."
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Hallo, ik heet Karim.» تعني: مرحبًا، اسمي كريم.."
+          },
+          {
+            "id": "nl-a1-02-introducing-yourself-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالهولندية: «من أين أنت؟»؟",
+            "options": [
+              "Ik kom uit Tunesië.",
+              "Waar kom je vandaan?",
+              "Aangenaam!",
+              "Hallo, ik heet Karim."
+            ],
+            "answer_index": 1,
+            "explanation_ar": "«Waar kom je vandaan?» تعني: من أين أنت؟."
+          },
+          {
+            "id": "nl-a1-02-introducing-yourself-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Aangenaam!»؟",
+            "options": [
+              "لا أفهم.",
+              "ما اسمك؟",
+              "أنا من تونس.",
+              "تشرّفت بمعرفتك!"
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Aangenaam!» تعني: تشرّفت بمعرفتك!."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nl-a1-03-city-directions",
+      "title_ar": "في المدينة والاتجاهات",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Waar is het station?",
+          "pron_ar": "ڤار إس هيت ستاشون؟",
+          "meaning_ar": "أين المحطة؟"
+        },
+        {
+          "phrase": "Hoe kom ik bij het centrum?",
+          "pron_ar": "هو كوم إك باي هيت سينتروم؟",
+          "meaning_ar": "كيف أصل إلى وسط المدينة؟"
+        },
+        {
+          "phrase": "Is het ver? — Nee, vijf minuten lopen.",
+          "pron_ar": "إس هيت ڤير؟ ني، ڤايف مينوتن لوبن",
+          "meaning_ar": "هل هو بعيد؟ — لا، خمس دقائق مشيًا."
+        },
+        {
+          "phrase": "links / rechts",
+          "pron_ar": "لينكس / ريختس",
+          "meaning_ar": "يسار / يمين"
+        },
+        {
+          "phrase": "rechtdoor",
+          "pron_ar": "ريختدور",
+          "meaning_ar": "إلى الأمام مباشرة"
+        },
+        {
+          "phrase": "De trein heeft vertraging.",
+          "pron_ar": "ده تراين هيفت ڤيرتراخينغ",
+          "meaning_ar": "القطار متأخر."
+        },
+        {
+          "phrase": "Van welk perron vertrekt de trein?",
+          "pron_ar": "ڤان ڤيلك بيرون ڤيرتريكت ده تراين؟",
+          "meaning_ar": "من أي رصيف يغادر القطار؟"
+        }
+      ],
+      "objectives_ar": [
+        "أن تسأل عن مكان المحطة ووسط المدينة",
+        "أن تفهم الاتجاهات الأساسية: يسار، يمين، إلى الأمام",
+        "أن تسأل عن رصيف القطار وتفهم تأخّره"
+      ],
+      "exercises": [
+        {
+          "id": "nl-a1-03-city-directions-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Hoe kom ik bij het centrum?»؟",
+          "options": [
+            "يسار / يمين",
+            "كيف أصل إلى وسط المدينة؟",
+            "القطار متأخر.",
+            "من أي رصيف يغادر القطار؟"
+          ],
+          "answer_index": 1,
+          "explanation_ar": "«Hoe kom ik bij het centrum?» تعني: كيف أصل إلى وسط المدينة؟ (النطق التقريبي: هو كوم إك باي هيت سينتروم؟)."
+        },
+        {
+          "id": "nl-a1-03-city-directions-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالهولندية: «يسار / يمين»؟",
+          "options": [
+            "De trein heeft vertraging.",
+            "Waar is het station?",
+            "links / rechts",
+            "Is het ver? — Nee, vijf minuten lopen."
+          ],
+          "answer_index": 2,
+          "explanation_ar": "«links / rechts» تعني: يسار / يمين (النطق التقريبي: لينكس / ريختس)."
+        },
+        {
+          "id": "nl-a1-03-city-directions-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Waar is het ___?",
+          "options": [
+            "centrum",
+            "perron",
+            "trein",
+            "station"
+          ],
+          "answer_index": 3,
+          "answer": "station",
+          "explanation_ar": "مكان القطار هو المحطة."
+        },
+        {
+          "id": "nl-a1-03-city-directions-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Ga hier ___ en dan rechts.",
+          "options": [
+            "ver",
+            "laat",
+            "duur",
+            "links"
+          ],
+          "answer_index": 3,
+          "answer": "links",
+          "explanation_ar": "يسار بالهولندية: links."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "nl-a1-03-city-directions-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Waar is het station?»؟",
+            "options": [
+              "كيف أصل إلى وسط المدينة؟",
+              "أين المحطة؟",
+              "يسار / يمين",
+              "القطار متأخر."
+            ],
+            "answer_index": 1,
+            "explanation_ar": "«Waar is het station?» تعني: أين المحطة؟."
+          },
+          {
+            "id": "nl-a1-03-city-directions-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالهولندية: «هل هو بعيد؟ — لا، خمس دقائق مشيًا.»؟",
+            "options": [
+              "links / rechts",
+              "De trein heeft vertraging.",
+              "Waar is het station?",
+              "Is het ver? — Nee, vijf minuten lopen."
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Is het ver? — Nee, vijf minuten lopen.» تعني: هل هو بعيد؟ — لا، خمس دقائق مشيًا.."
+          },
+          {
+            "id": "nl-a1-03-city-directions-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «De trein heeft vertraging.»؟",
+            "options": [
+              "من أي رصيف يغادر القطار؟",
+              "كيف أصل إلى وسط المدينة؟",
+              "يسار / يمين",
+              "القطار متأخر."
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«De trein heeft vertraging.» تعني: القطار متأخر.."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nl-a1-04-shop-food",
+      "title_ar": "في المتجر والطعام",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Hoeveel kost een kilo tomaten?",
+          "pron_ar": "هوڤيل كوست إن كيلو توماتن؟",
+          "meaning_ar": "كم ثمن كيلوغرام الطماطم؟"
+        },
+        {
+          "phrase": "Ik wil graag een brood.",
+          "pron_ar": "إك ڤيل خراخ إن بروت",
+          "meaning_ar": "أريد خبزًا من فضلك."
+        },
+        {
+          "phrase": "Heeft u ook eieren?",
+          "pron_ar": "هيفت أو أوك آيرن؟",
+          "meaning_ar": "هل لديك بيض أيضًا؟"
+        },
+        {
+          "phrase": "Dat is te duur.",
+          "pron_ar": "دات إس ته دور",
+          "meaning_ar": "هذا غالٍ جدًا."
+        },
+        {
+          "phrase": "Mag ik pinnen?",
+          "pron_ar": "ماخ إك بينّن؟",
+          "meaning_ar": "هل يمكنني الدفع بالبطاقة؟"
+        },
+        {
+          "phrase": "Ik neem de kip met rijst.",
+          "pron_ar": "إك نيم ده كيب ميت رايست",
+          "meaning_ar": "آخذ الدجاج مع الأرز."
+        },
+        {
+          "phrase": "Mag ik de rekening?",
+          "pron_ar": "ماخ إك ده ريكننغ؟",
+          "meaning_ar": "هل يمكنني الحصول على الفاتورة؟"
+        }
+      ],
+      "objectives_ar": [
+        "أن تسأل عن الثمن وتطلب الطعام",
+        "أن تقول إن شيئًا غالٍ جدًا",
+        "أن تدفع بالبطاقة وتطلب الفاتورة"
+      ],
+      "exercises": [
+        {
+          "id": "nl-a1-04-shop-food-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Ik wil graag een brood.»؟",
+          "options": [
+            "هذا غالٍ جدًا.",
+            "أريد خبزًا من فضلك.",
+            "آخذ الدجاج مع الأرز.",
+            "هل يمكنني الحصول على الفاتورة؟"
+          ],
+          "answer_index": 1,
+          "explanation_ar": "«Ik wil graag een brood.» تعني: أريد خبزًا من فضلك. (النطق التقريبي: إك ڤيل خراخ إن بروت)."
+        },
+        {
+          "id": "nl-a1-04-shop-food-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالهولندية: «هذا غالٍ جدًا.»؟",
+          "options": [
+            "Ik neem de kip met rijst.",
+            "Hoeveel kost een kilo tomaten?",
+            "Heeft u ook eieren?",
+            "Dat is te duur."
+          ],
+          "answer_index": 3,
+          "explanation_ar": "«Dat is te duur.» تعني: هذا غالٍ جدًا. (النطق التقريبي: دات إس ته دور)."
+        },
+        {
+          "id": "nl-a1-04-shop-food-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Hoeveel ___ een kilo tomaten?",
+          "options": [
+            "wil",
+            "neem",
+            "kost",
+            "heeft"
+          ],
+          "answer_index": 2,
+          "answer": "kost",
+          "explanation_ar": "السؤال عن الثمن بفعل kosten."
+        },
+        {
+          "id": "nl-a1-04-shop-food-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Mag ik ___? Ik heb geen contant geld.",
+          "options": [
+            "beginnen",
+            "begrijp",
+            "pinnen",
+            "zoeken"
+          ],
+          "answer_index": 2,
+          "answer": "pinnen",
+          "explanation_ar": "الدفع بالبطاقة: pinnen."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "nl-a1-04-shop-food-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Hoeveel kost een kilo tomaten?»؟",
+            "options": [
+              "أريد خبزًا من فضلك.",
+              "كم ثمن كيلوغرام الطماطم؟",
+              "هذا غالٍ جدًا.",
+              "آخذ الدجاج مع الأرز."
+            ],
+            "answer_index": 1,
+            "explanation_ar": "«Hoeveel kost een kilo tomaten?» تعني: كم ثمن كيلوغرام الطماطم؟."
+          },
+          {
+            "id": "nl-a1-04-shop-food-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالهولندية: «هل لديك بيض أيضًا؟»؟",
+            "options": [
+              "Heeft u ook eieren?",
+              "Dat is te duur.",
+              "Ik neem de kip met rijst.",
+              "Hoeveel kost een kilo tomaten?"
+            ],
+            "answer_index": 0,
+            "explanation_ar": "«Heeft u ook eieren?» تعني: هل لديك بيض أيضًا؟."
+          },
+          {
+            "id": "nl-a1-04-shop-food-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Ik neem de kip met rijst.»؟",
+            "options": [
+              "هل يمكنني الحصول على الفاتورة؟",
+              "أريد خبزًا من فضلك.",
+              "هذا غالٍ جدًا.",
+              "آخذ الدجاج مع الأرز."
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Ik neem de kip met rijst.» تعني: آخذ الدجاج مع الأرز.."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nl-a1-05-work-appointments",
+      "title_ar": "العمل والمواعيد",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Ik zoek werk.",
+          "pron_ar": "إك زوك ڤيرك",
+          "meaning_ar": "أبحث عن عمل."
+        },
+        {
+          "phrase": "Ik werk in een winkel.",
+          "pron_ar": "إك ڤيرك إن إن ڤينكل",
+          "meaning_ar": "أعمل في متجر."
+        },
+        {
+          "phrase": "Ik heb ervaring als kok.",
+          "pron_ar": "إك هيب إرفارنغ ألس كوك",
+          "meaning_ar": "لديّ خبرة طبّاخًا."
+        },
+        {
+          "phrase": "Wanneer kan ik beginnen?",
+          "pron_ar": "ڤانير كان إك بيخينّن؟",
+          "meaning_ar": "متى يمكنني أن أبدأ؟"
+        },
+        {
+          "phrase": "Ik heb een afspraak om tien uur.",
+          "pron_ar": "إك هيب إن آفسبراك أوم تين أور",
+          "meaning_ar": "لديّ موعد في الساعة العاشرة."
+        },
+        {
+          "phrase": "Hoe laat is het?",
+          "pron_ar": "هو لات إس هيت؟",
+          "meaning_ar": "كم الساعة؟"
+        },
+        {
+          "phrase": "Morgen om tien uur.",
+          "pron_ar": "مورخن أوم تين أور",
+          "meaning_ar": "غدًا في الساعة العاشرة."
+        }
+      ],
+      "objectives_ar": [
+        "أن تقول إنك تبحث عن عمل وأين تعمل",
+        "أن تذكر خبرتك ومتى تستطيع أن تبدأ",
+        "أن تسأل عن الساعة وتحدّد موعدًا"
+      ],
+      "exercises": [
+        {
+          "id": "nl-a1-05-work-appointments-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Ik werk in een winkel.»؟",
+          "options": [
+            "متى يمكنني أن أبدأ؟",
+            "كم الساعة؟",
+            "أعمل في متجر.",
+            "غدًا في الساعة العاشرة."
+          ],
+          "answer_index": 2,
+          "explanation_ar": "«Ik werk in een winkel.» تعني: أعمل في متجر. (النطق التقريبي: إك ڤيرك إن إن ڤينكل)."
+        },
+        {
+          "id": "nl-a1-05-work-appointments-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالهولندية: «متى يمكنني أن أبدأ؟»؟",
+          "options": [
+            "Hoe laat is het?",
+            "Wanneer kan ik beginnen?",
+            "Ik zoek werk.",
+            "Ik heb ervaring als kok."
+          ],
+          "answer_index": 1,
+          "explanation_ar": "«Wanneer kan ik beginnen?» تعني: متى يمكنني أن أبدأ؟ (النطق التقريبي: ڤانير كان إك بيخينّن؟)."
+        },
+        {
+          "id": "nl-a1-05-work-appointments-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Ik ___ werk.",
+          "options": [
+            "werk",
+            "heb",
+            "kan",
+            "zoek"
+          ],
+          "answer_index": 3,
+          "answer": "zoek",
+          "explanation_ar": "البحث عن عمل: werk zoeken."
+        },
+        {
+          "id": "nl-a1-05-work-appointments-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Ik heb een afspraak om tien ___.",
+          "options": [
+            "werk",
+            "winkel",
+            "kok",
+            "uur"
+          ],
+          "answer_index": 3,
+          "answer": "uur",
+          "explanation_ar": "الساعة: uur."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "nl-a1-05-work-appointments-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Ik zoek werk.»؟",
+            "options": [
+              "أعمل في متجر.",
+              "متى يمكنني أن أبدأ؟",
+              "أبحث عن عمل.",
+              "كم الساعة؟"
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Ik zoek werk.» تعني: أبحث عن عمل.."
+          },
+          {
+            "id": "nl-a1-05-work-appointments-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالهولندية: «لديّ خبرة طبّاخًا.»؟",
+            "options": [
+              "Wanneer kan ik beginnen?",
+              "Hoe laat is het?",
+              "Ik heb ervaring als kok.",
+              "Ik zoek werk."
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Ik heb ervaring als kok.» تعني: لديّ خبرة طبّاخًا.."
+          },
+          {
+            "id": "nl-a1-05-work-appointments-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Hoe laat is het?»؟",
+            "options": [
+              "غدًا في الساعة العاشرة.",
+              "كم الساعة؟",
+              "أعمل في متجر.",
+              "متى يمكنني أن أبدأ؟"
+            ],
+            "answer_index": 1,
+            "explanation_ar": "«Hoe laat is het?» تعني: كم الساعة؟."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nl-a1-06-emergency-health",
+      "title_ar": "الطوارئ والصحة",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Ik wil een afspraak maken bij de huisarts.",
+          "pron_ar": "إك ڤيل إن آفسبراك ماكن باي ده هاوسارتس",
+          "meaning_ar": "أريد حجز موعد عند طبيب الأسرة."
+        },
+        {
+          "phrase": "Ik ben ziek. Ik heb koorts.",
+          "pron_ar": "إك بين زيك. إك هيب كورتس",
+          "meaning_ar": "أنا مريض. لديّ حمّى."
+        },
+        {
+          "phrase": "Ik heb pijn in mijn rug.",
+          "pron_ar": "إك هيب باين إن ماين روخ",
+          "meaning_ar": "لديّ ألم في ظهري."
+        },
+        {
+          "phrase": "Sinds wanneer? — Sinds gisteren.",
+          "pron_ar": "سيندس ڤانير؟ سيندس خيسترن",
+          "meaning_ar": "منذ متى؟ — منذ أمس."
+        },
+        {
+          "phrase": "Beterschap!",
+          "pron_ar": "بيترشاب",
+          "meaning_ar": "أتمنى لك الشفاء العاجل!"
+        },
+        {
+          "phrase": "Bel 112! Er is een ongeluk gebeurd.",
+          "pron_ar": "بيل إين إين تفاي! إر إس إن أونخلوك خبورت",
+          "meaning_ar": "اتصل برقم الطوارئ 112! وقع حادث."
+        },
+        {
+          "phrase": "Ik heb hulp nodig.",
+          "pron_ar": "إك هيب هولب نودخ",
+          "meaning_ar": "أحتاج إلى مساعدة."
+        }
+      ],
+      "objectives_ar": [
+        "أن تحجز موعدًا عند الطبيب",
+        "أن تصف مرضًا وألمًا بسيطًا ومتى بدأ",
+        "أن تطلب المساعدة وتتصل برقم الطوارئ 112"
+      ],
+      "exercises": [
+        {
+          "id": "nl-a1-06-emergency-health-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Ik ben ziek. Ik heb koorts.»؟",
+          "options": [
+            "منذ متى؟ — منذ أمس.",
+            "أنا مريض. لديّ حمّى.",
+            "اتصل برقم الطوارئ 112! وقع حادث.",
+            "أحتاج إلى مساعدة."
+          ],
+          "answer_index": 1,
+          "explanation_ar": "«Ik ben ziek. Ik heb koorts.» تعني: أنا مريض. لديّ حمّى. (النطق التقريبي: إك بين زيك. إك هيب كورتس)."
+        },
+        {
+          "id": "nl-a1-06-emergency-health-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالهولندية: «منذ متى؟ — منذ أمس.»؟",
+          "options": [
+            "Sinds wanneer? — Sinds gisteren.",
+            "Bel 112! Er is een ongeluk gebeurd.",
+            "Ik wil een afspraak maken bij de huisarts.",
+            "Ik heb pijn in mijn rug."
+          ],
+          "answer_index": 0,
+          "explanation_ar": "«Sinds wanneer? — Sinds gisteren.» تعني: منذ متى؟ — منذ أمس. (النطق التقريبي: سيندس ڤانير؟ سيندس خيسترن)."
+        },
+        {
+          "id": "nl-a1-06-emergency-health-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Ik ben ziek. Ik heb ___.",
+          "options": [
+            "pijn",
+            "hulp",
+            "koorts",
+            "afspraak"
+          ],
+          "answer_index": 2,
+          "answer": "koorts",
+          "explanation_ar": "الحمّى: koorts."
+        },
+        {
+          "id": "nl-a1-06-emergency-health-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Bel ___! Er is een ongeluk gebeurd.",
+          "options": [
+            "110",
+            "911",
+            "101",
+            "112"
+          ],
+          "answer_index": 3,
+          "answer": "112",
+          "explanation_ar": "رقم الطوارئ في هولندا وأوروبا: 112."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "nl-a1-06-emergency-health-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Ik wil een afspraak maken bij de huisarts.»؟",
+            "options": [
+              "أريد حجز موعد عند طبيب الأسرة.",
+              "أنا مريض. لديّ حمّى.",
+              "منذ متى؟ — منذ أمس.",
+              "اتصل برقم الطوارئ 112! وقع حادث."
+            ],
+            "answer_index": 0,
+            "explanation_ar": "«Ik wil een afspraak maken bij de huisarts.» تعني: أريد حجز موعد عند طبيب الأسرة.."
+          },
+          {
+            "id": "nl-a1-06-emergency-health-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالهولندية: «لديّ ألم في ظهري.»؟",
+            "options": [
+              "Sinds wanneer? — Sinds gisteren.",
+              "Ik heb pijn in mijn rug.",
+              "Bel 112! Er is een ongeluk gebeurd.",
+              "Ik wil een afspraak maken bij de huisarts."
+            ],
+            "answer_index": 1,
+            "explanation_ar": "«Ik heb pijn in mijn rug.» تعني: لديّ ألم في ظهري.."
+          },
+          {
+            "id": "nl-a1-06-emergency-health-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Bel 112! Er is een ongeluk gebeurd.»؟",
+            "options": [
+              "أحتاج إلى مساعدة.",
+              "أنا مريض. لديّ حمّى.",
+              "منذ متى؟ — منذ أمس.",
+              "اتصل برقم الطوارئ 112! وقع حادث."
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Bel 112! Er is een ongeluk gebeurd.» تعني: اتصل برقم الطوارئ 112! وقع حادث.."
+          }
+        ]
+      }
+    }
   ],
   "de": [
-   {
-    "id": "de-a1-01-greetings",
-    "title": "التحيات",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "de-a1-01-greetings-1",
-      "text": "Hallo",
-      "pron": "هالّو",
-      "meaning": "مرحبًا"
-     },
-     {
-      "id": "de-a1-01-greetings-2",
-      "text": "Guten Morgen",
-      "pron": "غوتن مورغن",
-      "meaning": "صباح الخير"
-     },
-     {
-      "id": "de-a1-01-greetings-3",
-      "text": "Guten Abend",
-      "pron": "غوتن آبنت",
-      "meaning": "مساء الخير"
-     },
-     {
-      "id": "de-a1-01-greetings-4",
-      "text": "Wie geht es dir? — Gut, danke.",
-      "pron": "ڤي غيت إس دير؟ غوت، دانكه",
-      "meaning": "كيف حالك؟ — بخير، شكرًا."
-     },
-     {
-      "id": "de-a1-01-greetings-5",
-      "text": "Danke",
-      "pron": "دانكه",
-      "meaning": "شكرًا"
-     },
-     {
-      "id": "de-a1-01-greetings-6",
-      "text": "Bitte",
-      "pron": "بيتّه",
-      "meaning": "من فضلك / عفوًا"
-     },
-     {
-      "id": "de-a1-01-greetings-7",
-      "text": "Auf Wiedersehen",
-      "pron": "أوف ڤيدرزيهن",
-      "meaning": "إلى اللقاء"
-     }
-    ]
-   },
-   {
-    "id": "de-a1-02-introducing-yourself",
-    "title": "التعريف بالنفس",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "de-a1-02-introducing-yourself-1",
-      "text": "Hallo, ich heiße Karim.",
-      "pron": "هالو، إيش هايسه كريم",
-      "meaning": "مرحبًا، اسمي كريم."
-     },
-     {
-      "id": "de-a1-02-introducing-yourself-2",
-      "text": "Wie heißt du?",
-      "pron": "ڤي هايست دو؟",
-      "meaning": "ما اسمك؟"
-     },
-     {
-      "id": "de-a1-02-introducing-yourself-3",
-      "text": "Woher kommst du?",
-      "pron": "ڤوهير كومست دو؟",
-      "meaning": "من أين أنت؟"
-     },
-     {
-      "id": "de-a1-02-introducing-yourself-4",
-      "text": "Ich komme aus Tunesien.",
-      "pron": "إيش كومه آوس تونيزيِن",
-      "meaning": "أنا من تونس."
-     },
-     {
-      "id": "de-a1-02-introducing-yourself-5",
-      "text": "Ich wohne in Deutschland.",
-      "pron": "إيش ڤونه إن دويتشلانت",
-      "meaning": "أسكن في ألمانيا."
-     },
-     {
-      "id": "de-a1-02-introducing-yourself-6",
-      "text": "Freut mich!",
-      "pron": "فرويت ميش",
-      "meaning": "تشرّفت بمعرفتك!"
-     },
-     {
-      "id": "de-a1-02-introducing-yourself-7",
-      "text": "Ich verstehe nicht.",
-      "pron": "إيش ڤيرشتيهه نيشْت",
-      "meaning": "لا أفهم."
-     }
-    ]
-   },
-   {
-    "id": "de-a1-03-city-directions",
-    "title": "في المدينة والاتجاهات",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "de-a1-03-city-directions-1",
-      "text": "Wo ist der Bahnhof?",
-      "pron": "ڤو إيست دير بانهوف؟",
-      "meaning": "أين محطة القطار؟"
-     },
-     {
-      "id": "de-a1-03-city-directions-2",
-      "text": "Wie komme ich ins Zentrum?",
-      "pron": "ڤي كومه إيش إنس تسينتروم؟",
-      "meaning": "كيف أصل إلى وسط المدينة؟"
-     },
-     {
-      "id": "de-a1-03-city-directions-3",
-      "text": "Ist es weit? — Nein, fünf Minuten zu Fuß.",
-      "pron": "إيست إس ڤايت؟ ناين، فونف مينوتن تسو فوس",
-      "meaning": "هل هو بعيد؟ — لا، خمس دقائق مشيًا."
-     },
-     {
-      "id": "de-a1-03-city-directions-4",
-      "text": "links / rechts",
-      "pron": "لينكس / ريشتس",
-      "meaning": "يسار / يمين"
-     },
-     {
-      "id": "de-a1-03-city-directions-5",
-      "text": "geradeaus",
-      "pron": "غيراده آوس",
-      "meaning": "إلى الأمام مباشرة"
-     },
-     {
-      "id": "de-a1-03-city-directions-6",
-      "text": "Der Zug hat Verspätung.",
-      "pron": "دير تسوغ هات ڤيرشبيتونغ",
-      "meaning": "القطار متأخر."
-     },
-     {
-      "id": "de-a1-03-city-directions-7",
-      "text": "Von welchem Gleis fährt der Zug?",
-      "pron": "فون ڤيلشم غلايس فيرت دير تسوغ؟",
-      "meaning": "من أي رصيف يغادر القطار؟"
-     }
-    ]
-   },
-   {
-    "id": "de-a1-04-shop-food",
-    "title": "في المتجر والطعام",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "de-a1-04-shop-food-1",
-      "text": "Wie viel kostet ein Kilo Tomaten?",
-      "pron": "ڤي فيل كوستت آين كيلو توماتن؟",
-      "meaning": "كم ثمن كيلوغرام الطماطم؟"
-     },
-     {
-      "id": "de-a1-04-shop-food-2",
-      "text": "Ich möchte ein Brot, bitte.",
-      "pron": "إيش موشته آين بروت، بيتّه",
-      "meaning": "أريد خبزًا من فضلك."
-     },
-     {
-      "id": "de-a1-04-shop-food-3",
-      "text": "Haben Sie auch Eier?",
-      "pron": "هابن زي آوخ آير؟",
-      "meaning": "هل لديك بيض أيضًا؟"
-     },
-     {
-      "id": "de-a1-04-shop-food-4",
-      "text": "Das ist zu teuer.",
-      "pron": "داس إيست تسو تويَر",
-      "meaning": "هذا غالٍ جدًا."
-     },
-     {
-      "id": "de-a1-04-shop-food-5",
-      "text": "Kann ich mit Karte zahlen?",
-      "pron": "كان إيش ميت كارته تسالن؟",
-      "meaning": "هل يمكنني الدفع بالبطاقة؟"
-     },
-     {
-      "id": "de-a1-04-shop-food-6",
-      "text": "Ich nehme das Hähnchen mit Reis.",
-      "pron": "إيش نيمه داس هينشن ميت رايس",
-      "meaning": "آخذ الدجاج مع الأرز."
-     },
-     {
-      "id": "de-a1-04-shop-food-7",
-      "text": "Die Rechnung, bitte.",
-      "pron": "دي رشنونغ، بيتّه",
-      "meaning": "الفاتورة من فضلك."
-     }
-    ]
-   },
-   {
-    "id": "de-a1-05-work-appointments",
-    "title": "العمل والمواعيد",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "de-a1-05-work-appointments-1",
-      "text": "Ich suche Arbeit.",
-      "pron": "إيش زوخه أربايت",
-      "meaning": "أبحث عن عمل."
-     },
-     {
-      "id": "de-a1-05-work-appointments-2",
-      "text": "Ich arbeite in einem Laden.",
-      "pron": "إيش أربايته إن آينم لادن",
-      "meaning": "أعمل في متجر."
-     },
-     {
-      "id": "de-a1-05-work-appointments-3",
-      "text": "Ich habe Erfahrung als Koch.",
-      "pron": "إيش هابه إرفارونغ ألس كوخ",
-      "meaning": "لديّ خبرة طبّاخًا."
-     },
-     {
-      "id": "de-a1-05-work-appointments-4",
-      "text": "Wann kann ich anfangen?",
-      "pron": "ڤان كان إيش آنفانغن؟",
-      "meaning": "متى يمكنني أن أبدأ؟"
-     },
-     {
-      "id": "de-a1-05-work-appointments-5",
-      "text": "Ich habe einen Termin um zehn Uhr.",
-      "pron": "إيش هابه آينن تيرمين أوم تسين أور",
-      "meaning": "لديّ موعد في الساعة العاشرة."
-     },
-     {
-      "id": "de-a1-05-work-appointments-6",
-      "text": "Wie viel Uhr ist es?",
-      "pron": "ڤي فيل أور إيست إس؟",
-      "meaning": "كم الساعة؟"
-     },
-     {
-      "id": "de-a1-05-work-appointments-7",
-      "text": "Morgen um zehn Uhr.",
-      "pron": "مورغن أوم تسين أور",
-      "meaning": "غدًا في الساعة العاشرة."
-     }
-    ]
-   },
-   {
-    "id": "de-a1-06-emergency-health",
-    "title": "الطوارئ والصحة",
-    "desc": "",
-    "sentences": [
-     {
-      "id": "de-a1-06-emergency-health-1",
-      "text": "Ich möchte einen Termin beim Arzt.",
-      "pron": "إيش موشته آينن تيرمين بايم آرتست",
-      "meaning": "أريد موعدًا عند الطبيب."
-     },
-     {
-      "id": "de-a1-06-emergency-health-2",
-      "text": "Ich bin krank. Ich habe Fieber.",
-      "pron": "إيش بين كرانك. إيش هابه فيبر",
-      "meaning": "أنا مريض. لديّ حمّى."
-     },
-     {
-      "id": "de-a1-06-emergency-health-3",
-      "text": "Ich habe Schmerzen im Rücken.",
-      "pron": "إيش هابه شميرتسن إم روكن",
-      "meaning": "لديّ ألم في ظهري."
-     },
-     {
-      "id": "de-a1-06-emergency-health-4",
-      "text": "Seit wann? — Seit gestern.",
-      "pron": "زايت ڤان؟ زايت غيسترن",
-      "meaning": "منذ متى؟ — منذ أمس."
-     },
-     {
-      "id": "de-a1-06-emergency-health-5",
-      "text": "Gute Besserung!",
-      "pron": "غوته بيسرونغ",
-      "meaning": "أتمنى لك الشفاء العاجل!"
-     },
-     {
-      "id": "de-a1-06-emergency-health-6",
-      "text": "Rufen Sie 112 an! Es gab einen Unfall.",
-      "pron": "روفن زي آينس آينس تسفاي آن! إس غاب آينن أونفال",
-      "meaning": "اتصل برقم الطوارئ 112! وقع حادث."
-     },
-     {
-      "id": "de-a1-06-emergency-health-7",
-      "text": "Ich brauche Hilfe.",
-      "pron": "إيش براوخه هيلفه",
-      "meaning": "أحتاج إلى مساعدة."
-     }
-    ]
-   }
+    {
+      "id": "de-a1-01-greetings",
+      "title_ar": "التحيات",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Hallo",
+          "pron_ar": "هالّو",
+          "meaning_ar": "مرحبًا"
+        },
+        {
+          "phrase": "Guten Morgen",
+          "pron_ar": "غوتن مورغن",
+          "meaning_ar": "صباح الخير"
+        },
+        {
+          "phrase": "Guten Abend",
+          "pron_ar": "غوتن آبنت",
+          "meaning_ar": "مساء الخير"
+        },
+        {
+          "phrase": "Wie geht es dir? — Gut, danke.",
+          "pron_ar": "ڤي غيت إس دير؟ غوت، دانكه",
+          "meaning_ar": "كيف حالك؟ — بخير، شكرًا."
+        },
+        {
+          "phrase": "Danke",
+          "pron_ar": "دانكه",
+          "meaning_ar": "شكرًا"
+        },
+        {
+          "phrase": "Bitte",
+          "pron_ar": "بيتّه",
+          "meaning_ar": "من فضلك / عفوًا"
+        },
+        {
+          "phrase": "Auf Wiedersehen",
+          "pron_ar": "أوف ڤيدرزيهن",
+          "meaning_ar": "إلى اللقاء"
+        }
+      ],
+      "objectives_ar": [
+        "أن تحيّي وتودّع في أوقات مختلفة من اليوم",
+        "أن تسأل عن الحال وتردّ باختصار",
+        "أن تشكر وتطلب بأدب"
+      ],
+      "exercises": [
+        {
+          "id": "de-a1-01-greetings-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Guten Morgen»؟",
+          "options": [
+            "كيف حالك؟ — بخير، شكرًا.",
+            "صباح الخير",
+            "من فضلك / عفوًا",
+            "إلى اللقاء"
+          ],
+          "answer_index": 1,
+          "explanation_ar": "«Guten Morgen» تعني: صباح الخير (النطق التقريبي: غوتن مورغن)."
+        },
+        {
+          "id": "de-a1-01-greetings-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالألمانية: «كيف حالك؟ — بخير، شكرًا.»؟",
+          "options": [
+            "Wie geht es dir? — Gut, danke.",
+            "Bitte",
+            "Hallo",
+            "Guten Abend"
+          ],
+          "answer_index": 0,
+          "explanation_ar": "«Wie geht es dir? — Gut, danke.» تعني: كيف حالك؟ — بخير، شكرًا. (النطق التقريبي: ڤي غيت إس دير؟ غوت، دانكه)."
+        },
+        {
+          "id": "de-a1-01-greetings-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "___ Morgen! Ich bin Karim.",
+          "options": [
+            "Gute",
+            "Auf",
+            "Bitte",
+            "Guten"
+          ],
+          "answer_index": 3,
+          "answer": "Guten",
+          "explanation_ar": "تحية الصباح: Guten Morgen."
+        },
+        {
+          "id": "de-a1-01-greetings-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Auf ___!",
+          "options": [
+            "Wiedersehen",
+            "Morgen",
+            "Abend",
+            "dir"
+          ],
+          "answer_index": 0,
+          "answer": "Wiedersehen",
+          "explanation_ar": "عبارة الوداع: Auf Wiedersehen."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "de-a1-01-greetings-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Hallo»؟",
+            "options": [
+              "صباح الخير",
+              "كيف حالك؟ — بخير، شكرًا.",
+              "مرحبًا",
+              "من فضلك / عفوًا"
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Hallo» تعني: مرحبًا."
+          },
+          {
+            "id": "de-a1-01-greetings-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالألمانية: «مساء الخير»؟",
+            "options": [
+              "Wie geht es dir? — Gut, danke.",
+              "Bitte",
+              "Hallo",
+              "Guten Abend"
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Guten Abend» تعني: مساء الخير."
+          },
+          {
+            "id": "de-a1-01-greetings-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Bitte»؟",
+            "options": [
+              "إلى اللقاء",
+              "صباح الخير",
+              "من فضلك / عفوًا",
+              "كيف حالك؟ — بخير، شكرًا."
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Bitte» تعني: من فضلك / عفوًا."
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-a1-02-introducing-yourself",
+      "title_ar": "التعريف بالنفس",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Hallo, ich heiße Karim.",
+          "pron_ar": "هالو، إيش هايسه كريم",
+          "meaning_ar": "مرحبًا، اسمي كريم."
+        },
+        {
+          "phrase": "Wie heißt du?",
+          "pron_ar": "ڤي هايست دو؟",
+          "meaning_ar": "ما اسمك؟"
+        },
+        {
+          "phrase": "Woher kommst du?",
+          "pron_ar": "ڤوهير كومست دو؟",
+          "meaning_ar": "من أين أنت؟"
+        },
+        {
+          "phrase": "Ich komme aus Tunesien.",
+          "pron_ar": "إيش كومه آوس تونيزيِن",
+          "meaning_ar": "أنا من تونس."
+        },
+        {
+          "phrase": "Ich wohne in Deutschland.",
+          "pron_ar": "إيش ڤونه إن دويتشلانت",
+          "meaning_ar": "أسكن في ألمانيا."
+        },
+        {
+          "phrase": "Freut mich!",
+          "pron_ar": "فرويت ميش",
+          "meaning_ar": "تشرّفت بمعرفتك!"
+        },
+        {
+          "phrase": "Ich verstehe nicht.",
+          "pron_ar": "إيش ڤيرشتيهه نيشْت",
+          "meaning_ar": "لا أفهم."
+        }
+      ],
+      "objectives_ar": [
+        "أن تعرّف باسمك وتسأل عن اسم غيرك",
+        "أن تقول من أين أنت وأين تسكن",
+        "أن تقول إنك لا تفهم"
+      ],
+      "exercises": [
+        {
+          "id": "de-a1-02-introducing-yourself-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Wie heißt du?»؟",
+          "options": [
+            "أنا من تونس.",
+            "ما اسمك؟",
+            "تشرّفت بمعرفتك!",
+            "لا أفهم."
+          ],
+          "answer_index": 1,
+          "explanation_ar": "«Wie heißt du?» تعني: ما اسمك؟ (النطق التقريبي: ڤي هايست دو؟)."
+        },
+        {
+          "id": "de-a1-02-introducing-yourself-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالألمانية: «أنا من تونس.»؟",
+          "options": [
+            "Freut mich!",
+            "Hallo, ich heiße Karim.",
+            "Woher kommst du?",
+            "Ich komme aus Tunesien."
+          ],
+          "answer_index": 3,
+          "explanation_ar": "«Ich komme aus Tunesien.» تعني: أنا من تونس. (النطق التقريبي: إيش كومه آوس تونيزيِن)."
+        },
+        {
+          "id": "de-a1-02-introducing-yourself-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Hallo, ich ___ Karim.",
+          "options": [
+            "wohne",
+            "heiße",
+            "komme",
+            "verstehe"
+          ],
+          "answer_index": 1,
+          "answer": "heiße",
+          "explanation_ar": "فعل الاسم: heißen."
+        },
+        {
+          "id": "de-a1-02-introducing-yourself-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Ich wohne ___ Deutschland.",
+          "options": [
+            "aus",
+            "bei",
+            "in",
+            "um"
+          ],
+          "answer_index": 2,
+          "answer": "in",
+          "explanation_ar": "السكن في بلد: in."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "de-a1-02-introducing-yourself-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Hallo, ich heiße Karim.»؟",
+            "options": [
+              "مرحبًا، اسمي كريم.",
+              "ما اسمك؟",
+              "أنا من تونس.",
+              "تشرّفت بمعرفتك!"
+            ],
+            "answer_index": 0,
+            "explanation_ar": "«Hallo, ich heiße Karim.» تعني: مرحبًا، اسمي كريم.."
+          },
+          {
+            "id": "de-a1-02-introducing-yourself-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالألمانية: «من أين أنت؟»؟",
+            "options": [
+              "Ich komme aus Tunesien.",
+              "Woher kommst du?",
+              "Freut mich!",
+              "Hallo, ich heiße Karim."
+            ],
+            "answer_index": 1,
+            "explanation_ar": "«Woher kommst du?» تعني: من أين أنت؟."
+          },
+          {
+            "id": "de-a1-02-introducing-yourself-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Freut mich!»؟",
+            "options": [
+              "لا أفهم.",
+              "ما اسمك؟",
+              "تشرّفت بمعرفتك!",
+              "أنا من تونس."
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Freut mich!» تعني: تشرّفت بمعرفتك!."
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-a1-03-city-directions",
+      "title_ar": "في المدينة والاتجاهات",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Wo ist der Bahnhof?",
+          "pron_ar": "ڤو إيست دير بانهوف؟",
+          "meaning_ar": "أين محطة القطار؟"
+        },
+        {
+          "phrase": "Wie komme ich ins Zentrum?",
+          "pron_ar": "ڤي كومه إيش إنس تسينتروم؟",
+          "meaning_ar": "كيف أصل إلى وسط المدينة؟"
+        },
+        {
+          "phrase": "Ist es weit? — Nein, fünf Minuten zu Fuß.",
+          "pron_ar": "إيست إس ڤايت؟ ناين، فونف مينوتن تسو فوس",
+          "meaning_ar": "هل هو بعيد؟ — لا، خمس دقائق مشيًا."
+        },
+        {
+          "phrase": "links / rechts",
+          "pron_ar": "لينكس / ريشتس",
+          "meaning_ar": "يسار / يمين"
+        },
+        {
+          "phrase": "geradeaus",
+          "pron_ar": "غيراده آوس",
+          "meaning_ar": "إلى الأمام مباشرة"
+        },
+        {
+          "phrase": "Der Zug hat Verspätung.",
+          "pron_ar": "دير تسوغ هات ڤيرشبيتونغ",
+          "meaning_ar": "القطار متأخر."
+        },
+        {
+          "phrase": "Von welchem Gleis fährt der Zug?",
+          "pron_ar": "فون ڤيلشم غلايس فيرت دير تسوغ؟",
+          "meaning_ar": "من أي رصيف يغادر القطار؟"
+        }
+      ],
+      "objectives_ar": [
+        "أن تسأل عن مكان المحطة ووسط المدينة",
+        "أن تفهم الاتجاهات الأساسية: يسار، يمين، إلى الأمام",
+        "أن تسأل عن رصيف القطار وتفهم تأخّره"
+      ],
+      "exercises": [
+        {
+          "id": "de-a1-03-city-directions-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Wie komme ich ins Zentrum?»؟",
+          "options": [
+            "كيف أصل إلى وسط المدينة؟",
+            "يسار / يمين",
+            "القطار متأخر.",
+            "من أي رصيف يغادر القطار؟"
+          ],
+          "answer_index": 0,
+          "explanation_ar": "«Wie komme ich ins Zentrum?» تعني: كيف أصل إلى وسط المدينة؟ (النطق التقريبي: ڤي كومه إيش إنس تسينتروم؟)."
+        },
+        {
+          "id": "de-a1-03-city-directions-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالألمانية: «يسار / يمين»؟",
+          "options": [
+            "Der Zug hat Verspätung.",
+            "links / rechts",
+            "Wo ist der Bahnhof?",
+            "Ist es weit? — Nein, fünf Minuten zu Fuß."
+          ],
+          "answer_index": 1,
+          "explanation_ar": "«links / rechts» تعني: يسار / يمين (النطق التقريبي: لينكس / ريشتس)."
+        },
+        {
+          "id": "de-a1-03-city-directions-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Wo ist der ___?",
+          "options": [
+            "Bahnhof",
+            "Zug",
+            "Gleis",
+            "Laden"
+          ],
+          "answer_index": 0,
+          "answer": "Bahnhof",
+          "explanation_ar": "محطة القطار: der Bahnhof."
+        },
+        {
+          "id": "de-a1-03-city-directions-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Gehen Sie hier ___ und dann rechts.",
+          "options": [
+            "weit",
+            "spät",
+            "teuer",
+            "links"
+          ],
+          "answer_index": 3,
+          "answer": "links",
+          "explanation_ar": "يسار بالألمانية: links."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "de-a1-03-city-directions-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Wo ist der Bahnhof?»؟",
+            "options": [
+              "كيف أصل إلى وسط المدينة؟",
+              "يسار / يمين",
+              "أين محطة القطار؟",
+              "القطار متأخر."
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Wo ist der Bahnhof?» تعني: أين محطة القطار؟."
+          },
+          {
+            "id": "de-a1-03-city-directions-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالألمانية: «هل هو بعيد؟ — لا، خمس دقائق مشيًا.»؟",
+            "options": [
+              "links / rechts",
+              "Ist es weit? — Nein, fünf Minuten zu Fuß.",
+              "Der Zug hat Verspätung.",
+              "Wo ist der Bahnhof?"
+            ],
+            "answer_index": 1,
+            "explanation_ar": "«Ist es weit? — Nein, fünf Minuten zu Fuß.» تعني: هل هو بعيد؟ — لا، خمس دقائق مشيًا.."
+          },
+          {
+            "id": "de-a1-03-city-directions-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Der Zug hat Verspätung.»؟",
+            "options": [
+              "من أي رصيف يغادر القطار؟",
+              "القطار متأخر.",
+              "كيف أصل إلى وسط المدينة؟",
+              "يسار / يمين"
+            ],
+            "answer_index": 1,
+            "explanation_ar": "«Der Zug hat Verspätung.» تعني: القطار متأخر.."
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-a1-04-shop-food",
+      "title_ar": "في المتجر والطعام",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Wie viel kostet ein Kilo Tomaten?",
+          "pron_ar": "ڤي فيل كوستت آين كيلو توماتن؟",
+          "meaning_ar": "كم ثمن كيلوغرام الطماطم؟"
+        },
+        {
+          "phrase": "Ich möchte ein Brot, bitte.",
+          "pron_ar": "إيش موشته آين بروت، بيتّه",
+          "meaning_ar": "أريد خبزًا من فضلك."
+        },
+        {
+          "phrase": "Haben Sie auch Eier?",
+          "pron_ar": "هابن زي آوخ آير؟",
+          "meaning_ar": "هل لديك بيض أيضًا؟"
+        },
+        {
+          "phrase": "Das ist zu teuer.",
+          "pron_ar": "داس إيست تسو تويَر",
+          "meaning_ar": "هذا غالٍ جدًا."
+        },
+        {
+          "phrase": "Kann ich mit Karte zahlen?",
+          "pron_ar": "كان إيش ميت كارته تسالن؟",
+          "meaning_ar": "هل يمكنني الدفع بالبطاقة؟"
+        },
+        {
+          "phrase": "Ich nehme das Hähnchen mit Reis.",
+          "pron_ar": "إيش نيمه داس هينشن ميت رايس",
+          "meaning_ar": "آخذ الدجاج مع الأرز."
+        },
+        {
+          "phrase": "Die Rechnung, bitte.",
+          "pron_ar": "دي رشنونغ، بيتّه",
+          "meaning_ar": "الفاتورة من فضلك."
+        }
+      ],
+      "objectives_ar": [
+        "أن تسأل عن الثمن وتطلب الطعام",
+        "أن تقول إن شيئًا غالٍ جدًا",
+        "أن تدفع بالبطاقة وتطلب الفاتورة"
+      ],
+      "exercises": [
+        {
+          "id": "de-a1-04-shop-food-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Ich möchte ein Brot, bitte.»؟",
+          "options": [
+            "هذا غالٍ جدًا.",
+            "أريد خبزًا من فضلك.",
+            "آخذ الدجاج مع الأرز.",
+            "الفاتورة من فضلك."
+          ],
+          "answer_index": 1,
+          "explanation_ar": "«Ich möchte ein Brot, bitte.» تعني: أريد خبزًا من فضلك. (النطق التقريبي: إيش موشته آين بروت، بيتّه)."
+        },
+        {
+          "id": "de-a1-04-shop-food-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالألمانية: «هذا غالٍ جدًا.»؟",
+          "options": [
+            "Ich nehme das Hähnchen mit Reis.",
+            "Wie viel kostet ein Kilo Tomaten?",
+            "Das ist zu teuer.",
+            "Haben Sie auch Eier?"
+          ],
+          "answer_index": 2,
+          "explanation_ar": "«Das ist zu teuer.» تعني: هذا غالٍ جدًا. (النطق التقريبي: داس إيست تسو تويَر)."
+        },
+        {
+          "id": "de-a1-04-shop-food-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Wie viel ___ ein Kilo Tomaten?",
+          "options": [
+            "möchte",
+            "nehme",
+            "kostet",
+            "haben"
+          ],
+          "answer_index": 2,
+          "answer": "kostet",
+          "explanation_ar": "السؤال عن الثمن بفعل kosten."
+        },
+        {
+          "id": "de-a1-04-shop-food-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Kann ich mit ___ zahlen?",
+          "options": [
+            "Karte",
+            "Rechnung",
+            "Brot",
+            "Reis"
+          ],
+          "answer_index": 0,
+          "answer": "Karte",
+          "explanation_ar": "الدفع بالبطاقة: mit Karte zahlen."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "de-a1-04-shop-food-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Wie viel kostet ein Kilo Tomaten?»؟",
+            "options": [
+              "أريد خبزًا من فضلك.",
+              "هذا غالٍ جدًا.",
+              "كم ثمن كيلوغرام الطماطم؟",
+              "آخذ الدجاج مع الأرز."
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Wie viel kostet ein Kilo Tomaten?» تعني: كم ثمن كيلوغرام الطماطم؟."
+          },
+          {
+            "id": "de-a1-04-shop-food-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالألمانية: «هل لديك بيض أيضًا؟»؟",
+            "options": [
+              "Das ist zu teuer.",
+              "Ich nehme das Hähnchen mit Reis.",
+              "Haben Sie auch Eier?",
+              "Wie viel kostet ein Kilo Tomaten?"
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Haben Sie auch Eier?» تعني: هل لديك بيض أيضًا؟."
+          },
+          {
+            "id": "de-a1-04-shop-food-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Ich nehme das Hähnchen mit Reis.»؟",
+            "options": [
+              "الفاتورة من فضلك.",
+              "أريد خبزًا من فضلك.",
+              "هذا غالٍ جدًا.",
+              "آخذ الدجاج مع الأرز."
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Ich nehme das Hähnchen mit Reis.» تعني: آخذ الدجاج مع الأرز.."
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-a1-05-work-appointments",
+      "title_ar": "العمل والمواعيد",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Ich suche Arbeit.",
+          "pron_ar": "إيش زوخه أربايت",
+          "meaning_ar": "أبحث عن عمل."
+        },
+        {
+          "phrase": "Ich arbeite in einem Laden.",
+          "pron_ar": "إيش أربايته إن آينم لادن",
+          "meaning_ar": "أعمل في متجر."
+        },
+        {
+          "phrase": "Ich habe Erfahrung als Koch.",
+          "pron_ar": "إيش هابه إرفارونغ ألس كوخ",
+          "meaning_ar": "لديّ خبرة طبّاخًا."
+        },
+        {
+          "phrase": "Wann kann ich anfangen?",
+          "pron_ar": "ڤان كان إيش آنفانغن؟",
+          "meaning_ar": "متى يمكنني أن أبدأ؟"
+        },
+        {
+          "phrase": "Ich habe einen Termin um zehn Uhr.",
+          "pron_ar": "إيش هابه آينن تيرمين أوم تسين أور",
+          "meaning_ar": "لديّ موعد في الساعة العاشرة."
+        },
+        {
+          "phrase": "Wie viel Uhr ist es?",
+          "pron_ar": "ڤي فيل أور إيست إس؟",
+          "meaning_ar": "كم الساعة؟"
+        },
+        {
+          "phrase": "Morgen um zehn Uhr.",
+          "pron_ar": "مورغن أوم تسين أور",
+          "meaning_ar": "غدًا في الساعة العاشرة."
+        }
+      ],
+      "objectives_ar": [
+        "أن تقول إنك تبحث عن عمل وأين تعمل",
+        "أن تذكر خبرتك ومتى تستطيع أن تبدأ",
+        "أن تسأل عن الساعة وتحدّد موعدًا"
+      ],
+      "exercises": [
+        {
+          "id": "de-a1-05-work-appointments-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Ich arbeite in einem Laden.»؟",
+          "options": [
+            "متى يمكنني أن أبدأ؟",
+            "كم الساعة؟",
+            "غدًا في الساعة العاشرة.",
+            "أعمل في متجر."
+          ],
+          "answer_index": 3,
+          "explanation_ar": "«Ich arbeite in einem Laden.» تعني: أعمل في متجر. (النطق التقريبي: إيش أربايته إن آينم لادن)."
+        },
+        {
+          "id": "de-a1-05-work-appointments-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالألمانية: «متى يمكنني أن أبدأ؟»؟",
+          "options": [
+            "Wie viel Uhr ist es?",
+            "Ich suche Arbeit.",
+            "Ich habe Erfahrung als Koch.",
+            "Wann kann ich anfangen?"
+          ],
+          "answer_index": 3,
+          "explanation_ar": "«Wann kann ich anfangen?» تعني: متى يمكنني أن أبدأ؟ (النطق التقريبي: ڤان كان إيش آنفانغن؟)."
+        },
+        {
+          "id": "de-a1-05-work-appointments-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Ich ___ Arbeit.",
+          "options": [
+            "arbeite",
+            "habe",
+            "suche",
+            "kann"
+          ],
+          "answer_index": 2,
+          "answer": "suche",
+          "explanation_ar": "البحث عن عمل: Arbeit suchen."
+        },
+        {
+          "id": "de-a1-05-work-appointments-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Ich habe einen Termin um zehn ___.",
+          "options": [
+            "Arbeit",
+            "Laden",
+            "Koch",
+            "Uhr"
+          ],
+          "answer_index": 3,
+          "answer": "Uhr",
+          "explanation_ar": "الساعة: Uhr."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "de-a1-05-work-appointments-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Ich suche Arbeit.»؟",
+            "options": [
+              "أبحث عن عمل.",
+              "أعمل في متجر.",
+              "متى يمكنني أن أبدأ؟",
+              "كم الساعة؟"
+            ],
+            "answer_index": 0,
+            "explanation_ar": "«Ich suche Arbeit.» تعني: أبحث عن عمل.."
+          },
+          {
+            "id": "de-a1-05-work-appointments-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالألمانية: «لديّ خبرة طبّاخًا.»؟",
+            "options": [
+              "Wann kann ich anfangen?",
+              "Wie viel Uhr ist es?",
+              "Ich habe Erfahrung als Koch.",
+              "Ich suche Arbeit."
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Ich habe Erfahrung als Koch.» تعني: لديّ خبرة طبّاخًا.."
+          },
+          {
+            "id": "de-a1-05-work-appointments-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Wie viel Uhr ist es?»؟",
+            "options": [
+              "غدًا في الساعة العاشرة.",
+              "أعمل في متجر.",
+              "كم الساعة؟",
+              "متى يمكنني أن أبدأ؟"
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Wie viel Uhr ist es?» تعني: كم الساعة؟."
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-a1-06-emergency-health",
+      "title_ar": "الطوارئ والصحة",
+      "level": "A1",
+      "items": [
+        {
+          "phrase": "Ich möchte einen Termin beim Arzt.",
+          "pron_ar": "إيش موشته آينن تيرمين بايم آرتست",
+          "meaning_ar": "أريد موعدًا عند الطبيب."
+        },
+        {
+          "phrase": "Ich bin krank. Ich habe Fieber.",
+          "pron_ar": "إيش بين كرانك. إيش هابه فيبر",
+          "meaning_ar": "أنا مريض. لديّ حمّى."
+        },
+        {
+          "phrase": "Ich habe Schmerzen im Rücken.",
+          "pron_ar": "إيش هابه شميرتسن إم روكن",
+          "meaning_ar": "لديّ ألم في ظهري."
+        },
+        {
+          "phrase": "Seit wann? — Seit gestern.",
+          "pron_ar": "زايت ڤان؟ زايت غيسترن",
+          "meaning_ar": "منذ متى؟ — منذ أمس."
+        },
+        {
+          "phrase": "Gute Besserung!",
+          "pron_ar": "غوته بيسرونغ",
+          "meaning_ar": "أتمنى لك الشفاء العاجل!"
+        },
+        {
+          "phrase": "Rufen Sie 112 an! Es gab einen Unfall.",
+          "pron_ar": "روفن زي آينس آينس تسفاي آن! إس غاب آينن أونفال",
+          "meaning_ar": "اتصل برقم الطوارئ 112! وقع حادث."
+        },
+        {
+          "phrase": "Ich brauche Hilfe.",
+          "pron_ar": "إيش براوخه هيلفه",
+          "meaning_ar": "أحتاج إلى مساعدة."
+        }
+      ],
+      "objectives_ar": [
+        "أن تحجز موعدًا عند الطبيب",
+        "أن تصف مرضًا وألمًا بسيطًا ومتى بدأ",
+        "أن تطلب المساعدة وتتصل برقم الطوارئ 112"
+      ],
+      "exercises": [
+        {
+          "id": "de-a1-06-emergency-health-ex1",
+          "type": "multiple_choice",
+          "prompt_ar": "ما معنى «Ich bin krank. Ich habe Fieber.»؟",
+          "options": [
+            "أنا مريض. لديّ حمّى.",
+            "منذ متى؟ — منذ أمس.",
+            "اتصل برقم الطوارئ 112! وقع حادث.",
+            "أحتاج إلى مساعدة."
+          ],
+          "answer_index": 0,
+          "explanation_ar": "«Ich bin krank. Ich habe Fieber.» تعني: أنا مريض. لديّ حمّى. (النطق التقريبي: إيش بين كرانك. إيش هابه فيبر)."
+        },
+        {
+          "id": "de-a1-06-emergency-health-ex2",
+          "type": "multiple_choice",
+          "prompt_ar": "كيف تقول بالألمانية: «منذ متى؟ — منذ أمس.»؟",
+          "options": [
+            "Seit wann? — Seit gestern.",
+            "Rufen Sie 112 an! Es gab einen Unfall.",
+            "Ich möchte einen Termin beim Arzt.",
+            "Ich habe Schmerzen im Rücken."
+          ],
+          "answer_index": 0,
+          "explanation_ar": "«Seit wann? — Seit gestern.» تعني: منذ متى؟ — منذ أمس. (النطق التقريبي: زايت ڤان؟ زايت غيسترن)."
+        },
+        {
+          "id": "de-a1-06-emergency-health-ex3",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Ich bin krank. Ich habe ___.",
+          "options": [
+            "Schmerzen",
+            "Hilfe",
+            "Fieber",
+            "Termin"
+          ],
+          "answer_index": 2,
+          "answer": "Fieber",
+          "explanation_ar": "الحمّى: Fieber."
+        },
+        {
+          "id": "de-a1-06-emergency-health-ex4",
+          "type": "fill_blank",
+          "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+          "sentence": "Rufen Sie ___ an! Es gab einen Unfall.",
+          "options": [
+            "110",
+            "112",
+            "911",
+            "101"
+          ],
+          "answer_index": 1,
+          "answer": "112",
+          "explanation_ar": "رقم الطوارئ في ألمانيا وأوروبا: 112."
+        }
+      ],
+      "quiz": {
+        "pass_score": 2,
+        "questions": [
+          {
+            "id": "de-a1-06-emergency-health-quiz1",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Ich möchte einen Termin beim Arzt.»؟",
+            "options": [
+              "أنا مريض. لديّ حمّى.",
+              "منذ متى؟ — منذ أمس.",
+              "أريد موعدًا عند الطبيب.",
+              "اتصل برقم الطوارئ 112! وقع حادث."
+            ],
+            "answer_index": 2,
+            "explanation_ar": "«Ich möchte einen Termin beim Arzt.» تعني: أريد موعدًا عند الطبيب.."
+          },
+          {
+            "id": "de-a1-06-emergency-health-quiz2",
+            "type": "multiple_choice",
+            "prompt_ar": "كيف تقول بالألمانية: «لديّ ألم في ظهري.»؟",
+            "options": [
+              "Seit wann? — Seit gestern.",
+              "Rufen Sie 112 an! Es gab einen Unfall.",
+              "Ich möchte einen Termin beim Arzt.",
+              "Ich habe Schmerzen im Rücken."
+            ],
+            "answer_index": 3,
+            "explanation_ar": "«Ich habe Schmerzen im Rücken.» تعني: لديّ ألم في ظهري.."
+          },
+          {
+            "id": "de-a1-06-emergency-health-quiz3",
+            "type": "multiple_choice",
+            "prompt_ar": "ما معنى «Rufen Sie 112 an! Es gab einen Unfall.»؟",
+            "options": [
+              "أحتاج إلى مساعدة.",
+              "اتصل برقم الطوارئ 112! وقع حادث.",
+              "أنا مريض. لديّ حمّى.",
+              "منذ متى؟ — منذ أمس."
+            ],
+            "answer_index": 1,
+            "explanation_ar": "«Rufen Sie 112 an! Es gab einen Unfall.» تعني: اتصل برقم الطوارئ 112! وقع حادث.."
+          }
+        ]
+      }
+    }
   ]
- }
 }
