@@ -1130,6 +1130,9 @@ function drawChat() {
   $$("#chat-log [data-say]").forEach((b) => b.onclick = () => speak(P.chat[+b.dataset.say].phrase, P.lang));
   $$("#chat-log [data-report]").forEach((b) => b.onclick = () => openReport(P.chat[+b.dataset.report]));
   log.scrollTop = log.scrollHeight;
+  const last = log.lastElementChild;
+  if (last && !$("#view-chat").classList.contains("hidden"))
+    last.scrollIntoView({ behavior: "smooth", block: "end" });
 }
 let liveChatState = "unknown"; // unknown | live | unavailable
 function chatStatusText() {
@@ -1143,7 +1146,7 @@ async function liveReply(text) {
   if (!CLOUD || !user || user.mode !== "cloud" || !session) throw new Error("no_cloud_session");
   await refreshSessionIfNeeded();
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 22000);
+  const timer = setTimeout(() => ctrl.abort(), 9000);
   try {
     const res = await fetch(SUPABASE_URL + "/functions/v1/chat", {
       method: "POST", signal: ctrl.signal,
@@ -1173,16 +1176,17 @@ async function sendChat(text) {
   typing.className = "msg-row";
   typing.innerHTML = `${robotSVG(P.assistant)}<div class="msg bot typing-msg">يكتب…</div>`;
   log.appendChild(typing); setChatState("thinking");
+  typing.scrollIntoView({ behavior: "smooth", block: "end" });
   let reply;
   try {
     reply = await liveReply(text);
     liveChatState = "live";
   } catch {
-    // fallback صريح: لا ندّعي ذكاءً حيًا وهو غير منشور
+    // fallback صريح وفوري: الرد المحلي يظهر دائما، بلا صمت وبلا كذبة مصدر
     if (liveChatState !== "live") liveChatState = "unavailable";
-    reply = { ...assistantReply(text), source: "local" };
-  }
-  typing.remove();
+    try { reply = { ...assistantReply(text), source: "local" }; }
+    catch { reply = { text: "أنا هنا معك. جرّب أن تقول: علّمني عبارة جديدة، أو اكتب عبارة بالهولندية لأصحّحها لك.", source: "local" }; }
+  } finally { typing.remove(); }
   P.chat.push({ who: "bot", ...reply });
   if (reply.phrase) speak(reply.phrase, P.lang); else setChatState("idle");
   P.chat = P.chat.slice(-80);
