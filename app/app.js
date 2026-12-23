@@ -11,8 +11,8 @@ const CLOUD = Boolean(SUPABASE_URL && SUPABASE_ANON);
 const VERSION = "1.0.0";
 
 const LANGS = {
-  nl: { name: "الهولندية", flag: "🇳🇱", tts: "nl-NL", hello: "Hallo" },
-  de: { name: "الألمانية", flag: "🇩🇪", tts: "de-DE", hello: "Hallo" }
+  nl: { name: "الهولندية", flag: "NL", tts: "nl-NL", hello: "Hallo" },
+  de: { name: "الألمانية", flag: "DE", tts: "de-DE", hello: "Hallo" }
 };
 const ASSISTANTS = {
   rami: { name: "رامي", desc: "مساعدك الشخصي: يشرح بهدوء ويصحّح جملك خطوة بعد خطوة." },
@@ -62,7 +62,8 @@ let installPrompt = null;
 function freshProgress() {
   return {
     assistant: "rami", lang: "nl", onboarded: false, points: 0,
-    learned: {}, completed: {}, quizBest: {},
+    learned: {}, completed: {}, quizBest: {}, pronBest: {},
+    daily: { date: "", points: 0 },
     streak: { count: 0, last: "" },
     settings: { tts: true, theme: "light" },
     chat: [], reports: [], updatedAt: ""
@@ -105,7 +106,9 @@ function touchStreak() {
 }
 function addPoints(n, why) {
   P.points += n; touchStreak();
-  if (why) toast(`+${n} نقطة — ${why} ⭐`);
+  if (!P.daily || P.daily.date !== today()) P.daily = { date: today(), points: 0 };
+  P.daily.points += n;
+  if (why) toast(`+${n} نقطة — ${why}`);
 }
 
 /* ---------- الدروس: تحميل وتطبيع الصيغتين ---------- */
@@ -148,13 +151,8 @@ function nextLesson(lang) {
   return i === -1 ? null : { lesson: list[i], idx: i };
 }
 function speak(text, lang) {
-  if (!P.settings.tts || !("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/—.*$/, "").trim());
-  u.lang = LANGS[lang].tts; u.rate = 0.85;
-  const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.startsWith(lang));
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
+  if (!P.settings.tts) return;
+  if (window.ArqenVoice) ArqenVoice.speak(text, LANGS[lang].tts);
 }
 
 /* ---------- الحساب: Supabase REST أو محلي ---------- */
@@ -405,37 +403,75 @@ function show(v) {
 }
 
 /* ---------- الرئيسية ---------- */
+function weekDots() {
+  const names = ["ح", "ن", "ث", "ر", "خ", "ج", "س"];
+  const out = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 864e5);
+    const active = P.streak.last && i < P.streak.count;
+    out.push(`<span class="day-dot ${active ? "on" : ""} ${i === 0 ? "today" : ""}" title="${d.toLocaleDateString("ar")}">${names[d.getDay()]}</span>`);
+  }
+  return out.join("");
+}
 function renderHome() {
   const lang = P.lang, list = lessons[lang];
   const doneCount = list.filter(lessonDone).length;
   const pct = list.length ? Math.round(doneCount / list.length * 100) : 0;
   const nxt = nextLesson(lang);
   const a = ASSISTANTS[P.assistant];
+  const goal = 50;
+  const todayPts = (P.daily && P.daily.date === today()) ? P.daily.points : 0;
+  const goalPct = Math.min(100, Math.round(todayPts / goal * 100));
   $("#view-home").innerHTML = `
     <div class="hero">${robotSVG(P.assistant)}
-      <div><h2>مرحبًا ${esc(user.name)} </h2>
+      <div class="hero-copy"><span class="hero-kicker">${LANGS[lang].flag} · ${LANGS[lang].name} · A1</span>
+      <h2>مرحبًا ${esc(user.name)}</h2>
       <p>أنا ${a.name}، مساعدك في تعلّم ${LANGS[lang].name}. ${nxt
         ? `درس اليوم: «${esc(nxt.lesson.title)}».`
         : "أحسنت! أكملت كل الدروس المتاحة، راجعها أو جرّب اللغة الأخرى."}</p>
-      ${nxt ? `<button class="btn primary" style="margin-top:14px" id="home-continue">تابِع: ${esc(nxt.lesson.title)} ←</button>` : ""}
-      </div></div>
-    <div class="stat-grid">
-      <div class="card stat-card"><div class="num">${P.points}</div><div class="lbl">⭐ نقطة</div></div>
-      <div class="card stat-card"><div class="num">${P.streak.count}</div><div class="lbl">يوم متتالٍ</div></div>
-      <div class="card stat-card"><div class="num">${doneCount}/${list.length}</div><div class="lbl">درس مكتمل (${LANGS[lang].name})</div></div>
-      <div class="card stat-card"><div class="num">${Object.keys(P.learned).length}</div><div class="lbl">عبارة تعلّمتها</div></div>
-    </div>
-    <div class="card">
-      <h3>تقدّمك في ${LANGS[lang].name} — ${pct}٪</h3>
-      <div class="progressbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
-      <div class="row" style="margin-top:16px">
-        <button class="btn teal" id="home-lessons">كل الدروس</button>
-        <button class="btn ghost" id="home-chat">تدرّب مع ${a.name} </button>
-        <button class="btn ghost" id="home-switch-lang">بدّل إلى ${LANGS[lang === "nl" ? "de" : "nl"].name} ${LANGS[lang === "nl" ? "de" : "nl"].flag}</button>
+      <div class="row hero-actions">
+        ${nxt ? `<button class="btn primary" id="home-continue">تابِع: ${esc(nxt.lesson.title)}</button>` : ""}
+        <button class="btn hero-ghost" id="home-chat">تدرّب مع ${a.name}</button>
+      </div></div></div>
+    <div class="home-grid">
+      <div class="card goal-card">
+        <div class="goal-ring" style="--p:${goalPct}" role="img" aria-label="هدف اليوم ${todayPts} من ${goal} نقطة">
+          <b>${todayPts}</b><small>من ${goal}</small></div>
+        <div><h3>هدف اليوم</h3>
+          <p class="muted">${todayPts >= goal ? "أنجزت هدف اليوم. أحسنت!" : `اجمع ${goal - todayPts} نقطة أخرى اليوم: درس، اختبار، أو محادثة صوتية.`}</p>
+          <div class="week-dots" aria-label="سلسلة أيامك">${weekDots()}</div>
+          <p class="muted streak-line">سلسلة ${P.streak.count} يوم متتالٍ</p></div>
       </div>
+      <div class="stat-grid">
+        <div class="card stat-card"><div class="num">${P.points}</div><div class="lbl">نقطة</div></div>
+        <div class="card stat-card"><div class="num">${doneCount}/${list.length}</div><div class="lbl">درس مكتمل (${LANGS[lang].name})</div></div>
+        <div class="card stat-card"><div class="num">${Object.keys(P.learned).length}</div><div class="lbl">عبارة تعلّمتها</div></div>
+        <div class="card stat-card"><div class="num">${pct}٪</div><div class="lbl">تقدّم المنهج</div></div>
+      </div>
+    </div>
+    ${nxt ? `<button type="button" class="card continue-card" id="home-continue-card">
+      <span class="lesson-cover cover-${nxt.idx % 3}"><b>${nxt.idx + 1}</b><small>${esc(nxt.lesson.level)}</small></span>
+      <span class="grow"><span class="badge teal">الدرس التالي</span>
+        <h3>${esc(nxt.lesson.title)}</h3>
+        <span class="meta">${nxt.lesson.items.length} عبارات · أولها: <span dir="ltr">${esc(nxt.lesson.items[0].phrase)}</span></span>
+        <span class="progressbar slim"><i style="width:${pct}%"></i></span></span>
+      <span class="continue-arrow" aria-hidden="true">←</span></button>` : ""}
+    <h3 class="section-title">مسار ${LANGS[lang].name}</h3>
+    <div class="path-row">
+      ${list.map((l, i) => { const done = lessonDone(l), open = lessonUnlocked(lang, i);
+        return `<button type="button" class="path-card ${done ? "done" : ""} ${open ? "" : "locked"}" data-path="${i}" ${open ? "" : "disabled"}>
+          <span class="lesson-cover cover-${i % 3}"><b>${done ? "✓" : i + 1}</b><small>${esc(l.level)}</small></span>
+          <b>${esc(l.title)}</b><small>${done ? "مكتمل" : open ? l.items.length + " عبارات" : "مقفل"}</small></button>`; }).join("")}
+    </div>
+    <div class="row home-switch">
+      <button class="btn teal" id="home-lessons">كل الدروس</button>
+      <button class="btn ghost" id="home-switch-lang">بدّل إلى ${LANGS[lang === "nl" ? "de" : "nl"].name} (${LANGS[lang === "nl" ? "de" : "nl"].flag})</button>
     </div>`;
   const cont = $("#home-continue");
   if (cont) cont.onclick = () => openLesson(lang, nxt.idx);
+  const cc = $("#home-continue-card");
+  if (cc) cc.onclick = () => openLesson(lang, nxt.idx);
+  $$("#view-home [data-path]").forEach((b) => b.onclick = () => openLesson(lang, +b.dataset.path));
   $("#home-lessons").onclick = () => show("lessons");
   $("#home-chat").onclick = () => show("chat");
   $("#home-switch-lang").onclick = () => { P.lang = lang === "nl" ? "de" : "nl"; saveProgress(); renderHome(); };
@@ -445,11 +481,11 @@ function renderHome() {
 function renderLessons() {
   const lang = P.lang, list = lessons[lang];
   $("#view-lessons").innerHTML = `
-    <h2>منهج ${LANGS[lang].name} ${LANGS[lang].flag}</h2>
+    <h2>منهج ${LANGS[lang].name} <span class="badge teal">${LANGS[lang].flag}</span></h2>
     <p class="muted">دروس متدرجة: أكمل اختبار الدرس بنسبة ٦٠٪ على الأقل لفتح الدرس التالي.</p>
     <div class="lang-switch" role="group" aria-label="اختيار اللغة">
       ${Object.entries(LANGS).map(([k, l]) =>
-        `<button type="button" data-lang="${k}" class="${k === lang ? "active" : ""}">${l.flag} ${l.name}</button>`).join("")}
+        `<button type="button" data-lang="${k}" class="${k === lang ? "active" : ""}">${l.name} (${l.flag})</button>`).join("")}
     </div>
     <div class="lesson-list">
     ${list.length ? list.map((l, i) => {
@@ -457,7 +493,7 @@ function renderLessons() {
       const best = P.quizBest[l.id];
       return `<button type="button" class="card lesson-item ${done ? "done" : ""} ${open ? "" : "locked"}"
           data-lesson="${i}" ${open ? "" : "disabled aria-disabled='true'"}>
-        <span class="idx">${done ? "" : open ? i + 1 : ""}</span>
+        <span class="lesson-cover cover-${i % 3}"><b>${done ? "✓" : open ? i + 1 : "🔒".slice(0,0) + "•"}</b><small>${esc(l.level)}</small></span>
         <span class="grow"><h3>${esc(l.title)}</h3>
           <span class="meta">${l.items.length} عبارات · المستوى ${esc(l.level)}${best != null ? ` · أفضل نتيجة ${best}٪` : ""}</span></span>
         ${done ? `<span class="badge">مكتمل</span>` : open ? `<span class="badge teal">ابدأ</span>` : `<span class="badge">مقفل</span>`}
@@ -482,14 +518,19 @@ function renderLesson() {
     <p class="muted">استمع إلى كل عبارة وكرّرها بصوت مرتفع، ثم علّمها بأنها تعلّمتها. (${learnedCount}/${lesson.items.length})</p>
     ${lesson.items.map((it) => `
       <div class="card sentence">
-        <button class="icon-btn speak" data-speak="${esc(it.phrase)}" aria-label="استمع إلى العبارة"></button>
+        <button class="icon-btn speak" data-speak="${esc(it.phrase)}" aria-label="استمع إلى العبارة">▶</button>
         <div class="grow">
           <div class="phrase" dir="ltr">${esc(it.phrase)}</div>
           <div class="pron">النطق: ${esc(it.pron)}</div>
           <div class="meaning">المعنى: ${esc(it.meaning)}</div>
         </div>
         <button class="icon-btn ${P.learned[it.id] ? "learned" : ""}" data-learn="${esc(it.id)}"
-          aria-label="${P.learned[it.id] ? "تعلّمتها" : "علّمها كمتعلَّمة"}" aria-pressed="${Boolean(P.learned[it.id])}"></button>
+          aria-label="${P.learned[it.id] ? "تعلّمتها" : "علّمها كمتعلَّمة"}" aria-pressed="${Boolean(P.learned[it.id])}">${P.learned[it.id] ? "✓" : "+"}</button>
+        <div class="pron-row">
+          <button class="btn ghost pron-btn" type="button" data-pron="${esc(it.id)}">تدرّب على النطق</button>
+          ${P.pronBest && P.pronBest[it.id] ? `<span class="badge">أفضل نطق: ${P.pronBest[it.id]}٪</span>` : ""}
+          <span class="pron-result" id="pron-${esc(it.id)}" role="status"></span>
+        </div>
       </div>`).join("")}
     <button class="btn primary big" id="lesson-quiz">ابدأ التمرين والاختبار </button>
     <p class="fineprint">نقطتان لكل عبارة تتعلّمها، وخمس نقاط لكل إجابة صحيحة، وعشرون نقطة مكافأة عند إكمال الدرس.</p>`;
@@ -501,7 +542,35 @@ function renderLesson() {
     else { P.learned[id] = today(); addPoints(2, "عبارة جديدة"); }
     saveProgress(); renderLesson();
   });
+  $$("#view-lesson [data-pron]").forEach((b) => b.onclick = () => practicePronunciation(lang, lesson, b));
   $("#lesson-quiz").onclick = () => startQuiz(lang, currentLesson.idx);
+}
+
+async function practicePronunciation(lang, lesson, btn) {
+  const it = lesson.items.find((x) => x.id === btn.dataset.pron);
+  const slot = document.getElementById("pron-" + it.id);
+  if (!window.ArqenVoice || !ArqenVoice.recognitionSupported()) {
+    slot.textContent = "التعرّف الصوتي غير متاح في هذا المتصفح. جرّب Chrome، أو كرّر العبارة بصوت مرتفع بعد الاستماع.";
+    return;
+  }
+  btn.disabled = true; btn.textContent = "أستمع إليك… تكلّم الآن";
+  try {
+    const heard = await ArqenVoice.recognize(LANGS[lang].tts);
+    const r = ArqenVoice.pronunciationScore(it.phrase, heard);
+    P.pronBest = P.pronBest || {};
+    const firstGood = r.score >= 75 && !(P.pronBest[it.id] >= 75);
+    P.pronBest[it.id] = Math.max(P.pronBest[it.id] || 0, r.score);
+    if (r.score >= 75 && !P.learned[it.id]) P.learned[it.id] = today();
+    if (firstGood) addPoints(5, "نطق صحيح");
+    saveProgress();
+    slot.innerHTML = `<b>${r.score}٪</b> — ${esc(ArqenVoice.verdict(r.score))}` +
+      (r.missing.length ? ` ركّز على: <span dir="ltr">${esc(r.missing.join(" · "))}</span>` : "") +
+      `<br><span class="muted">سمعتك تقول: <span dir="ltr">${esc(heard)}</span></span>`;
+  } catch (err) {
+    slot.textContent = err.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "تدرّب على النطق";
+  }
 }
 
 /* ---------- التمارين والاختبارات ---------- */
@@ -542,7 +611,7 @@ function renderQuiz() {
     <div class="card" style="margin-top:18px">
       <div class="quiz-q">${esc(q.prompt)}
         ${q.phrase ? `<span class="phrase" dir="ltr">${esc(q.phrase)}</span>
-          <button class="icon-btn speak" id="quiz-speak" aria-label="استمع"></button>` : ""}
+          <button class="icon-btn speak" id="quiz-speak" aria-label="استمع">▶</button>` : ""}
       </div>
       ${q.type === "typing" ? `
         <input class="type-input" id="quiz-input" dir="ltr" autocomplete="off" autocapitalize="off"
@@ -605,7 +674,7 @@ function renderQuizResult() {
       <div style="font-size:3.4rem">${pass ? "" : ""}</div>
       <h2>${pass ? "مبارك! أكملت الدرس" : "محاولة جيدة، واصل التدريب"}</h2>
       <p class="muted">نتيجتك في «${esc(quiz.lesson.title)}»: <b>${quiz.correct} من ${total} (${pct}٪)</b>
-      ${firstPass ? "<br>حصلت على مكافأة إكمال الدرس: +٢٠ نقطة ⭐" : ""}
+      ${firstPass ? "<br>حصلت على مكافأة إكمال الدرس: +٢٠ نقطة" : ""}
       ${pass && nxt ? `<br>فُتح الدرس التالي: «${esc(nxt.title)}» ` : ""}
       ${!pass ? "<br>تحتاج إلى ٦٠٪ على الأقل لفتح الدرس التالي. راجع العبارات ثم أعد الاختبار." : ""}</p>
       <div class="row" style="justify-content:center;margin-top:16px">
@@ -743,7 +812,8 @@ function renderChat() {
   $("#view-chat").innerHTML = `
     <div class="chat-head">${robotSVG(P.assistant)}
       <div><h2 style="margin:0">${a.name}</h2>
-      <span class="muted">مساعدك في ${LANGS[P.lang].name} ${LANGS[P.lang].flag} · يصحّح ويشرح بالفصحى</span></div>
+      <span class="muted">مساعدك في ${LANGS[P.lang].name} (${LANGS[P.lang].flag}) · يصحّح ويشرح بالفصحى</span>
+      <span class="chat-status" id="chat-status" role="status">${chatStatusText()}</span></div>
     </div>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
     <div class="chips">
@@ -754,11 +824,24 @@ function renderChat() {
     <form class="chat-form" id="chat-form">
       <input id="chat-input" autocomplete="off" placeholder="اكتب عبارتك ب${LANGS[P.lang].name} أو سؤالك بالعربية…"
         aria-label="رسالتك إلى المساعد" maxlength="300">
+      <button class="btn ghost mic-btn" type="button" id="chat-mic" aria-label="تكلّم بالميكروفون">تكلّم</button>
       <button class="btn primary send" type="submit">إرسال</button>
     </form>
     <p class="fineprint">ردود ${a.name} تعليمية وقد تخطئ أحيانًا. إن لاحظت خطأً فاستخدم زر التبليغ أسفل الردّ.</p>`;
   drawChat();
   $$("#view-chat [data-chip]").forEach((b) => b.onclick = () => sendChat(b.dataset.chip));
+  $("#chat-mic").onclick = async () => {
+    const btn = $("#chat-mic");
+    if (!window.ArqenVoice || !ArqenVoice.recognitionSupported()) {
+      toast("التعرّف الصوتي غير متاح في هذا المتصفح. جرّب Chrome على أندرويد أو الحاسوب.", 5000); return;
+    }
+    btn.disabled = true; btn.textContent = "أستمع…";
+    try {
+      const heard = await ArqenVoice.recognize(LANGS[P.lang].tts);
+      if (heard) sendChat(heard);
+    } catch (err) { toast(err.message, 5000); }
+    finally { btn.disabled = false; btn.textContent = "تكلّم"; }
+  };
   $("#chat-form").onsubmit = (e) => {
     e.preventDefault();
     const v = $("#chat-input").value.trim();
@@ -769,20 +852,49 @@ function drawChat() {
   const log = $("#chat-log"); if (!log) return;
   log.innerHTML = P.chat.map((m, i) => m.who === "me"
     ? `<div class="msg me">${esc(m.text)}</div>`
-    : `<div class="msg bot">${esc(m.text)}
+    : `<div class="msg-row">${robotSVG(P.assistant)}<div class="msg bot">${esc(m.text)}
         ${m.phrase ? `<div class="phrase" dir="ltr">${esc(m.phrase)}</div>
           <div class="pron">النطق: ${esc(m.pron || "")}</div>
           <div class="meaning">المعنى: ${esc(m.meaning || "")}</div>` : ""}
         <div class="msg-tools">
           ${m.phrase ? `<button type="button" data-say="${i}" aria-label="استمع إلى العبارة">استمع</button>` : ""}
           <button type="button" class="report-btn" data-report="${i}" aria-label="تبليغ عن هذا الرد">تبليغ</button>
-        </div></div>`).join("");
+          ${m.source ? `<span class="msg-source">${m.source === "live" ? "ذكاء حي" : "وضع محلي"}</span>` : ""}
+        </div></div></div>`).join("");
   $$("#chat-log [data-say]").forEach((b) => b.onclick = () => speak(P.chat[+b.dataset.say].phrase, P.lang));
   $$("#chat-log [data-report]").forEach((b) => b.onclick = () => openReport(P.chat[+b.dataset.report]));
   log.scrollTop = log.scrollHeight;
   window.scrollTo({ top: document.body.scrollHeight });
 }
-function sendChat(text) {
+let liveChatState = "unknown"; // unknown | live | unavailable
+function chatStatusText() {
+  if (!CLOUD) return "الوضع المحلي: ردود من منهجك على هذا الجهاز.";
+  if (!user || user.mode !== "cloud") return "سجّل الدخول لتفعيل الذكاء الحي؛ الآن تعمل بالوضع المحلي.";
+  if (liveChatState === "live") return "الذكاء الحي مفعّل: محادثة وتصحيح حر.";
+  if (liveChatState === "unavailable") return "الذكاء الحي غير منشور بعد؛ تعمل بالوضع المحلي من منهجك.";
+  return "محادثة وتصحيح بالفصحى، مع زر تبليغ أسفل كل ردّ.";
+}
+async function liveReply(text) {
+  if (!CLOUD || !user || user.mode !== "cloud" || !session) throw new Error("no_cloud_session");
+  await refreshSessionIfNeeded();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 22000);
+  try {
+    const res = await fetch(SUPABASE_URL + "/functions/v1/chat", {
+      method: "POST", signal: ctrl.signal,
+      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + session.access_token,
+        "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text.slice(0, 600), lang: P.lang, assistant: P.assistant,
+        history: P.chat.slice(-9, -1).map((m) => ({ who: m.who, text: m.text })) })
+    });
+    if (!res.ok) throw new Error("chat_fn_" + res.status);
+    const data = await res.json();
+    if (!data || !data.text) throw new Error("chat_fn_empty");
+    return { text: data.text, phrase: data.phrase || "", pron: data.pron || "",
+      meaning: data.meaning || "", source: "live" };
+  } finally { clearTimeout(timer); }
+}
+async function sendChat(text) {
   P.chat.push({ who: "me", text });
   if (CLOUD && user && user.mode === "cloud") {
     refreshSessionIfNeeded().then(() => sbFetch("/rest/v1/chat_messages", { method: "POST",
@@ -793,14 +905,23 @@ function sendChat(text) {
   saveProgress(false); drawChat();
   const log = $("#chat-log");
   const typing = document.createElement("div");
-  typing.className = "msg bot"; typing.innerHTML = `<span class="typing"><i></i><i></i><i></i></span>`;
+  typing.className = "msg-row";
+  typing.innerHTML = `${robotSVG(P.assistant)}<div class="msg bot typing-msg">يكتب…</div>`;
   log.appendChild(typing); window.scrollTo({ top: document.body.scrollHeight });
-  setTimeout(() => {
-    const reply = assistantReply(text);
-    P.chat.push({ who: "bot", ...reply });
-    P.chat = P.chat.slice(-80);
-    touchStreak(); saveProgress(); drawChat();
-  }, 550);
+  let reply;
+  try {
+    reply = await liveReply(text);
+    liveChatState = "live";
+  } catch {
+    // fallback صريح: لا ندّعي ذكاءً حيًا وهو غير منشور
+    if (liveChatState !== "live") liveChatState = "unavailable";
+    reply = { ...assistantReply(text), source: "local" };
+  }
+  typing.remove();
+  P.chat.push({ who: "bot", ...reply });
+  P.chat = P.chat.slice(-80);
+  touchStreak(); saveProgress(); drawChat();
+  const st = $("#chat-status"); if (st) st.textContent = chatStatusText();
 }
 
 /* ---------- التبليغ ---------- */
@@ -960,7 +1081,7 @@ function renderSettings() {
       <div class="setting-row"><div><b>لغة التعلّم</b><div class="desc">اللغة المعروضة في الدروس والدردشة</div></div>
         <div class="row">
           ${Object.entries(LANGS).map(([k, l]) =>
-            `<button class="btn ${P.lang === k ? "teal" : "ghost"}" data-set-lang="${k}">${l.flag} ${l.name}</button>`).join("")}
+            `<button class="btn ${P.lang === k ? "teal" : "ghost"}" data-set-lang="${k}">${l.name} (${l.flag})</button>`).join("")}
         </div></div>
       <div class="setting-row"><div><b>النطق الصوتي</b><div class="desc">تشغيل صوت العبارات عند الضغط على </div></div>
         <label class="switch"><input type="checkbox" id="set-tts" ${P.settings.tts ? "checked" : ""} aria-label="النطق الصوتي"><i></i></label></div>
