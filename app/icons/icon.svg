@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Arqen">
+  <rect width="512" height="512" rx="112" fill="#0B5563"/>
+  <!-- arch / pillars: أركان -->
+  <path d="M96 416V256a160 160 0 0 1 320 0v160h-64V256a96 96 0 0 0-192 0v160z" fill="#FFFFFF"/>
+  <rect x="96" y="416" width="64" height="28" rx="8" fill="#F28C28"/>
+  <rect x="352" y="416" width="64" height="28" rx="8" fill="#F28C28"/>
+  <!-- open book -->
+  <path d="M256 300c-34-22-78-26-112-14v104c34-12 78-8 112 14 34-22 78-26 112-14V286c-34-12-78-8-112 14z" fill="#F28C28"/>
+  <path d="M256 300v104" stroke="#0B5563" stroke-width="10" stroke-linecap="round"/>
+  <path d="M172 318c22-6 44-4 62 6M172 348c22-6 44-4 62 6M278 324c18-10 40-12 62-6M278 354c18-10 40-12 62-6" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <!-- speech dot -->
+  <circle cx="256" cy="196" r="26" fill="#F28C28"/>
+  <circle cx="246" cy="196" r="5" fill="#FFFFFF"/>
+  <circle cx="266" cy="196" r="5" fill="#FFFFFF"/>
+</svg>
