@@ -677,3 +677,34 @@ html[data-theme="dark"] .chat-state-label{color:#FFC79A}
   .chat-form .mic-btn{flex:none;padding-inline:14px}
   .chat-form .send{flex:none;padding-inline:20px}
 }
+
+/* ===== مرحلة 1: كلام فوري + تقرير أخطاء + هدف يومي ===== */
+.talk-now{min-height:56px;font-size:1.08rem}
+.guest-note{margin-top:12px;color:#fff;font-size:.94rem}
+.link-btn{background:none;border:0;color:#fff;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer;padding:4px;min-height:44px}
+.reminder-card{display:flex;gap:12px;align-items:center;margin:16px 0;flex-wrap:wrap}
+.reminder-card .grow{flex:1 1 220px;min-width:0}
+.goal-pick{margin-top:8px}
+.chip.chip-on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chat-session-actions{justify-content:center;margin-top:12px;flex-wrap:wrap}
+.chat-session-actions .btn{min-height:48px}
+.error-report{margin-top:12px;display:grid;gap:10px}
+.error-report h4{margin:6px 0 0}
+.err-item{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px;overflow-wrap:anywhere}
+.err-fix{margin:8px 0;font-size:1.02rem;unicode-bidi:isolate}
+.err-ex p{margin:0 0 8px;font-weight:700}
+.err-ex .options{display:grid;gap:8px}
+.err-ex .option{min-height:48px;text-align:left;overflow-wrap:anywhere}
+@media(max-width:560px){
+  .reminder-card .btn{flex:1 1 120px}
+  .chat-session-actions .btn{flex:1 1 100%}
+  .hero-actions .talk-now{flex:1 1 100%}
+}
+
+/* فقاعة مدمجة بلا فراغ ميت */
+.msg{padding:12px 16px;line-height:1.55}
+.msg .phrase{margin-top:8px;font-size:1.12rem}
+.msg .pron,.msg .meaning{margin-top:2px}
+.msg-tools{margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.msg-row{align-items:flex-start}
+.chat-log{gap:10px}

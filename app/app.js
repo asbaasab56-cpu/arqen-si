@@ -66,8 +66,9 @@ function freshProgress() {
   return {
     assistant: "rami", lang: "nl", onboarded: false, points: 0,
     learned: {}, completed: {}, quizBest: {}, pronBest: {}, srs: {}, premium: null,
-    daily: { date: "", points: 0 },
-    streak: { count: 0, last: "" },
+    daily: { date: "", points: 0, seconds: 0 },
+    streak: { count: 0, last: "", freeze: 1, freezeWeek: "" },
+    goalMin: 5, goalPath: "daily", sessionErrors: [], sessionMsgs: 0, reminderDismissed: "", savePromptShown: false,
     settings: { tts: true, theme: "light" },
     chat: [], reports: [], updatedAt: ""
   };
@@ -77,6 +78,9 @@ function loadProgress() {
   P = Object.assign(freshProgress(), store.get(progressKey(), {}));
   P.settings = Object.assign({ tts: true, theme: "light" }, P.settings || {});
   P.srs = P.srs || {}; P.learned = P.learned || {}; P.completed = P.completed || {};
+  P.daily = Object.assign({ date: "", points: 0, seconds: 0 }, P.daily || {});
+  P.streak = Object.assign({ count: 0, last: "", freeze: 1, freezeWeek: "" }, P.streak || {});
+  P.sessionErrors = P.sessionErrors || []; P.goalMin = P.goalMin || 5; P.goalPath = P.goalPath || "daily";
   P.lang = APP_LANG; // أي تقدّم قديم بلغة أخرى يُعاد للهولندية في هذا التطبيق
   applyTheme(P.settings.theme);
 }
@@ -113,16 +117,42 @@ function renderTopStats() {
   $("#stat-streak").textContent = P.streak.count;
   renderSyncPill();
 }
+const dayDiff = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
 function touchStreak() {
   const t = today();
   if (P.streak.last === t) return;
-  const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
-  P.streak.count = P.streak.last === y ? P.streak.count + 1 : 1;
+  // يوم سماح واحد كل أسبوع، لا يتراكم (قاعدة صريحة)
+  const week = t.slice(0, 4) + "-W" + Math.ceil((Date.parse(t) - Date.parse(t.slice(0,4)+"-01-01")) / 6048e5);
+  if (P.streak.freezeWeek !== week) { P.streak.freeze = 1; P.streak.freezeWeek = week; }
+  if (!P.streak.last) P.streak.count = 1;
+  else {
+    const gap = dayDiff(t, P.streak.last);
+    if (gap === 1) P.streak.count += 1;
+    else if (gap === 2 && P.streak.freeze > 0) {
+      P.streak.freeze -= 1; P.streak.count += 1;
+      setTimeout(() => toast("استُهلك يوم السماح الأسبوعي وحُفظت سلسلتك. لا تفوّت غدًا!", 5200), 600);
+    } else P.streak.count = 1;
+  }
   P.streak.last = t;
 }
+function dailySeconds() { return (P.daily && P.daily.date === today()) ? (P.daily.seconds || 0) : 0; }
+function goalMet() { return dailySeconds() >= (P.goalMin || 5) * 60; }
+let lastInteract = Date.now();
+["pointerdown","keydown","touchstart"].forEach(ev => document.addEventListener(ev, () => { lastInteract = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (!P || !user || document.hidden) return;
+  if (!["chat","lesson","quiz","review"].includes(view)) return;
+  if (Date.now() - lastInteract > 90000) return; // وقت كلام/تعلّم فعلي، لا وقت فتح الصفحة
+  if (!P.daily || P.daily.date !== today()) P.daily = { date: today(), points: 0, seconds: 0 };
+  const before = goalMet();
+  P.daily.seconds = (P.daily.seconds || 0) + 5;
+  touchStreak();
+  if (!before && goalMet()) { addPoints(10, "أنجزت هدف اليوم"); toast("أنجزت هدف اليوم! سلسلتك محفوظة.", 5200); }
+  saveProgress(false);
+}, 5000);
 function addPoints(n, why) {
   P.points += n; touchStreak();
-  if (!P.daily || P.daily.date !== today()) P.daily = { date: today(), points: 0 };
+  if (!P.daily || P.daily.date !== today()) P.daily = { date: today(), points: 0, seconds: 0 };
   P.daily.points += n;
   if (why) toast(`+${n} نقطة — ${why}`);
 }
@@ -488,7 +518,30 @@ async function enterApp() {
   $("#onboard-screen").classList.add("hidden");
   $("#app").classList.remove("hidden");
   renderTopStats();
-  show("home");
+  show(window._arqenStartView || "home"); window._arqenStartView = null;
+  maybeReminder();
+}
+function maybeReminder() {
+  if (!P || P.reminderDismissed === today() || goalMet()) return;
+  const atRisk = P.streak.count > 0 && P.streak.last && dayDiff(today(), P.streak.last) === 1;
+  if (atRisk) setTimeout(() => toast(`سلسلتك ${P.streak.count} يوم في خطر: ${P.goalMin} دقائق اليوم تحفظها.`, 6000), 900);
+}
+async function enterAsGuest(startView) {
+  user = { id: "guest", email: "", name: "زائرنا", mode: "guest" };
+  store.set("arqen-user", user);
+  window._arqenStartView = startView || "chat";
+  await enterApp();
+  if (!P.onboarded) { // كلام فوري قبل أي تهيئة/تسجيل
+    P.onboarded = true; saveProgress(false);
+    $("#onboard-screen").classList.add("hidden"); $("#app").classList.remove("hidden");
+    renderTopStats(); show(window._arqenStartView || "chat"); window._arqenStartView = null;
+  }
+}
+function promptSaveProgress() {
+  if (!user || user.mode !== "guest") return;
+  $("#app").classList.add("hidden"); $("#auth-screen").classList.remove("hidden");
+  setAuthMode("signup");
+  authOk("احفظ تقدّمك وسلسلتك وتقرير أخطائك بحساب مجاني، ثم تابع من حيث وقفت.");
 }
 let obAssistant = "rami";
 function renderOnboard() {
@@ -529,11 +582,11 @@ function renderHome() {
   const pct = list.length ? Math.round(doneCount / list.length * 100) : 0;
   const nxt = nextLesson(lang);
   const a = ASSISTANTS[P.assistant];
-  const goal = 50;
+  const goal = (P.goalMin || 5) * 60;
   const due = dueReviewItems(lang);
   const learnedInLang = allItems(lang).filter((it) => P.learned[it.id]).length;
   const lockedPrem = lockedPremiumCount(lang);
-  const todayPts = (P.daily && P.daily.date === today()) ? P.daily.points : 0;
+  const todayPts = dailySeconds(); const todayMin = Math.floor(todayPts / 60);
   const goalPct = Math.min(100, Math.round(todayPts / goal * 100));
   $("#view-home").innerHTML = `
     <div class="hero">${robotSVG(P.assistant)}
@@ -543,17 +596,29 @@ function renderHome() {
         ? `درس اليوم: «${esc(nxt.lesson.title)}».`
         : "أحسنت! أكملت كل دروس الهولندية المتاحة، راجعها لترسيخها."}</p>
       <div class="row hero-actions">
-        ${nxt ? `<button class="btn primary" id="home-continue">تابِع: ${esc(nxt.lesson.title)}</button>` : ""}
-        <button class="btn hero-ghost" id="home-chat">تدرّب مع ${a.name}</button>
-      </div></div></div>
+        <button class="btn primary talk-now" id="home-chat">تحدّث الآن مع ${a.name} — ${P.goalMin} دقائق</button>
+        ${nxt ? `<button class="btn hero-ghost" id="home-continue">تابِع: ${esc(nxt.lesson.title)}</button>` : ""}
+      </div>
+      ${user.mode === "guest" ? `<p class="guest-note">أنت تتعلّم كزائر دون تسجيل. <button type="button" class="link-btn" id="home-save">احفظ تقدّمك بحساب</button> متى شئت.</p>` : ""}
+      </div></div>
+    ${!goalMet() && P.reminderDismissed !== today() ? `<div class="card reminder-card" role="status">
+      <div class="grow"><b>تذكير اليوم:</b> ${Math.max(0, P.goalMin - todayMin)} دقائق متبقية لهدفك${P.streak.count ? ` وسلسلة ${P.streak.count} يوم` : ""}. يوم سماحك الأسبوعي: ${P.streak.freeze ? "متاح" : "مستهلك"}.</div>
+      <button class="btn teal" id="home-remind-go">ابدأ الآن</button>
+      <button class="btn ghost" id="home-remind-x" aria-label="إخفاء التذكير اليوم">لاحقًا</button></div>` : ""}
     <div class="home-grid">
       <div class="card goal-card">
         <div class="goal-ring" style="--p:${goalPct}" role="img" aria-label="هدف اليوم ${todayPts} من ${goal} نقطة">
-          <b>${todayPts}</b><small>من ${goal}</small></div>
-        <div><h3>هدف اليوم</h3>
-          <p class="muted">${todayPts >= goal ? "أنجزت هدف اليوم. أحسنت!" : `اجمع ${goal - todayPts} نقطة أخرى اليوم: درس، اختبار، أو محادثة صوتية.`}</p>
+          <b>${todayMin}</b><small>من ${P.goalMin} دقائق</small></div>
+        <div><h3>هدف اليوم: ${P.goalMin} دقائق تعلّم</h3>
+          <p class="muted">${goalMet() ? "أنجزت هدف اليوم. أحسنت!" : `بقيت ${Math.max(1, Math.ceil((goal - todayPts) / 60))} دقائق: محادثة صوتية أو درس أو مراجعة.`}</p>
+          <div class="row goal-pick" role="group" aria-label="مسارك حسب الهدف">
+            ${[["daily","حياة يومية"],["work","عمل"],["inburgering","اندماج"]].map(([k,l]) => `<button type="button" class="chip ${P.goalPath === k ? "chip-on" : ""}" data-path-goal="${k}">${l}</button>`).join("")}
+          </div>
+          <div class="row goal-pick" role="group" aria-label="اختر هدفك اليومي">
+            ${[3,5].map(m => `<button type="button" class="chip ${P.goalMin === m ? "chip-on" : ""}" data-goal="${m}">${m} دقائق</button>`).join("")}
+          </div>
           <div class="week-dots" aria-label="سلسلة أيامك">${weekDots()}</div>
-          <p class="muted streak-line">سلسلة ${P.streak.count} يوم متتالٍ</p></div>
+          <p class="muted streak-line">سلسلة ${P.streak.count} يوم · يوم سماح أسبوعي: ${P.streak.freeze ? "متاح" : "مستهلك"}</p></div>
       </div>
       <div class="stat-grid">
         <div class="card stat-card"><div class="num">${P.points}</div><div class="lbl">نقطة</div></div>
@@ -601,6 +666,12 @@ function renderHome() {
   $$("#view-home [data-path]").forEach((b) => b.onclick = () => openLesson(lang, +b.dataset.path));
   $("#home-lessons").onclick = () => show("lessons");
   $("#home-chat").onclick = () => show("chat");
+  const hs = $("#home-save"); if (hs) hs.onclick = promptSaveProgress;
+  const rg = $("#home-remind-go"); if (rg) rg.onclick = () => show("chat");
+  const rx = $("#home-remind-x"); if (rx) rx.onclick = () => { P.reminderDismissed = today(); saveProgress(false); renderHome(); };
+  $$("#view-home [data-goal]").forEach(b => b.onclick = () => { P.goalMin = +b.dataset.goal; saveProgress(false); renderHome(); });
+  $$("#view-home [data-path-goal]").forEach(b => b.onclick = () => { P.goalPath = b.dataset.pathGoal; saveProgress(false); renderHome();
+    toast({ daily: "مسارك: هولندية الحياة اليومية", work: "مسارك: هولندية العمل", inburgering: "مسارك: التحضير للاندماج" }[P.goalPath]); });
   const hr = $("#home-review"); if (hr) hr.onclick = startReview;
   $("#home-share").onclick = () => shareApp();
   const hp = $("#home-premium"); if (hp) hp.onclick = () => show("subscribe");
@@ -980,6 +1051,27 @@ function assistantReply(raw) {
       phrase: target.phrase, pron: target.pron, meaning: target.meaning };
   }
 
+  // نية الهوية والتحية والأسئلة العامة أولًا — بشخصية المساعد، لا مطابقة منهج عشوائية
+  if (/(من انت|من أنت|اسمك|عرف بنفسك|من تكون)/.test(ar))
+    return { text: `أنا ${a.name}، مدربك الشخصي في أركان لتعليم الهولندية بالعربية الفصحى. أتحدث معك، أصحّح جملك، وأحوّل أخطاءك إلى تمارين. جرّب أن تقول لي بالهولندية: كيف حالك؟`,
+      phrase: "Hoe gaat het met jou?", pron: "هو خات هيت ميت ياو؟", meaning: "كيف حالك؟" };
+  if (/^(السلام|مرحبا|اهلا|صباح الخير|مساء الخير|هلا)/.test(ar) || /^(hallo|hello|hi|goedemorgen|goedemiddag|goedenavond)\b/.test(norm)) {
+    const greet = items[0];
+    return { text: `مرحبًا بك! أنا ${a.name}. نتدرّب اليوم على الهولندية: اكتب أو قل عبارة لأصحّحها، أو اختر مهمة واقعية في الأسفل.`,
+      ...(greet ? { phrase: greet.phrase, pron: greet.pron, meaning: greet.meaning } : {}) };
+  }
+  // مهام واقعية: عمل/طبيب/بلدية/سكن
+  const SCEN = [
+    [/مهمه عمل|في العمل|مقابله عمل/, "لنلعب دور مقابلة عمل. أنا صاحب العمل، وأنت تجيب بالهولندية. أبدأ: لماذا تريد هذا العمل؟", "Ik wil graag werken omdat ik ervaring heb.", "إك ڤيل خراخ ڤيركن أومدات إك إرفارينخ هيب", "أريد العمل لأن لدي خبرة."],
+    [/مهمه طبيب|عند الطبيب|موعد طبيب/, "لنلعب دور موعد عند الطبيب. قل لي بالهولندية أين تشعر بالألم، وسأصحّحك.", "Ik heb pijn in mijn rug.", "إك هيب باين إن ماين روخ", "أشعر بألم في ظهري."],
+    [/مهمه بلديه|في البلديه|gemeente/, "لنلعب دور مراجعة البلدية. اطلب موعدًا بالهولندية وسأصحّح صياغتك.", "Ik wil een afspraak maken bij de gemeente.", "إك ڤيل أن أفسبروك ماكن باي دي خمينته", "أريد حجز موعد في البلدية."],
+    [/مهمه سكن|بحث عن سكن|استئجار/, "لنلعب دور البحث عن سكن. اسأل عن الإيجار بالهولندية وسأصحّحك.", "Hoeveel is de huur per maand?", "هوفيل إس دي هور بير ماند؟", "كم الإيجار في الشهر؟"]
+  ];
+  for (const [re, text, phrase, pron, meaning] of SCEN)
+    if (re.test(ar)) return { text, phrase, pron, meaning };
+  if (/(ماذا تستطيع|شنو تعمل|ما هي وظيفتك|كيف تساعدني|مساعده)/.test(ar))
+    return { text: `أستطيع أن أتحدث معك بالهولندية وأصحّح أخطاء de/het وترتيب الفعل، وأدرّبك على مهام واقعية: عمل، طبيب، بلدية، سكن. اختر مهمة في الأسفل أو قل: علّمني عبارة جديدة.` };
+
   // أخطاء شائعة معروفة
   for (const [re, fix, pron, meaning] of COMMON_ERRORS[lang])
     if (re.test(norm)) return { text: "قريب جدًا! لكن الصياغة الصحيحة هي:", phrase: fix, pron, meaning };
@@ -1033,10 +1125,18 @@ function assistantReply(raw) {
   const howAsk = ar.match(/(?:كيف اقول|كيف أقول)\s+(.+)/) || ar.match(/كيف اقول\s+(.+)/);
   const arQuery = (howAsk ? howAsk[1] : ar).replace(/[؟?]/g, "").trim();
   if (/[\u0600-\u06FF]/.test(text) && arQuery.length >= 2) {
-    const it = items.filter((x) => normAr(x.meaning).includes(arQuery) ||
-      arQuery.split(" ").some((w) => w.length >= 3 && normAr(x.meaning).includes(w)))
-      .sort((a, b) => a.meaning.length - b.meaning.length)[0];
-    if (it) return { text: `ب${LANGS[lang].name} تقول ما يلي:`, phrase: it.phrase, pron: it.pron, meaning: it.meaning };
+    // مطابقة بثقة عالية فقط: كلمات كاملة لا أجزاء كلمات (منع «انت» داخل «انتبه»)
+    const qWords = arQuery.split(" ").filter((w) => w.length >= 3);
+    const scored = items.map((x) => {
+      const mWords = normAr(x.meaning).replace(/[؟?،,.!]/g, "").split(" ");
+      const hits = qWords.filter((w) => mWords.includes(w)).length;
+      return { x, hits, ratio: qWords.length ? hits / qWords.length : 0 };
+    }).filter((s) => s.hits >= 1 && s.ratio >= 0.6)
+      .sort((a, b) => b.ratio - a.ratio || a.x.meaning.length - b.x.meaning.length);
+    if (scored.length) { const it = scored[0].x;
+      return { text: `ب${LANGS[lang].name} تقول ما يلي:`, phrase: it.phrase, pron: it.pron, meaning: it.meaning }; }
+    if (/[\u0600-\u06FF]/.test(text))
+      return { text: `لم أجد عبارة مطابقة بثقة في منهجك الحالي، ولن أخمّن. جرّب صياغة أقصر مثل: «كيف أقول: شكرًا؟» أو «علّمني عبارة جديدة»، أو اختر مهمة واقعية في الأسفل.` };
   }
   if (/(شكرا|احسنت|رائع)/.test(ar))
     return { text: "العفو! استمرارك هو سرّ التقدّم. هل نكمل بعبارة جديدة أم باختبار قصير؟" };
@@ -1044,6 +1144,73 @@ function assistantReply(raw) {
     return { text: `أنا ${a.name}، مساعدك الشخصي في أركان. أشرح لك ${LANGS[lang].name} بالعربية الفصحى وأصحّح جملك. جرّب أن تكتب لي عبارة ب${LANGS[lang].name}.` };
 
   return { text: `لم أفهم تمامًا، لكن لا بأس! اكتب عبارة ب${LANGS[lang].name} لأصحّحها، أو جرّب: «علّمني عبارة جديدة»، «اختبرني»، «كيف أقول: شكرًا؟».` };
+}
+
+
+/* ---------- تقرير أخطاء الدردشة وتمارين مولّدة ---------- */
+const HET_NOUNS = ["huis","kind","boek","water","meisje","jaar","werk","geld","eten","brood","station","ziekenhuis","antwoord","voorbeeld","probleem","begin","einde","leven","land","woord"];
+const DE_NOUNS = ["man","vrouw","tafel","stad","school","straat","deur","vraag","dag","week","maand","tijd","vriend","vriendin","docent","arts","winkel","markt","fiets","auto","trein","bus","kamer","keuken","tuin","naam","taal","les","zin","brief","telefoon"];
+function analyzeDutch(raw, viaVoice) {
+  const norm = normLatin(raw); const errs = [];
+  if (!/[a-z]/.test(norm)) return errs;
+  const words = norm.split(" ");
+  for (let i = 0; i < words.length - 1; i++) {
+    if (words[i] === "de" && HET_NOUNS.includes(words[i+1]))
+      errs.push({ type: "dehet", wrong: `de ${words[i+1]}`, fix: `het ${words[i+1]}`, explain: `«${words[i+1]}» اسم محايد يأخذ het لا de.` });
+    if (words[i] === "het" && DE_NOUNS.includes(words[i+1]))
+      errs.push({ type: "dehet", wrong: `het ${words[i+1]}`, fix: `de ${words[i+1]}`, explain: `«${words[i+1]}» يأخذ de لا het.` });
+  }
+  const adv = norm.match(/^(morgen|vandaag|gisteren|nu|daarna|eerst) (ik|jij|hij|zij|wij) (ga|kom|werk|woon|ben|heb|doe|leer)\b/);
+  if (adv) errs.push({ type: "verb", wrong: `${adv[1]} ${adv[2]} ${adv[3]}`, fix: `${adv[1]} ${adv[3]} ${adv[2]}`,
+    explain: "عند بدء الجملة بظرف زمان يأتي الفعل ثانيًا ثم الفاعل (قلب الترتيب)." });
+  if (/^ik ben (honger|dorst)$/.test(norm))
+    errs.push({ type: "verb", wrong: norm, fix: norm.replace("ben", "heb"), explain: "مع الجوع والعطش نستخدم hebben لا zijn." });
+  if (/^hoe heet je naam/.test(norm))
+    errs.push({ type: "verb", wrong: "hoe heet je naam", fix: "hoe heet jij", explain: "السؤال عن الاسم: Hoe heet jij؟" });
+  if (/\bik (wil|kan|moet|mag) (naar|in|op) [a-z]+ (gaan|komen|werken)$/.test(norm) === false &&
+      /\bik (wil|kan|moet) (gaan|komen|werken) (naar|in|op)\b/.test(norm))
+    errs.push({ type: "verb", wrong: norm, fix: norm.replace(/(wil|kan|moet) (gaan|komen|werken) (naar|in|op) ([a-z]+)/, "$1 $3 $4 $2"),
+      explain: "مع فعل مساعد يذهب المصدر إلى آخر الجملة." });
+  if (viaVoice) {
+    const items = allItems(P.lang);
+    let best = null, bestD = 1e9;
+    for (const it of items) { const d = levenshtein(norm, normLatin(it.phrase)); if (d < bestD) { bestD = d; best = it; } }
+    if (best && bestD > 0 && bestD <= Math.max(2, Math.floor(norm.length / 3)))
+      errs.push({ type: "pron", wrong: raw.trim(), fix: best.phrase, pron: best.pron,
+        explain: "تقييم نطق تجريبي من النص المسموع: قارن نطقك بالعبارة الصحيحة وكرّرها." });
+  }
+  return errs;
+}
+function buildExercises(errors) {
+  const ex = [];
+  for (const e of errors.slice(0, 4)) {
+    if (e.type === "dehet") {
+      const noun = e.fix.split(" ")[1];
+      ex.push({ q: `اختر الصحيح: ___ ${noun}`, options: shuffle([`de ${noun}`, `het ${noun}`]), answer: e.fix, explain: e.explain });
+    } else {
+      const wrongOpt = e.wrong === e.fix ? e.fix + " niet" : e.wrong;
+      ex.push({ q: "اختر الصياغة الصحيحة:", options: shuffle([e.fix, wrongOpt]), answer: e.fix, explain: e.explain });
+    }
+  }
+  if (!ex.length) {
+    ex.push({ q: "اختر الصحيح: ___ huis", options: ["de huis", "het huis"], answer: "het huis", explain: "«huis» اسم محايد يأخذ het." });
+    ex.push({ q: "اختر الصياغة الصحيحة:", options: ["Morgen ik ga naar school.", "Morgen ga ik naar school."], answer: "Morgen ga ik naar school.", explain: "بعد ظرف الزمان يأتي الفعل ثانيًا ثم الفاعل." });
+  }
+  return ex.map(x => ({ ...x, done: false, correct: null }));
+}
+function finishChatSession() {
+  const errors = P.sessionErrors || [];
+  const report = { at: new Date().toISOString(), msgs: P.sessionMsgs || 0, errors, exercises: buildExercises(errors) };
+  P.chat.push({ who: "bot", text: errors.length
+    ? `تقرير جلستك: ${errors.length} ملاحظة من ${report.msgs} رسالة. راجعها وحلّ التمارين المولّدة من أخطائك:`
+    : `تقرير جلستك: لم أرصد أخطاء de/het أو ترتيب فعل في ${report.msgs} رسالة. أحسنت! تمرينان لتثبيت القاعدة:`,
+    report });
+  P.sessionErrors = []; P.sessionMsgs = 0;
+  saveProgress(); drawChat();
+  if (user.mode === "guest" && !P.savePromptShown) {
+    P.savePromptShown = true; saveProgress(false);
+    setTimeout(() => toast("احفظ تقدّمك وتقريرك بحساب مجاني قبل إغلاق المتصفح — زر «احفظ تقدّمي» في الأعلى.", 7000), 800);
+  }
 }
 
 function renderChat() {
@@ -1078,6 +1245,10 @@ function renderChat() {
           <span class="chat-state-label" id="chat-state-label" role="status">جاهز للحديث</span>
         </div>
         <span class="chat-status" id="chat-status" role="status">${chatStatusText()}</span>
+        <div class="row chat-session-actions">
+          <button class="btn teal" type="button" id="chat-finish">إنهاء الجلسة وتقرير الأخطاء</button>
+          ${user.mode === "guest" ? `<button class="btn ghost" type="button" id="chat-save">احفظ تقدّمي بحساب</button>` : ""}
+        </div>
       </div>
     </section>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
@@ -1085,6 +1256,10 @@ function renderChat() {
       <button class="chip" data-chip="علّمني عبارة جديدة">علّمني عبارة جديدة</button>
       <button class="chip" data-chip="اختبرني">اختبرني</button>
       <button class="chip" data-chip="كيف أقول: شكرًا؟">كيف أقول: شكرًا؟</button>
+      <button class="chip" data-chip="مهمة عمل">مهمة: عمل</button>
+      <button class="chip" data-chip="مهمة طبيب">مهمة: طبيب</button>
+      <button class="chip" data-chip="مهمة بلدية">مهمة: بلدية</button>
+      <button class="chip" data-chip="مهمة سكن">مهمة: سكن</button>
     </div>
     <form class="chat-form" id="chat-form">
       <input id="chat-input" autocomplete="off" placeholder="اكتب عبارتك ب${LANGS[P.lang].name} أو سؤالك بالعربية…"
@@ -1105,10 +1280,12 @@ function renderChat() {
     try {
       const heard = await ArqenVoice.recognize(LANGS[P.lang].tts);
       setChatState("idle");
-      if (heard) sendChat(heard);
+      if (heard) sendChat(heard, true);
     } catch (err) { setChatState("idle"); toast(err.message, 5000); }
     finally { btn.disabled = false; if (label) label.textContent = "اضغط وتحدّث"; else btn.textContent = "تكلّم"; }
   };
+  $("#chat-finish").onclick = finishChatSession;
+  const cs = $("#chat-save"); if (cs) cs.onclick = promptSaveProgress;
   $("#chat-mic").onclick = (e) => startMic(e.currentTarget);
   $("#chat-mic-big").onclick = (e) => startMic(e.currentTarget);
   $("#chat-form").onsubmit = (e) => {
@@ -1119,10 +1296,21 @@ function renderChat() {
 }
 function drawChat() {
   const log = $("#chat-log"); if (!log) return;
+  const typeName = { dehet: "أداة التعريف de/het", verb: "ترتيب الفعل", pron: "النطق (تجريبي)" };
+  const reportHtml = (m, i) => !m.report ? "" : `<div class="error-report">
+      ${m.report.errors.map(e => `<div class="err-item"><span class="badge">${typeName[e.type] || e.type}</span>
+        <div class="err-fix" dir="ltr"><bdi><s>${esc(e.wrong)}</s> ← <b>${esc(e.fix)}</b></bdi></div>
+        ${e.pron ? `<div class="pron">النطق: ${esc(e.pron)}</div>` : ""}
+        <div>${esc(e.explain)}</div></div>`).join("")}
+      <h4>تمارين من أخطائك</h4>
+      ${m.report.exercises.map((x, j) => `<div class="err-ex"><p>${esc(x.q)}</p>
+        <div class="options">${x.options.map(o => `<button type="button" class="option ${x.done ? (o === x.answer ? "correct" : "") : ""}" data-ex="${i}:${j}" data-opt="${esc(o)}" dir="ltr" ${x.done ? "disabled" : ""}><bdi>${esc(o)}</bdi></button>`).join("")}</div>
+        ${x.done ? `<div class="feedback ${x.correct ? "good" : "bad"}">${x.correct ? "صحيح! +٣ نقاط" : "ليست الصحيحة."} ${esc(x.explain)}</div>` : ""}
+      </div>`).join("")}</div>`;
   log.innerHTML = P.chat.map((m, i) => m.who === "me"
     ? `<div class="msg me" dir="auto">${esc(m.text)}</div>`
     : `<div class="msg-row">${robotSVG(P.assistant)}<div class="msg bot" dir="auto">${esc(m.text)}
-        ${m.phrase ? `<div class="phrase" dir="ltr"><bdi>${esc(m.phrase)}</bdi></div>
+        ${reportHtml(m, i)}${m.phrase ? `<div class="phrase" dir="ltr"><bdi>${esc(m.phrase)}</bdi></div>
           <div class="pron">النطق: ${esc(m.pron || "")}</div>
           <div class="meaning">المعنى: ${esc(m.meaning || "")}</div>` : ""}
         <div class="msg-tools">
@@ -1132,6 +1320,14 @@ function drawChat() {
         </div></div></div>`).join("");
   $$("#chat-log [data-say]").forEach((b) => b.onclick = () => speak(P.chat[+b.dataset.say].phrase, P.lang));
   $$("#chat-log [data-report]").forEach((b) => b.onclick = () => openReport(P.chat[+b.dataset.report]));
+  $$("#chat-log [data-ex]").forEach((b) => b.onclick = () => {
+    const [i, j] = b.dataset.ex.split(":").map(Number);
+    const ex = P.chat[i].report.exercises[j];
+    if (ex.done) return;
+    ex.done = true; ex.correct = b.dataset.opt === ex.answer;
+    if (ex.correct) addPoints(3, "تمرين من أخطائك");
+    saveProgress(); drawChat();
+  });
   log.scrollTop = log.scrollHeight;
   const last = log.lastElementChild;
   if (last && !$("#view-chat").classList.contains("hidden"))
@@ -1165,7 +1361,10 @@ async function liveReply(text) {
       meaning: data.meaning || "", source: "live" };
   } finally { clearTimeout(timer); }
 }
-async function sendChat(text) {
+async function sendChat(text, viaVoice = false) {
+  lastInteract = Date.now();
+  P.sessionMsgs = (P.sessionMsgs || 0) + 1;
+  P.sessionErrors = [...(P.sessionErrors || []), ...analyzeDutch(text, viaVoice)].slice(-12);
   P.chat.push({ who: "me", text });
   if (CLOUD && user && user.mode === "cloud") {
     refreshSessionIfNeeded().then(() => sbFetch("/rest/v1/chat_messages", { method: "POST",
@@ -1443,17 +1642,14 @@ function init() {
     $("#toggle-pass").textContent = showIt ? "إخفاء" : "إظهار";
     $("#toggle-pass").setAttribute("aria-label", showIt ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
   };
-  $("#guest-btn").onclick = async () => {
-    user = { id: "guest", email: "", name: "زائرنا", mode: "guest" };
-    store.set("arqen-user", user);
-    await enterApp();
-  };
+  $("#guest-btn").onclick = () => enterAsGuest("chat");
+  const talk = $("#talk-now-btn"); if (talk) talk.onclick = () => enterAsGuest("chat");
   $("#onboard-done").onclick = () => {
     P.assistant = obAssistant; P.lang = APP_LANG; P.onboarded = true;
     saveProgress();
     $("#onboard-screen").classList.add("hidden");
     $("#app").classList.remove("hidden");
-    renderTopStats(); show("home");
+    renderTopStats(); show("chat");
     toast(`أهلًا بك في أركان! ${ASSISTANTS[P.assistant].name} جاهز لمرافقتك `);
   };
   $$(".bottom-nav button").forEach((b) => b.onclick = () => show(b.dataset.nav));
