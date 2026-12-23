@@ -1,8 +1,8 @@
 /* أركان — Service Worker: قشرة التطبيق والدروس تعمل دون اتصال. */
-const CACHE = "arqen-v5";
+const CACHE = "arqen-v7";
 const SHELL = [
   "./", "./index.html", "./offline.html", "./styles.css", "./config.js",
-  "./app.js", "./voice.js", "./assets/rami.webp", "./assets/lian.webp", "./assets/rami-dark.webp", "./assets/lian-light.webp", "./assets/amsterdam.webp", "./manifest.webmanifest", "./content/lessons.json",
+  "./app.js", "./voice.js", "./assets/rami.webp", "./assets/lian.webp", "./assets/rami-dark.webp", "./assets/lian-light.webp", "./assets/amsterdam.webp", "./assets/section-people.webp", "./assets/section-city-market.webp", "./assets/section-work.webp", "./assets/section-health.webp", "./manifest.webmanifest", "./content/lessons.json",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png",
   "./icons/maskable-512.png", "./icons/apple-touch-icon.png"
 ];

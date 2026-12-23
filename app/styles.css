@@ -521,3 +521,39 @@ html[data-theme="dark"] .toast{background:#0A1740;border:1px solid var(--border)
   .msg{max-width:94%}
 }
 html[data-theme="dark"] .lesson-cover,html[data-theme="dark"] .msg.bot,html[data-theme="dark"] .msg.me{box-shadow:0 8px 18px rgba(0,0,0,.4)}
+
+/* ===== Phase 4: صور أقسام الدروس 23/12 — ربط CSS فقط، دون لمس app.js =====
+   ترتيب الدروس ثابت في اللغتين (content/lessons.json):
+   1 التحيات · 2 التعريف بالنفس · 3 المدينة والاتجاهات · 4 المتجر والطعام · 5 العمل والمواعيد · 6 الطوارئ والصحة
+   أربع صور واسعة: people للدرسين 1-2، city-market للدرسين 3-4، work للدرس 5، health للدرس 6.
+   الدرس الثاني من كل زوج يأخذ غسلة برتقالية دافئة + شارة رقمه، فيتميّز دون أي قصّ للصورة.
+   الصور 512×553 (نسبة الإطار المولّد) وbackground-size:cover على نفس النسبة = بلا قصّ.
+   إن تغيّر ترتيب الدروس أو أُضيف درس، حدّث nth-child هنا أو أضف data-section في app.js.
+   بطاقة «الدرس التالي» (continue-card) تبقى بتدرّجها: لا تحمل رقم الدرس في DOM،
+   فربطها بصورة قد يعرض صورة درس آخر. */
+.lesson-cover{position:relative;width:76px;height:auto;aspect-ratio:512/553;border-radius:20px;
+  background-size:cover;background-position:center;border:1px solid var(--border);overflow:hidden}
+.lesson-item .lesson-cover{width:72px;height:auto}
+.lesson-cover b{position:absolute;top:5px;inset-inline-start:5px;min-width:26px;height:26px;
+  display:grid;place-items:center;padding:0 6px;border-radius:999px;font-size:.95rem;line-height:1;
+  background:rgba(5,11,34,.72);color:#fff;backdrop-filter:blur(6px)}
+.lesson-cover small{position:absolute;bottom:5px;inset-inline-end:5px;padding:2px 7px;border-radius:999px;
+  font-size:.68rem;line-height:1.3;background:rgba(255,248,236,.88);color:#0B3B3F}
+.lesson-list .lesson-item:nth-child(1) .lesson-cover,
+.path-row .path-card:nth-child(1) .lesson-cover{background-image:url("assets/section-people.webp")}
+.lesson-list .lesson-item:nth-child(2) .lesson-cover,
+.path-row .path-card:nth-child(2) .lesson-cover{background-image:linear-gradient(rgba(242,107,29,.30),rgba(242,107,29,.30)),url("assets/section-people.webp")}
+.lesson-list .lesson-item:nth-child(3) .lesson-cover,
+.path-row .path-card:nth-child(3) .lesson-cover{background-image:url("assets/section-city-market.webp")}
+.lesson-list .lesson-item:nth-child(4) .lesson-cover,
+.path-row .path-card:nth-child(4) .lesson-cover{background-image:linear-gradient(rgba(242,107,29,.30),rgba(242,107,29,.30)),url("assets/section-city-market.webp")}
+.lesson-list .lesson-item:nth-child(5) .lesson-cover,
+.path-row .path-card:nth-child(5) .lesson-cover{background-image:url("assets/section-work.webp")}
+.lesson-list .lesson-item:nth-child(6) .lesson-cover,
+.path-row .path-card:nth-child(6) .lesson-cover{background-image:url("assets/section-health.webp")}
+html[data-theme="dark"] .lesson-cover{filter:brightness(.94) saturate(1.03)}
+@media(max-width:430px){
+  .lesson-item{gap:12px}
+  .lesson-item .lesson-cover{width:66px}
+  .path-card .lesson-cover{width:70px}
+}

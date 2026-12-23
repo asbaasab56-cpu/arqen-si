@@ -62,7 +62,7 @@ let installPrompt = null;
 function freshProgress() {
   return {
     assistant: "rami", lang: "nl", onboarded: false, points: 0,
-    learned: {}, completed: {}, quizBest: {}, pronBest: {},
+    learned: {}, completed: {}, quizBest: {}, pronBest: {}, srs: {}, premium: null,
     daily: { date: "", points: 0 },
     streak: { count: 0, last: "" },
     settings: { tts: true, theme: "light" },
@@ -73,6 +73,7 @@ const progressKey = () => "arqen-progress-" + (user ? user.id : "guest");
 function loadProgress() {
   P = Object.assign(freshProgress(), store.get(progressKey(), {}));
   P.settings = Object.assign({ tts: true, theme: "light" }, P.settings || {});
+  P.srs = P.srs || {}; P.learned = P.learned || {}; P.completed = P.completed || {};
   applyTheme(P.settings.theme);
 }
 function applyTheme(theme) {
@@ -131,6 +132,7 @@ function normalizeLessons(raw) {
       id: l.id || `${lang}-${i}`,
       title: l.title || l.title_ar || `الدرس ${i + 1}`,
       level: l.level || "A1",
+      premium: l.premium === true || (l.free !== true && String(l.level || "A1").toUpperCase() !== "A1"),
       items: (l.items || l.sentences || []).map((it, j) => ({
         id: it.id || `${l.id || lang + "-" + i}-${j + 1}`,
         phrase: it.phrase || it.text || "",
@@ -153,13 +155,87 @@ async function loadLessons() {
 }
 const allItems = (lang) => lessons[lang].flatMap((l) => l.items.map((it) => ({ ...it, lesson: l })));
 const lessonDone = (l) => Boolean(P.completed[l.id]);
+
+/* ---------- بريميوم: A1 مجاني كاملًا، الدروس المتقدمة للمشتركين ----------
+   الاستحقاق يأتي من الخادم فقط: جدول subscriptions في Supabase (قراءة
+   اشتراكي) أو رد /api/billing/verify. لا منح بريميوم من العميل وحده.
+   shortcut: البوابة في الواجهة؛ المحتوى نفسه ملف عام، فهي بوابة منتج
+   لا حماية محتوى — عند الحاجة لحماية حقيقية تُنقل الدروس المتقدمة خلف API. */
+const isPremium = () => Boolean(P && P.premium && P.premium.until && new Date(P.premium.until) > new Date());
+const premiumLocked = (l) => Boolean(l && l.premium && !isPremium() && !lessonDone(l));
+const lockedPremiumCount = (lang) => lessons[lang].filter(premiumLocked).length;
 function lessonUnlocked(lang, idx) {
-  return idx === 0 || lessonDone(lessons[lang][idx - 1]) || lessonDone(lessons[lang][idx]);
+  const l = lessons[lang][idx];
+  if (!l || premiumLocked(l)) return false;
+  return idx === 0 || lessonDone(lessons[lang][idx - 1]) || lessonDone(l);
 }
 function nextLesson(lang) {
   const list = lessons[lang];
-  const i = list.findIndex((l) => !lessonDone(l));
+  const i = list.findIndex((l, idx) => !lessonDone(l) && lessonUnlocked(lang, idx));
   return i === -1 ? null : { lesson: list[i], idx: i };
+}
+function applyEntitlement(v, source) {
+  if (v && v.premium && (v.expires_at || v.expires)) {
+    P.premium = { until: v.expires_at || v.expires, productId: v.product_id || "", source };
+    saveProgress(false);
+    return true;
+  }
+  return false;
+}
+
+/* ---------- مراجعة متباعدة SRS: صناديق 0..5 وفواصل بالأيام ----------
+   shortcut: حالة SRS محلية على الجهاز (لا عمود لها في مخطط Supabase بعد)؛
+   العبارات المتعلمة نفسها تُزامَن، فعلى جهاز جديد تبدأ المراجعة من الغد. */
+const SRS_INTERVALS = [1, 2, 4, 7, 14, 30];
+const addDays = (dateStr, n) => {
+  const d = new Date(dateStr + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+function seedSrs(id) { if (!P.srs[id]) P.srs[id] = { box: 0, due: addDays(today(), 1), last: "" }; }
+function srsDueDate(it) {
+  if (P.srs[it.id] && P.srs[it.id].due) return P.srs[it.id].due;
+  const learnedAt = String(P.learned[it.id] || "");
+  return addDays(/^\d{4}-\d{2}-\d{2}/.test(learnedAt) ? learnedAt.slice(0, 10) : today(), 1);
+}
+function dueReviewItems(lang) {
+  const t = today();
+  return allItems(lang)
+    .filter((it) => P.learned[it.id] && srsDueDate(it) <= t)
+    .sort((a, b) => srsDueDate(a).localeCompare(srsDueDate(b)));
+}
+function nextReviewDate(lang) {
+  const dates = allItems(lang).filter((it) => P.learned[it.id])
+    .map(srsDueDate).filter((d) => d > today()).sort();
+  return dates[0] || "";
+}
+function gradeReview(id, ok) {
+  const box = ok ? Math.min(SRS_INTERVALS.length - 1, ((P.srs[id] || {}).box || 0) + 1) : 0;
+  P.srs[id] = { box, due: addDays(today(), SRS_INTERVALS[box]), last: today() };
+}
+
+/* ---------- مشاركة التطبيق والنتيجة: Web Share ثم نسخ الرابط ---------- */
+const APP_URL = "https://arqen.si/app/";
+async function shareApp(text) {
+  const url = location.protocol.startsWith("http") && !/localhost|127\.0\.0\.1/.test(location.hostname)
+    ? location.origin + location.pathname : APP_URL;
+  const payload = {
+    title: "أركان Arqen",
+    text: text || "تعلّم الهولندية والألمانية بالعربية الفصحى مع أركان: دروس قصيرة، نطق بالحروف العربية، ومراجعة ذكية قبل أن تنسى.",
+    url
+  };
+  const capShare = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+  try {
+    if (capShare) { await capShare.share(payload); return; }
+    if (navigator.share) { await navigator.share(payload); return; }
+    throw new Error("no-share");
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  try {
+    await navigator.clipboard.writeText(payload.text + "\n" + url);
+    toast("نُسخ رابط أركان — الصقه أينما تريد مشاركته");
+  } catch { toast("رابط أركان: " + url, 6000); }
 }
 function speak(text, lang) {
   if (!P.settings.tts) return;
@@ -227,6 +303,15 @@ async function syncProgressDown() {
       if (prof[0].display_name) user.name = prof[0].display_name;
       if (rows.length && (P.points>0 || Object.keys(P.completed).length)) P.onboarded = true;
     }
+    try {
+      const subs = await sbFetch(`/rest/v1/subscriptions?user_id=eq.${encodeURIComponent(user.id)}&select=status,expires_at,product_id`);
+      const active = (Array.isArray(subs) ? subs : [])
+        .filter((x) => ["active", "in_grace_period", "canceled"].includes(x.status)
+          && x.expires_at && new Date(x.expires_at) > new Date())
+        .sort((a, b) => new Date(b.expires_at) - new Date(a.expires_at))[0];
+      if (active) P.premium = { until: active.expires_at, productId: active.product_id, source: "supabase" };
+      else if (P.premium && P.premium.source === "supabase") P.premium = null;
+    } catch { /* جدول الاشتراكات غير منشور بعد: تبقى البوابة على حالها */ }
     store.set(progressKey(), P);
     renderSyncPill("ok");
   } catch { renderSyncPill("err"); }
@@ -404,11 +489,11 @@ function renderOnboard() {
 /* ---------- التنقل ---------- */
 function show(v) {
   view = v;
-  for (const name of ["home", "lessons", "lesson", "quiz", "chat", "subscribe", "settings"])
+  for (const name of ["home", "lessons", "lesson", "quiz", "review", "chat", "subscribe", "settings"])
     $("#view-" + name).classList.toggle("hidden", name !== v);
   $$(".bottom-nav button").forEach((b) =>
-    b.classList.toggle("active", b.dataset.nav === v || (v === "lesson" || v === "quiz") && b.dataset.nav === "lessons"));
-  ({ home: renderHome, lessons: renderLessons, chat: renderChat,
+    b.classList.toggle("active", b.dataset.nav === v || (v === "lesson" || v === "quiz") && b.dataset.nav === "lessons" || v === "review" && b.dataset.nav === "home"));
+  ({ home: renderHome, lessons: renderLessons, review: renderReview, chat: renderChat,
      subscribe: renderSubscribe, settings: renderSettings }[v] || (() => {}))();
   window.scrollTo({ top: 0 });
 }
@@ -431,6 +516,9 @@ function renderHome() {
   const nxt = nextLesson(lang);
   const a = ASSISTANTS[P.assistant];
   const goal = 50;
+  const due = dueReviewItems(lang);
+  const learnedInLang = allItems(lang).filter((it) => P.learned[it.id]).length;
+  const lockedPrem = lockedPremiumCount(lang);
   const todayPts = (P.daily && P.daily.date === today()) ? P.daily.points : 0;
   const goalPct = Math.min(100, Math.round(todayPts / goal * 100));
   $("#view-home").innerHTML = `
@@ -460,6 +548,21 @@ function renderHome() {
         <div class="card stat-card"><div class="num">${pct}٪</div><div class="lbl">تقدّم المنهج</div></div>
       </div>
     </div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="row" style="justify-content:space-between">
+        <div class="grow"><h3 style="margin:0">مراجعة اليوم</h3>
+          <p class="muted" style="margin:6px 0 0">${due.length
+            ? `${due.length} عبارة ${LANGS[lang].name} مستحقة للمراجعة الآن. دقائق قليلة تثبّتها في ذاكرتك قبل أن تُنسى.`
+            : learnedInLang
+              ? `لا شيء مستحقًا اليوم. مراجعتك القادمة بتاريخ ${nextReviewDate(lang)}.`
+              : "أكمل درسًا وعلّم عباراته، وستعود إليك هنا في مراجعة متباعدة قبل أن تنساها."}</p></div>
+        ${due.length ? `<button class="btn teal" id="home-review">ابدأ المراجعة (${Math.min(due.length, 10)})</button>` : ""}
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost" id="home-share">شارك أركان مع صديق</button>
+        ${lockedPrem ? `<button class="btn ghost" id="home-premium">${lockedPrem} درسًا متقدمًا في بريميوم — اكتشف الاشتراك</button>` : ""}
+      </div>
+    </div>
     ${nxt ? `<button type="button" class="card continue-card" id="home-continue-card">
       <span class="lesson-cover cover-${nxt.idx % 3}"><b>${nxt.idx + 1}</b><small>${esc(nxt.lesson.level)}</small></span>
       <span class="grow"><span class="badge teal">الدرس التالي</span>
@@ -469,10 +572,10 @@ function renderHome() {
       <span class="continue-arrow" aria-hidden="true">←</span></button>` : ""}
     <h3 class="section-title">مسار ${LANGS[lang].name}</h3>
     <div class="path-row">
-      ${list.map((l, i) => { const done = lessonDone(l), open = lessonUnlocked(lang, i);
-        return `<button type="button" class="path-card ${done ? "done" : ""} ${open ? "" : "locked"}" data-path="${i}" ${open ? "" : "disabled"}>
+      ${list.map((l, i) => { const done = lessonDone(l), open = lessonUnlocked(lang, i), prem = premiumLocked(l);
+        return `<button type="button" class="path-card ${done ? "done" : ""} ${open ? "" : "locked"}" data-path="${i}" ${open || prem ? "" : "disabled"}>
           <span class="lesson-cover cover-${i % 3}"><b>${done ? "✓" : i + 1}</b><small>${esc(l.level)}</small></span>
-          <b>${esc(l.title)}</b><small>${done ? "مكتمل" : open ? l.items.length + " عبارات" : "مقفل"}</small></button>`; }).join("")}
+          <b>${esc(l.title)}</b><small>${done ? "مكتمل" : prem ? "بريميوم" : open ? l.items.length + " عبارات" : "مقفل"}</small></button>`; }).join("")}
     </div>
     <div class="row home-switch">
       <button class="btn teal" id="home-lessons">كل الدروس</button>
@@ -485,6 +588,9 @@ function renderHome() {
   $$("#view-home [data-path]").forEach((b) => b.onclick = () => openLesson(lang, +b.dataset.path));
   $("#home-lessons").onclick = () => show("lessons");
   $("#home-chat").onclick = () => show("chat");
+  const hr = $("#home-review"); if (hr) hr.onclick = startReview;
+  $("#home-share").onclick = () => shareApp();
+  const hp = $("#home-premium"); if (hp) hp.onclick = () => show("subscribe");
   $("#home-switch-lang").onclick = () => { P.lang = lang === "nl" ? "de" : "nl"; saveProgress(); renderHome(); };
 }
 
@@ -493,21 +599,21 @@ function renderLessons() {
   const lang = P.lang, list = lessons[lang];
   $("#view-lessons").innerHTML = `
     <h2>منهج ${LANGS[lang].name} <span class="badge teal">${LANGS[lang].flag}</span></h2>
-    <p class="muted">دروس متدرجة: أكمل اختبار الدرس بنسبة ٦٠٪ على الأقل لفتح الدرس التالي.</p>
+    <p class="muted">دروس متدرجة: أكمل اختبار الدرس بنسبة ٦٠٪ على الأقل لفتح الدرس التالي. مستوى A1 مجاني كاملًا، والدروس المتقدمة (A2 فما فوق) لمشتركي بريميوم.</p>
     <div class="lang-switch" role="group" aria-label="اختيار اللغة">
       ${Object.entries(LANGS).map(([k, l]) =>
         `<button type="button" data-lang="${k}" class="${k === lang ? "active" : ""}">${l.name} (${l.flag})</button>`).join("")}
     </div>
     <div class="lesson-list">
     ${list.length ? list.map((l, i) => {
-      const done = lessonDone(l), open = lessonUnlocked(lang, i);
+      const done = lessonDone(l), open = lessonUnlocked(lang, i), prem = premiumLocked(l);
       const best = P.quizBest[l.id];
       return `<button type="button" class="card lesson-item ${done ? "done" : ""} ${open ? "" : "locked"}"
-          data-lesson="${i}" ${open ? "" : "disabled aria-disabled='true'"}>
-        <span class="lesson-cover cover-${i % 3}"><b>${done ? "✓" : open ? i + 1 : "🔒".slice(0,0) + "•"}</b><small>${esc(l.level)}</small></span>
+          data-lesson="${i}" ${open || prem ? "" : "disabled aria-disabled='true'"}>
+        <span class="lesson-cover cover-${i % 3}"><b>${done ? "✓" : open || prem ? i + 1 : "•"}</b><small>${esc(l.level)}</small></span>
         <span class="grow"><h3>${esc(l.title)}</h3>
-          <span class="meta">${l.items.length} عبارات · المستوى ${esc(l.level)}${best != null ? ` · أفضل نتيجة ${best}٪` : ""}</span></span>
-        ${done ? `<span class="badge">مكتمل</span>` : open ? `<span class="badge teal">ابدأ</span>` : `<span class="badge">مقفل</span>`}
+          <span class="meta">${l.items.length} عبارات · المستوى ${esc(l.level)}${l.premium ? " · بريميوم" : ""}${best != null ? ` · أفضل نتيجة ${best}٪` : ""}</span></span>
+        ${done ? `<span class="badge">مكتمل</span>` : prem ? `<span class="badge">بريميوم</span>` : open ? `<span class="badge teal">ابدأ</span>` : `<span class="badge">مقفل</span>`}
       </button>`;
     }).join("") : `<div class="card">لا توجد دروس محمّلة بعد. تحقّق من الاتصال وأعد فتح التطبيق.</div>`}
     </div>`;
@@ -517,6 +623,11 @@ function renderLessons() {
 
 /* ---------- الدرس ---------- */
 function openLesson(lang, idx) {
+  if (premiumLocked(lessons[lang][idx])) {
+    toast("هذا درس متقدم في أركان بريميوم. مستوى A1 يبقى مجانيًا كاملًا.");
+    show("subscribe");
+    return;
+  }
   currentLesson = { lang, idx, lesson: lessons[lang][idx] };
   renderLesson(); show("lesson");
 }
@@ -550,7 +661,7 @@ function renderLesson() {
   $$("#view-lesson [data-learn]").forEach((b) => b.onclick = () => {
     const id = b.dataset.learn;
     if (P.learned[id]) delete P.learned[id];
-    else { P.learned[id] = today(); addPoints(2, "عبارة جديدة"); }
+    else { P.learned[id] = today(); seedSrs(id); addPoints(2, "عبارة جديدة"); }
     saveProgress(); renderLesson();
   });
   $$("#view-lesson [data-pron]").forEach((b) => b.onclick = () => practicePronunciation(lang, lesson, b));
@@ -571,7 +682,7 @@ async function practicePronunciation(lang, lesson, btn) {
     P.pronBest = P.pronBest || {};
     const firstGood = r.score >= 75 && !(P.pronBest[it.id] >= 75);
     P.pronBest[it.id] = Math.max(P.pronBest[it.id] || 0, r.score);
-    if (r.score >= 75 && !P.learned[it.id]) P.learned[it.id] = today();
+    if (r.score >= 75 && !P.learned[it.id]) { P.learned[it.id] = today(); seedSrs(it.id); }
     if (firstGood) addPoints(5, "نطق صحيح");
     saveProgress();
     slot.innerHTML = `<b>${r.score}٪</b> — ${esc(ArqenVoice.verdict(r.score))}` +
@@ -674,7 +785,7 @@ function renderQuizResult() {
   const firstPass = pass && !P.completed[quiz.lesson.id];
   if (pass) {
     P.completed[quiz.lesson.id] = { score: pct, at: today() };
-    quiz.lesson.items.forEach((it) => { if (!P.learned[it.id]) P.learned[it.id] = today(); });
+    quiz.lesson.items.forEach((it) => { if (!P.learned[it.id]) P.learned[it.id] = today(); seedSrs(it.id); });
     if (firstPass) addPoints(20, "أكملت الدرس");
   }
   P.quizBest[quiz.lesson.id] = Math.max(P.quizBest[quiz.lesson.id] || 0, pct);
@@ -686,17 +797,132 @@ function renderQuizResult() {
       <h2>${pass ? "مبارك! أكملت الدرس" : "محاولة جيدة، واصل التدريب"}</h2>
       <p class="muted">نتيجتك في «${esc(quiz.lesson.title)}»: <b>${quiz.correct} من ${total} (${pct}٪)</b>
       ${firstPass ? "<br>حصلت على مكافأة إكمال الدرس: +٢٠ نقطة" : ""}
-      ${pass && nxt ? `<br>فُتح الدرس التالي: «${esc(nxt.title)}» ` : ""}
+      ${pass && nxt ? (premiumLocked(nxt) ? `<br>الدرس التالي «${esc(nxt.title)}» من دروس بريميوم المتقدمة.` : `<br>فُتح الدرس التالي: «${esc(nxt.title)}» `) : ""}
       ${!pass ? "<br>تحتاج إلى ٦٠٪ على الأقل لفتح الدرس التالي. راجع العبارات ثم أعد الاختبار." : ""}</p>
       <div class="row" style="justify-content:center;margin-top:16px">
-        ${pass && nxt ? `<button class="btn primary" id="res-next">الدرس التالي: ${esc(nxt.title)} ←</button>` : ""}
+        ${pass && nxt ? `<button class="btn primary" id="res-next">الدرس التالي: ${esc(nxt.title)}${premiumLocked(nxt) ? " (بريميوم)" : ""} ←</button>` : ""}
         <button class="btn ${pass ? "ghost" : "primary"}" id="res-retry">إعادة الاختبار</button>
+        <button class="btn ghost" id="res-share">شارك نتيجتي</button>
         <button class="btn ghost" id="res-lessons">كل الدروس</button>
       </div>
     </div>`;
   const nb = $("#res-next"); if (nb) nb.onclick = () => openLesson(quiz.lang, quiz.idx + 1);
   $("#res-retry").onclick = () => startQuiz(quiz.lang, quiz.idx);
+  $("#res-share").onclick = () => shareApp(
+    `${pass ? "أكملت" : "تدرّبت على"} درس «${quiz.lesson.title}» في ${LANGS[quiz.lang].name} على أركان بنتيجة ${quiz.correct} من ${total}. تعلّم معي بالعربية الفصحى:`);
   $("#res-lessons").onclick = () => show("lessons");
+}
+
+/* ---------- شاشة المراجعة المتباعدة ---------- */
+let review = null;
+function startReview() {
+  const lang = P.lang;
+  review = { lang, queue: dueReviewItems(lang).slice(0, 10), i: 0, correct: 0, answered: false, retried: new Set() };
+  if (view !== "review") show("review"); else renderReview();
+}
+function renderReview() {
+  const el = $("#view-review");
+  if (!review) {
+    const due = dueReviewItems(P.lang);
+    const learned = allItems(P.lang).some((it) => P.learned[it.id]);
+    el.innerHTML = `
+      <button class="ghost-btn" id="rev-back">→ عودة إلى الرئيسية</button>
+      <h2>المراجعة المتباعدة</h2>
+      <div class="card" style="text-align:center;padding:30px 22px">
+        <p class="muted">${due.length
+          ? `${due.length} عبارة ${LANGS[P.lang].name} مستحقة الآن. نراجعها قبل أن تُنسى، وكل إجابة صحيحة تباعد موعد عودتها.`
+          : learned
+            ? `لا شيء مستحقًا اليوم. مراجعتك القادمة بتاريخ ${nextReviewDate(P.lang)}.`
+            : "لم تتعلّم عبارات بعد. أكمل درسًا أولًا، وستعود عباراته إليك هنا للمراجعة في مواعيد متباعدة."}</p>
+        <div class="row" style="justify-content:center;margin-top:14px">
+          ${due.length ? `<button class="btn primary" id="rev-start">ابدأ المراجعة (${Math.min(due.length, 10)})</button>` : ""}
+          <button class="btn ghost" id="rev-share">شارك أركان</button>
+        </div>
+      </div>`;
+    $("#rev-back").onclick = () => show("home");
+    const st = $("#rev-start"); if (st) st.onclick = startReview;
+    $("#rev-share").onclick = () => shareApp();
+    return;
+  }
+  if (review.i >= review.queue.length) return renderReviewResult();
+  const it = review.queue[review.i];
+  const toPhrase = review.i % 2 === 1;
+  const seen = new Set([toPhrase ? it.phrase : it.meaning]);
+  const others = [];
+  for (const x of shuffle(allItems(review.lang))) {
+    const v = toPhrase ? x.phrase : x.meaning;
+    if (!seen.has(v)) { seen.add(v); others.push(v); }
+    if (others.length === 3) break;
+  }
+  const options = shuffle([toPhrase ? it.phrase : it.meaning, ...others]);
+  const pct = Math.round(review.i / review.queue.length * 100);
+  el.innerHTML = `
+    <button class="ghost-btn" id="rev-back">→ عودة إلى الرئيسية</button>
+    <h2>مراجعة ${LANGS[review.lang].name}</h2>
+    <p class="muted">العبارة ${review.i + 1} من ${review.queue.length} · إجابات صحيحة: ${review.correct}</p>
+    <div class="progressbar"><i style="width:${pct}%"></i></div>
+    <div class="card" style="margin-top:18px">
+      <div class="quiz-q">${toPhrase
+        ? `كيف تقول ب${LANGS[review.lang].name}: «${esc(it.meaning)}»؟`
+        : `ما معنى هذه العبارة؟<span class="phrase" dir="ltr">${esc(it.phrase)}</span>
+           <button class="icon-btn speak" id="rev-speak" aria-label="استمع">▶</button>`}</div>
+      <div class="options">${options.map((o) =>
+        `<button type="button" class="option" data-opt="${esc(o)}" ${toPhrase ? 'dir="ltr" style="text-align:left"' : ""}>${esc(o)}</button>`).join("")}</div>
+      <div id="rev-feedback"></div>
+    </div>`;
+  $("#rev-back").onclick = () => { review = null; show("home"); };
+  const sp = $("#rev-speak"); if (sp) sp.onclick = () => speak(it.phrase, review.lang);
+  review.answered = false;
+  $$("#view-review [data-opt]").forEach((b) => b.onclick = () => answerReview(b, it, toPhrase));
+}
+function answerReview(btn, it, toPhrase) {
+  if (review.answered) return;
+  review.answered = true;
+  const answer = toPhrase ? it.phrase : it.meaning;
+  const ok = btn.dataset.opt === answer;
+  const firstTry = !review.retried.has(it.id);
+  if (ok) {
+    review.correct++;
+    if (firstTry) addPoints(2);
+  } else if (firstTry) {
+    review.retried.add(it.id);
+    review.queue.push(it);
+  }
+  gradeReview(it.id, ok);
+  saveProgress();
+  $$("#view-review [data-opt]").forEach((b) => {
+    b.disabled = true;
+    if (b.dataset.opt === answer) b.classList.add("correct");
+    else if (b === btn) b.classList.add("wrong");
+  });
+  $("#rev-feedback").innerHTML = `
+    <div class="feedback ${ok ? "good" : "bad"}">${ok
+      ? `أحسنت!${firstTry ? " (+نقطتين)" : ""} ستعود هذه العبارة بعد ${SRS_INTERVALS[P.srs[it.id].box]} يوم.`
+      : `ليست الإجابة الصحيحة، وستعود إليها في نهاية هذه الجلسة.`}
+      <br><span dir="ltr"><b>${esc(it.phrase)}</b></span> — النطق: ${esc(it.pron)} · المعنى: ${esc(it.meaning)}</div>
+    <button class="btn primary big" id="rev-next">${review.i + 1 >= review.queue.length ? "عرض نتيجة المراجعة" : "العبارة التالية ←"}</button>`;
+  $("#rev-next").onclick = () => { review.i++; renderReview(); };
+  $("#rev-next").focus();
+}
+function renderReviewResult() {
+  const total = review.queue.length, correct = review.correct, lang = review.lang;
+  review = null;
+  const remaining = dueReviewItems(lang).length;
+  $("#view-review").innerHTML = `
+    <div class="card" style="text-align:center;padding:34px 22px">
+      <h2>أنجزت مراجعة اليوم</h2>
+      <p class="muted">راجعت <b>${total} عبارة</b> ${LANGS[lang].name} وأجبت صحيحًا عن <b>${correct}</b> منها.
+      ${remaining ? `<br>ما زال ${remaining} عبارة مستحقة اليوم.` : `<br>مراجعتك القادمة بتاريخ ${nextReviewDate(lang) || "—"}.`}</p>
+      <div class="row" style="justify-content:center;margin-top:16px">
+        ${remaining ? `<button class="btn primary" id="rev-more">راجِع ${Math.min(remaining, 10)} أخرى</button>` : ""}
+        <button class="btn ghost" id="rev-share-res">شارك نتيجتي</button>
+        <button class="btn ghost" id="rev-home">الرئيسية</button>
+      </div>
+    </div>`;
+  const more = $("#rev-more"); if (more) more.onclick = startReview;
+  $("#rev-share-res").onclick = () => shareApp(
+    `راجعت اليوم ${total} عبارة ${LANGS[lang].name} على أركان وأجبت صحيحًا عن ${correct}. تعلّم معي بالعربية الفصحى:`);
+  $("#rev-home").onclick = () => show("home");
 }
 
 /* ---------- الدردشة التعليمية ---------- */
@@ -986,6 +1212,9 @@ function renderSubscribe() {
     <h2>أركان بريميوم </h2>
     <p class="muted">ادعم تطوير أركان واستمتع بتجربة كاملة. الاشتراك يتم داخل التطبيق فقط
       عبر Google Play على أندرويد أو App Store على آيفون — لا روابط شراء خارجية.</p>
+    <p class="notice ${isPremium() ? "cloud" : ""}">${isPremium()
+      ? `اشتراكك في أركان بريميوم فعّال حتى ${new Date(P.premium.until).toLocaleDateString("ar")}. كل الدروس المتقدمة مفتوحة لك.`
+      : `أنت على الخطة المجانية: مستوى A1 كاملًا بالهولندية والألمانية، مع المراجعة المتباعدة والدردشة التعليمية. بريميوم يفتح الدروس المتقدمة (A2 فما فوق)${lockedPremiumCount(P.lang) ? ` — منها ${lockedPremiumCount(P.lang)} درسًا مقفلًا الآن في ${LANGS[P.lang].name}` : ""}.`}</p>
     <div class="plan-grid">
       ${PLANS.map((p) => `
         <div class="card plan ${p.featured ? "featured" : ""}">
@@ -994,9 +1223,9 @@ function renderSubscribe() {
           <div class="price" dir="ltr">${p.price}</div>
           <div class="muted">${p.per}</div>
           <ul>
-            <li>كل دروس الهولندية والألمانية ومستوياتها القادمة</li>
-            <li>دردشة تعليمية موسّعة مع رامي وليان</li>
-            <li>مزامنة تقدّمك بين أجهزتك</li>
+            <li>كل دروس المستويات المتقدمة (A2 فما فوق) بالهولندية والألمانية</li>
+            <li>الدروس المتقدمة الجديدة فور إضافتها إلى المنهج</li>
+            <li>مستوى A1 والمراجعة والدردشة تبقى مجانية للجميع</li>
             <li>إلغاء في أي وقت من متجر التطبيقات</li>
           </ul>
           <button class="btn primary big" data-plan="${p.id}">اشترك ${p.name}</button>
@@ -1041,9 +1270,12 @@ async function purchase(productId) {
   try {
     const result = await plugin.purchase({ productId });
     const verified = await verifyWithServer({ ...result, productId });
-    status.textContent = verified
-      ? "تم الاشتراك وتفعيله على حسابك. شكرًا لك! "
-      : "أتممت الشراء من المتجر. سيُفعَّل على حسابك فور اكتمال التحقق من الخادم.";
+    const granted = applyEntitlement(verified, "store");
+    status.textContent = granted
+      ? "تم الاشتراك وتفعيل بريميوم على حسابك. كل الدروس المتقدمة مفتوحة الآن. شكرًا لك!"
+      : verified
+        ? "وصلنا تحقق المتجر، لكن الاشتراك غير فعّال بعد. جرّب «استعادة المشتريات» بعد قليل."
+        : "أتممت الشراء من المتجر. سيُفعَّل بريميوم على حسابك فور اكتمال التحقق من الخادم.";
     toast("شكرًا لاشتراكك في أركان بريميوم ");
   } catch (err) {
     status.textContent = /cancel/i.test(String(err && err.message || err))
@@ -1065,8 +1297,11 @@ async function restorePurchases() {
     const r = await plugin.restore();
     const list = Array.isArray(r) ? r : (r.purchases || []);
     if (!list.length) { status.textContent = "لم نجد اشتراكًا سابقًا على هذا الحساب في المتجر."; return; }
-    for (const p of list) await verifyWithServer(p);
-    status.textContent = "استُعيد اشتراكك بنجاح. مرحبًا بعودتك! ";
+    let granted = false;
+    for (const p of list) granted = applyEntitlement(await verifyWithServer(p), "store") || granted;
+    status.textContent = granted
+      ? "استُعيد اشتراكك وفُعِّل بريميوم على حسابك. مرحبًا بعودتك!"
+      : "وجدنا مشتريات سابقة، وسيُفعَّل بريميوم فور اكتمال التحقق من الخادم.";
   } catch (err) {
     status.textContent = "تعذّرت الاستعادة: " + (err && err.message || err);
   }
@@ -1098,6 +1333,12 @@ function renderSettings() {
         <label class="switch"><input type="checkbox" id="set-tts" ${P.settings.tts ? "checked" : ""} aria-label="النطق الصوتي"><i></i></label></div>
       <div class="setting-row"><div><b>الوضع الليلي</b><div class="desc">مظهر داكن مريح للعين</div></div>
         <label class="switch"><input type="checkbox" id="set-theme" ${P.settings.theme === "dark" ? "checked" : ""} aria-label="الوضع الليلي"><i></i></label></div>
+      <div class="setting-row"><div><b>أركان بريميوم</b><div class="desc">${isPremium()
+        ? `اشتراكك فعّال حتى ${new Date(P.premium.until).toLocaleDateString("ar")}`
+        : "أنت على الخطة المجانية (A1 كاملًا). بريميوم يفتح الدروس المتقدمة."}</div></div>
+        <button class="btn ${isPremium() ? "ghost" : "primary"}" id="set-premium">${isPremium() ? "إدارة الاشتراك" : "اكتشف بريميوم"}</button></div>
+      <div class="setting-row"><div><b>مشاركة أركان</b><div class="desc">ادعُ صديقًا يتعلّم الهولندية أو الألمانية</div></div>
+        <button class="btn ghost" id="set-share">مشاركة</button></div>
       ${installPrompt ? `<div class="setting-row"><div><b>تثبيت التطبيق</b><div class="desc">ثبّت أركان على شاشتك الرئيسية ويعمل دون اتصال</div></div>
         <button class="btn teal" id="set-install">تثبيت</button></div>` : ""}
     </div>
@@ -1120,6 +1361,8 @@ function renderSettings() {
   $$("#view-settings [data-set-lang]").forEach((b) => b.onclick = () => {
     P.lang = b.dataset.setLang; saveProgress(); renderSettings();
   });
+  $("#set-premium").onclick = () => show("subscribe");
+  $("#set-share").onclick = () => shareApp();
   $("#set-tts").onchange = (e) => { P.settings.tts = e.target.checked; saveProgress(); };
   $("#set-theme").onchange = (e) => {
     P.settings.theme = e.target.checked ? "dark" : "light";
