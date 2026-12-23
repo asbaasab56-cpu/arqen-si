@@ -1,897 +1,1044 @@
 "use strict";
-/* Arqen أركان — Frontend PWA (no backend required; progress in localStorage) */
+/* أركان Arqen — واجهة عربية RTL بالفصحى.
+   الحساب: Supabase Auth عبر REST إن مُلئ config.js، وإلا حساب محلي واضح.
+   التقدّم: محلي دائمًا + مزامنة سحابية عند توفر Supabase. */
 
-/* ---------- Embedded fallback content (accurate A1 sentences) ---------- */
-const FALLBACK_LESSONS = {
-  nl: [
-    { id: "nl-1", title: "التحية والتعارف", desc: "حيّي الناس وعرّف بنفسك بالهولندية.", sentences: [
-      { id: "nl-1-1", text: "Goedemorgen!", pron: "خوده مورخن", meaning: "صباح الخير!" },
-      { id: "nl-1-2", text: "Hoe gaat het met je?", pron: "هو خات هِت مِت يه؟", meaning: "كيف حالك؟" },
-      { id: "nl-1-3", text: "Het gaat goed, dank je wel.", pron: "هِت خات خود، دانك يه وِل", meaning: "أنا بخير، شكراً لك." },
-      { id: "nl-1-4", text: "Hoe heet je?", pron: "هو هيت يه؟", meaning: "ما اسمك؟" },
-      { id: "nl-1-5", text: "Ik heet Sara.", pron: "إك هيت سارا", meaning: "اسمي سارة." }
-    ]},
-    { id: "nl-2", title: "في السوق والمتجر", desc: "اشترِ حاجاتك واسأل عن السعر والمكان.", sentences: [
-      { id: "nl-2-1", text: "Ik wil graag een brood.", pron: "إك وِل خراخ أن بروت", meaning: "أريد خبزاً من فضلك." },
-      { id: "nl-2-2", text: "Hoeveel kost dit?", pron: "هوفيل كوست دِت؟", meaning: "كم يكلّف هذا؟" },
-      { id: "nl-2-3", text: "Dat is te duur.", pron: "دات إس ته دور", meaning: "هذا غالٍ جداً." },
-      { id: "nl-2-4", text: "Waar is de supermarkt?", pron: "فار إس ده سوبِرماركت؟", meaning: "أين السوبرماركت؟" }
-    ]},
-    { id: "nl-3", title: "العمل والوقت", desc: "تحدّث عن عملك ومواعيدك واسأل عن الساعة.", sentences: [
-      { id: "nl-3-1", text: "Ik werk vandaag.", pron: "إك وِرك فانداخ", meaning: "أعمل اليوم." },
-      { id: "nl-3-2", text: "Hoe laat is het?", pron: "هو لات إس هِت؟", meaning: "كم الساعة؟" },
-      { id: "nl-3-3", text: "Ik heb een afspraak morgen.", pron: "إك هِب أن أفسبراك مورخن", meaning: "عندي موعد غداً." },
-      { id: "nl-3-4", text: "Kunt u mij helpen?", pron: "كُنت أو ماي هِلبن؟", meaning: "هل يمكنك مساعدتي؟ (بصيغة الاحترام)" }
-    ]},
-    { id: "nl-4", title: "عن نفسك ووداعاً", desc: "قل أين تسكن وماذا تتعلّم، وودّع بأدب.", sentences: [
-      { id: "nl-4-1", text: "Ik woon in Nederland.", pron: "إك فون إن نيدِرلانت", meaning: "أسكن في هولندا." },
-      { id: "nl-4-2", text: "Ik leer Nederlands.", pron: "إك لير نيدِرلانتس", meaning: "أتعلّم الهولندية." },
-      { id: "nl-4-3", text: "Dank u wel.", pron: "دانك أو وِل", meaning: "شكراً جزيلاً لك. (بصيغة الاحترام)" },
-      { id: "nl-4-4", text: "Tot ziens!", pron: "توت زينس", meaning: "إلى اللقاء!" }
-    ]}
-  ],
-  de: [
-    { id: "de-1", title: "التحية والتعارف", desc: "حيّي الناس وعرّف بنفسك بالألمانية.", sentences: [
-      { id: "de-1-1", text: "Guten Morgen!", pron: "غوتن مورغن", meaning: "صباح الخير!" },
-      { id: "de-1-2", text: "Wie geht es dir?", pron: "في غيت إس دير؟", meaning: "كيف حالك؟" },
-      { id: "de-1-3", text: "Mir geht es gut, danke.", pron: "مير غيت إس غوت، دانكه", meaning: "أنا بخير، شكراً." },
-      { id: "de-1-4", text: "Wie heißt du?", pron: "في هايست دو؟", meaning: "ما اسمك؟" },
-      { id: "de-1-5", text: "Ich heiße Sara.", pron: "إيش هايسه سارا", meaning: "اسمي سارة." }
-    ]},
-    { id: "de-2", title: "في السوق والمتجر", desc: "اشترِ حاجاتك واسأل عن السعر والمكان.", sentences: [
-      { id: "de-2-1", text: "Ich möchte ein Brot, bitte.", pron: "إيش موشته آين بروت، بيته", meaning: "أريد خبزاً من فضلك." },
-      { id: "de-2-2", text: "Wie viel kostet das?", pron: "في فيل كوستِت داس؟", meaning: "كم يكلّف هذا؟" },
-      { id: "de-2-3", text: "Das ist zu teuer.", pron: "داس إست تسو توير", meaning: "هذا غالٍ جداً." },
-      { id: "de-2-4", text: "Wo ist der Supermarkt?", pron: "فو إست دير زوبِرماركت؟", meaning: "أين السوبرماركت؟" }
-    ]},
-    { id: "de-3", title: "العمل والوقت", desc: "تحدّث عن عملك ومواعيدك واسأل عن الساعة.", sentences: [
-      { id: "de-3-1", text: "Ich arbeite heute.", pron: "إيش أربايته هويته", meaning: "أعمل اليوم." },
-      { id: "de-3-2", text: "Wie spät ist es?", pron: "في شبيت إست إس؟", meaning: "كم الساعة؟" },
-      { id: "de-3-3", text: "Ich habe morgen einen Termin.", pron: "إيش هابه مورغن آينن تيرمين", meaning: "عندي موعد غداً." },
-      { id: "de-3-4", text: "Können Sie mir helfen?", pron: "كونن زي مير هِلفن؟", meaning: "هل يمكنك مساعدتي؟ (بصيغة الاحترام)" }
-    ]},
-    { id: "de-4", title: "عن نفسك ووداعاً", desc: "قل أين تسكن وماذا تتعلّم، وودّع بأدب.", sentences: [
-      { id: "de-4-1", text: "Ich wohne in Deutschland.", pron: "إيش فونه إن دويتشلانت", meaning: "أسكن في ألمانيا." },
-      { id: "de-4-2", text: "Ich lerne Deutsch.", pron: "إيش ليرنه دويتش", meaning: "أتعلّم الألمانية." },
-      { id: "de-4-3", text: "Vielen Dank!", pron: "فيلن دانك", meaning: "شكراً جزيلاً!" },
-      { id: "de-4-4", text: "Auf Wiedersehen!", pron: "آوف فيدرزين", meaning: "إلى اللقاء!" }
-    ]}
-  ]
-};
+const CFG = window.ARQEN_CONFIG || {};
+const SUPABASE_URL = (CFG.supabaseUrl || "").replace(/\/+$/, "");
+const SUPABASE_ANON = CFG.supabaseAnonKey || "";
+const API_BASE = (CFG.apiBase || "").replace(/\/+$/, "");
+const CLOUD = Boolean(SUPABASE_URL && SUPABASE_ANON);
+const VERSION = "1.0.0";
 
-const WORDS = {
-  nl: [
-    { id: "w-nl-1", word: "het brood", pron: "هِت بروت", meaning: "الخبز", example: "Ik wil graag een brood." },
-    { id: "w-nl-2", word: "het water", pron: "هِت فاتر", meaning: "الماء", example: "Ik wil graag water." },
-    { id: "w-nl-3", word: "het huis", pron: "هِت هاوس", meaning: "البيت / المنزل", example: "Dit is mijn huis." },
-    { id: "w-nl-4", word: "de school", pron: "ده سْخول", meaning: "المدرسة", example: "De school is dichtbij." },
-    { id: "w-nl-5", word: "het werk", pron: "هِت وِرك", meaning: "العمل", example: "Ik ga naar mijn werk." },
-    { id: "w-nl-6", word: "vandaag", pron: "فانداخ", meaning: "اليوم", example: "Ik werk vandaag." },
-    { id: "w-nl-7", word: "morgen", pron: "مورخن", meaning: "غداً", example: "Ik heb een afspraak morgen." },
-    { id: "w-nl-8", word: "goed", pron: "خود", meaning: "جيّد / بخير", example: "Het gaat goed." },
-    { id: "w-nl-9", word: "dank je", pron: "دانك يه", meaning: "شكراً لك", example: "Dank je wel!" },
-    { id: "w-nl-10", word: "de supermarkt", pron: "ده سوبِرماركت", meaning: "السوبرماركت", example: "Waar is de supermarkt?" },
-    { id: "w-nl-11", word: "duur", pron: "دور", meaning: "غالٍ", example: "Dat is te duur." },
-    { id: "w-nl-12", word: "helpen", pron: "هِلبن", meaning: "يساعد", example: "Kunt u mij helpen?" }
-  ],
-  de: [
-    { id: "w-de-1", word: "das Brot", pron: "داس بروت", meaning: "الخبز", example: "Ich möchte ein Brot, bitte." },
-    { id: "w-de-2", word: "das Wasser", pron: "داس فاسر", meaning: "الماء", example: "Ich möchte Wasser, bitte." },
-    { id: "w-de-3", word: "das Haus", pron: "داس هاوس", meaning: "البيت / المنزل", example: "Das ist mein Haus." },
-    { id: "w-de-4", word: "die Schule", pron: "دي شوله", meaning: "المدرسة", example: "Die Schule ist in der Nähe." },
-    { id: "w-de-5", word: "die Arbeit", pron: "دي أربايت", meaning: "العمل", example: "Ich gehe zur Arbeit." },
-    { id: "w-de-6", word: "heute", pron: "هويته", meaning: "اليوم", example: "Ich arbeite heute." },
-    { id: "w-de-7", word: "morgen", pron: "مورغن", meaning: "غداً", example: "Ich habe morgen einen Termin." },
-    { id: "w-de-8", word: "gut", pron: "غوت", meaning: "جيّد / بخير", example: "Mir geht es gut." },
-    { id: "w-de-9", word: "danke", pron: "دانكه", meaning: "شكراً", example: "Vielen Dank!" },
-    { id: "w-de-10", word: "der Supermarkt", pron: "دير زوبِرماركت", meaning: "السوبرماركت", example: "Wo ist der Supermarkt?" },
-    { id: "w-de-11", word: "teuer", pron: "توير", meaning: "غالٍ", example: "Das ist zu teuer." },
-    { id: "w-de-12", word: "helfen", pron: "هِلفن", meaning: "يساعد", example: "Können Sie mir helfen?" }
-  ]
-};
-
-const LANG_META = {
-  nl: { name: "الهولندية", native: "Nederlands", flag: "🇳🇱", tts: "nl-NL" },
-  de: { name: "الألمانية", native: "Deutsch", flag: "🇩🇪", tts: "de-DE" }
+const LANGS = {
+  nl: { name: "الهولندية", flag: "🇳🇱", tts: "nl-NL", hello: "Hallo" },
+  de: { name: "الألمانية", flag: "🇩🇪", tts: "de-DE", hello: "Hallo" }
 };
 const ASSISTANTS = {
-  male: { name: "رامي", label: "مساعدك الروبوت" },
-  female: { name: "ليان", label: "مساعدتك الروبوت" }
+  rami: { name: "رامي", desc: "مساعدك الشخصي: يشرح بهدوء ويصحّح جملك خطوة بعد خطوة." },
+  lian: { name: "ليان", desc: "مساعدتك الشخصية: تشجّعك وتصحّح جملك بأسلوب لطيف وواضح." }
 };
 
-/* ---------- Helpers ---------- */
-function normalize(s) {
-  return String(s || "").toLowerCase().trim()
-    .replace(/[.!?؟،,;:"'«»()]/g, " ")
-    .replace(/\s+/g, " ").trim();
-}
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-function dayKey(d) {
-  const x = d || new Date();
-  return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
-}
-function esc(s) {
-  return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-/* Robot assistant avatar (inline SVG; male = cap, female = bow) */
-function avatarSVG(kind) {
-  const female = kind === "female";
-  const extra = female
-    ? '<g><circle cx="72" cy="18" r="8" fill="#F28C28"/><circle cx="88" cy="18" r="8" fill="#F28C28"/><circle cx="80" cy="18" r="5" fill="#D97706"/></g>'
-      + '<circle cx="30" cy="58" r="5" fill="#F6B8A0" opacity=".85"/><circle cx="70" cy="58" r="5" fill="#F6B8A0" opacity=".85"/>'
-      + '<path d="M32 44l-5-4M68 44l5-4" stroke="#073D47" stroke-width="3" stroke-linecap="round"/>'
-    : '<path d="M28 30a24 14 0 0 1 44 0z" fill="#F28C28"/><rect x="24" y="28" width="52" height="6" rx="3" fill="#D97706"/>';
-  return '<svg viewBox="0 0 100 100" role="img" aria-label="مساعد روبوت">'
-    + '<line x1="50" y1="8" x2="50" y2="22" stroke="#0B5563" stroke-width="4" stroke-linecap="round"/>'
-    + '<circle cx="50" cy="7" r="5" fill="#F28C28"/>'
-    + '<rect x="14" y="42" width="8" height="18" rx="4" fill="#0B5563"/>'
-    + '<rect x="78" y="42" width="8" height="18" rx="4" fill="#0B5563"/>'
-    + '<rect x="20" y="22" width="60" height="52" rx="16" fill="#E3F0F2" stroke="#0B5563" stroke-width="3.5"/>'
-    + extra
-    + '<circle cx="38" cy="48" r="5.5" fill="#073D47"/><circle cx="62" cy="48" r="5.5" fill="#073D47"/>'
-    + '<circle cx="40" cy="46" r="1.8" fill="#fff"/><circle cx="64" cy="46" r="1.8" fill="#fff"/>'
-    + '<path d="M40 62q10 8 20 0" fill="none" stroke="#073D47" stroke-width="3.5" stroke-linecap="round"/>'
-    + '<rect x="34" y="78" width="32" height="14" rx="7" fill="#0B5563"/>'
-    + '<circle cx="50" cy="85" r="4" fill="#F28C28"/></svg>';
-}
-
-/* ---------- State ---------- */
-const STORE_KEY = "arqen-state-v1";
-const DEFAULT_STATE = {
-  onboarded: false, lang: null, assistant: null, goal: 10,
-  xp: 0, streak: 0, lastActiveDay: null,
-  todayDate: null, todayCount: 0,
-  mastered: { nl: [], de: [] }, knownCards: { nl: [], de: [] }
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ممتلئ */ } },
+  del(k) { try { localStorage.removeItem(k); } catch { /* */ } }
 };
-let state = loadState();
-let lessonsData = JSON.parse(JSON.stringify(FALLBACK_LESSONS));
-let currentView = "home";
-let currentLessonId = null;
+const today = () => new Date().toISOString().slice(0, 10);
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const normLatin = (s) => String(s || "").toLowerCase().normalize("NFD")
+  .replace(/[̀-ͯ]/g, "").replace(/[.!?؟،,;:—\-/]/g, " ").replace(/\s+/g, " ").trim();
+const normAr = (s) => String(s || "").replace(/[ً-ٰٟ]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").trim();
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    const s = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
-    s.mastered = Object.assign({ nl: [], de: [] }, s.mastered);
-    s.knownCards = Object.assign({ nl: [], de: [] }, s.knownCards);
-    return s;
-  } catch (e) { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
-}
-function saveState() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
-}
-function lang() { return state.lang || "nl"; }
-function assistantKind() { return state.assistant || "male"; }
-function allSentences(l) {
-  return (lessonsData[l] || []).flatMap(lesson =>
-    (lesson.sentences || []).map(s => Object.assign({ lessonId: lesson.id }, s)));
-}
-function registerActivity() {
-  const today = dayKey();
-  if (state.todayDate !== today) { state.todayDate = today; state.todayCount = 0; }
-  if (state.lastActiveDay !== today) {
-    const yesterday = dayKey(new Date(Date.now() - 86400000));
-    state.streak = state.lastActiveDay === yesterday ? state.streak + 1 : 1;
-    state.lastActiveDay = today;
-  }
-}
-function displayStreak() {
-  const today = dayKey();
-  const yesterday = dayKey(new Date(Date.now() - 86400000));
-  return (state.lastActiveDay === today || state.lastActiveDay === yesterday) ? state.streak : 0;
-}
-function award(sentenceId, xp) {
-  registerActivity();
-  state.xp += xp;
-  state.todayCount += 1;
-  if (sentenceId && !state.mastered[lang()].includes(sentenceId)) {
-    state.mastered[lang()].push(sentenceId);
-  }
-  saveState(); renderStats();
+function toast(msg, ms = 3400) {
+  const t = $("#toast"); t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hidden"), ms);
 }
 
-/* ---------- Content loading: /api/lessons → content/lessons.json → embedded ---------- */
-function validLessons(data) {
-  if (!data || typeof data !== "object") return null;
-  /* Accept: {lessons:{nl,de}}, {nl,de}, or API single-lang {lang,lessons:[...]}.
-     Lesson items may be sentences{text,pron,meaning} or items{phrase,pron_ar,meaning_ar}. */
-  let src = data.lessons && typeof data.lessons === "object" && !Array.isArray(data.lessons)
-    ? data.lessons : data;
-  if (Array.isArray(data.lessons) && (data.lang === "nl" || data.lang === "de")) {
-    src = {}; src[data.lang] = data.lessons;
-  }
-  const out = {};
-  for (const l of ["nl", "de"]) {
-    if (!Array.isArray(src[l]) || !src[l].length) continue;
-    const lessons = [];
-    let ok = true;
-    for (const les of src[l]) {
-      const raw = les && (Array.isArray(les.sentences) ? les.sentences
-        : Array.isArray(les.items) ? les.items : null);
-      if (!raw || !raw.length) { ok = false; break; }
-      const sentences = raw.map((s, i) => ({
-        id: (s && s.id) || ((les.id || l) + "-" + (i + 1)),
-        text: s && (s.text || s.phrase),
-        pron: s && (s.pron || s.pron_ar || ""),
-        meaning: s && (s.meaning || s.meaning_ar)
-      }));
-      if (!sentences.every(s => s.text && s.meaning)) { ok = false; break; }
-      lessons.push({ id: les.id || l, title: les.title || les.title_ar || "",
-        desc: les.desc || "", sentences });
-    }
-    if (ok && lessons.length) out[l] = lessons;
-  }
-  return Object.keys(out).length ? out : null;
-}
-async function fetchJSON(url, ms) {
-  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), ms || 2500) : null;
-  try {
-    const res = await fetch(url, { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: "application/json" } });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch (e) { return null; }
-  finally { if (timer) clearTimeout(timer); }
-}
-async function loadRemoteLessons() {
-  let got = null;
-  for (const url of ["/api/lessons?lang=nl", "/api/lessons?lang=de"]) {
-    const data = validLessons(await fetchJSON(url));
-    if (data) { lessonsData = Object.assign({}, lessonsData, data); got = url; }
-  }
-  if (!got) {
-    const data = validLessons(await fetchJSON("content/lessons.json"));
-    if (data) { lessonsData = Object.assign({}, lessonsData, data); got = "content/lessons.json"; }
-  }
-  if (got) {
-    if (currentView === "lessons") renderLessons();
-    if (currentView === "home") renderHome();
-  }
-  return got; /* null = embedded fallback stays */
+/* ---------- صور المساعدين (روبوت ذكر/أنثى، SVG مدمج) ---------- */
+function robotSVG(who) {
+  const female = who === "lian";
+  const main = female ? "#F97316" : "#0E7C86";
+  const soft = female ? "#FFD9BE" : "#BFE6EB";
+  return `<svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="${esc(ASSISTANTS[who].name)}">
+    ${female ? `<path d="M28 52 Q14 20 60 14 Q106 20 92 52 L98 78 Q84 66 82 50 L38 50 Q36 66 22 78 Z" fill="#7C3AED" opacity=".85"/>` : ""}
+    <line x1="60" y1="10" x2="60" y2="26" stroke="${main}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="60" cy="9" r="6" fill="#F97316"/>
+    <rect x="26" y="26" width="68" height="56" rx="20" fill="${main}"/>
+    <rect x="34" y="34" width="52" height="40" rx="14" fill="#073B42"/>
+    <circle cx="49" cy="52" r="5.5" fill="#7DF9FF"/><circle cx="71" cy="52" r="5.5" fill="#7DF9FF"/>
+    ${female ? `<path d="M42 44 l-5-4 M78 44 l5-4" stroke="#7DF9FF" stroke-width="3" stroke-linecap="round"/>` : ""}
+    <path d="M50 66 Q60 73 70 66" stroke="#7DF9FF" stroke-width="4" fill="none" stroke-linecap="round"/>
+    ${female ? `<circle cx="40" cy="62" r="4" fill="#F9A8D4" opacity=".8"/><circle cx="80" cy="62" r="4" fill="#F9A8D4" opacity=".8"/>` : ""}
+    <rect x="14" y="44" width="10" height="22" rx="5" fill="${soft}"/>
+    <rect x="96" y="44" width="10" height="22" rx="5" fill="${soft}"/>
+    <path d="M38 96 Q60 84 82 96 L86 112 L34 112 Z" fill="${main}"/>
+    <circle cx="60" cy="100" r="6" fill="#F97316"/>
+  </svg>`;
 }
 
-/* ---------- Speech ---------- */
-function speak(text) {
-  if (!("speechSynthesis" in window)) { toast("النطق الصوتي غير متوفر في هذا المتصفح."); return; }
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = LANG_META[lang()].tts;
-    u.rate = 0.85;
-    const voice = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(lang()));
-    if (voice) u.voice = voice;
-    speechSynthesis.speak(u);
-  } catch (e) { toast("تعذّر تشغيل النطق."); }
-}
+/* ---------- الحالة ---------- */
+let user = null;               // {id,email,name,mode}
+let session = null;            // جلسة Supabase
+let lessons = { nl: [], de: [] };
+let P = null;                  // التقدّم
+let view = "home";
+let currentLesson = null;
+let quiz = null;
+let chatPending = null;        // سؤال دردشة بانتظار جواب
+let reportTarget = null;
+let installPrompt = null;
 
-/* ---------- UI plumbing ---------- */
-const $ = id => document.getElementById(id);
-let toastTimer = null;
-function toast(msg) {
-  const t = $("toast");
-  t.textContent = msg; t.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
-}
-function showView(name) {
-  currentView = name;
-  for (const v of ["onboarding", "home", "chat", "lessons", "lesson", "cards", "settings"]) {
-    $("view-" + v).hidden = v !== name;
-  }
-  $("tabbar").hidden = name === "onboarding";
-  document.querySelectorAll("#tabbar button").forEach(b =>
-    b.classList.toggle("active", b.dataset.goto === name || (name === "lesson" && b.dataset.goto === "lessons")));
-  window.scrollTo(0, 0);
-  if (name === "home") renderHome();
-  if (name === "lessons") renderLessons();
-  if (name === "cards") renderCard();
-  if (name === "settings") renderSettings();
-  if (name === "chat" && !chat.started) startChat();
-}
-function renderStats() {
-  $("streakVal").textContent = displayStreak();
-  $("xpVal").textContent = state.xp;
-}
-function renderAvatars() {
-  $("avatarMale").innerHTML = avatarSVG("male");
-  $("avatarFemale").innerHTML = avatarSVG("female");
-  $("homeAvatar").innerHTML = avatarSVG(assistantKind());
-  $("chatAvatar").innerHTML = avatarSVG(assistantKind());
-  const a = ASSISTANTS[assistantKind()];
-  $("chatAssistantName").textContent = a.name;
-  $("chatAssistantSub").textContent = a.label + " • " + LANG_META[lang()].name + " " + LANG_META[lang()].flag;
-}
-
-/* ---------- Onboarding ---------- */
-let pendingLang = null, pendingAssistant = null;
-function syncOnboarding() {
-  document.querySelectorAll("[data-lang]").forEach(b =>
-    b.classList.toggle("selected", b.dataset.lang === pendingLang));
-  document.querySelectorAll("[data-assistant]").forEach(b =>
-    b.classList.toggle("selected", b.dataset.assistant === pendingAssistant));
-  $("startBtn").disabled = !(pendingLang && pendingAssistant);
-}
-
-/* ---------- Home ---------- */
-function renderHome() {
-  renderAvatars(); renderStats();
-  const a = ASSISTANTS[assistantKind()], m = LANG_META[lang()];
-  $("greetingTitle").textContent = "أهلاً بك! أنا " + a.name + " 👋";
-  $("greetingSub").textContent = "جاهز لنتدرّب على " + m.name + " (" + m.native + ") اليوم؟ جملة واحدة تكفي لتبدأ.";
-  if (state.todayDate !== dayKey()) { state.todayDate = dayKey(); state.todayCount = 0; saveState(); }
-  const pct = Math.min(100, Math.round(state.todayCount / Math.max(1, state.goal) * 100));
-  $("todayBar").style.width = pct + "%";
-  $("todayLabel").textContent = state.todayCount + " / " + state.goal + " جملة";
-  $("statXp").textContent = state.xp;
-  $("statStreak").textContent = displayStreak();
-  $("statDone").textContent = state.mastered[lang()].length;
-}
-
-/* ---------- Lessons ---------- */
-function renderLessons() {
-  const m = LANG_META[lang()];
-  $("lessonsSub").textContent = m.flag + " " + m.name + " — مستوى A1 للمبتدئين. اضغط درساً لترى جمله.";
-  const mastered = new Set(state.mastered[lang()]);
-  $("lessonList").innerHTML = (lessonsData[lang()] || []).map((les, i) => {
-    const done = les.sentences.filter(s => mastered.has(s.id)).length;
-    const complete = done === les.sentences.length && les.sentences.length > 0;
-    return '<button type="button" class="lesson-card' + (complete ? " done" : "") + '" data-lesson="' + esc(les.id) + '">'
-      + '<span class="lesson-num">' + (complete ? "✓" : (i + 1)) + "</span>"
-      + "<span><strong>" + esc(les.title) + "</strong><small>" + esc(les.desc || "") + "</small></span>"
-      + '<span class="lesson-meta">' + done + "/" + les.sentences.length + "<br>جملة</span></button>";
-  }).join("");
-  document.querySelectorAll("[data-lesson]").forEach(b =>
-    b.addEventListener("click", () => openLesson(b.dataset.lesson)));
-}
-function sentenceCardHTML(s) {
-  const mastered = state.mastered[lang()].includes(s.id);
-  return '<article class="sentence-card"><div class="row">'
-    + '<span class="foreign" dir="ltr" lang="' + lang() + '">' + esc(s.text) + "</span>"
-    + (mastered ? '<span class="mastered-tag">أتقنتها ✓</span>' : "")
-    + '</div><p class="pron">🔤 ' + esc(s.pron || "") + '</p>'
-    + '<p class="meaning">' + esc(s.meaning) + "</p>"
-    + '<button type="button" class="speak-btn" data-speak="' + esc(s.text) + '">🔊 استمع للنطق</button></article>';
-}
-function openLesson(id) {
-  const les = (lessonsData[lang()] || []).find(l => l.id === id);
-  if (!les) return;
-  currentLessonId = id;
-  $("lessonTitle").textContent = les.title;
-  $("lessonDesc").textContent = les.desc || "";
-  $("sentenceList").innerHTML = les.sentences.map(sentenceCardHTML).join("");
-  bindSpeakButtons($("sentenceList"));
-  showView("lesson");
-}
-function bindSpeakButtons(root) {
-  root.querySelectorAll("[data-speak]").forEach(b =>
-    b.addEventListener("click", () => speak(b.dataset.speak)));
-}
-
-/* ---------- Chat trainer ---------- */
-const chat = { started: false, queue: [], idx: 0, correct: 0, awaiting: false, current: null, mode: null, lessonId: null, session: 0 };
-
-function addMsg(html, who) {
-  const log = $("chatLog");
-  const div = document.createElement("div");
-  div.className = "msg" + (who === "user" ? " user" : "");
-  div.innerHTML = (who === "user" ? "" : '<span class="avatar-slot">' + avatarSVG(assistantKind()) + "</span>")
-    + '<div class="bubble">' + html
-    /* Play AI-content policy: in-app report on every assistant reply */
-    + (who === "user" ? "" : '<button type="button" class="report-btn" title="تبليغ عن هذا الرد">⚑ تبليغ</button>')
-    + "</div>";
-  log.appendChild(div);
-  bindSpeakButtons(div);
-  const rb = div.querySelector(".report-btn");
-  if (rb) rb.addEventListener("click", () => reportReply(div));
-  div.scrollIntoView({ behavior: "smooth", block: "end" });
-  return div;
-}
-async function reportReply(div) {
-  const text = (div.querySelector(".bubble") || {}).textContent || "";
-  const reason = (typeof prompt === "function"
-    ? prompt("سبب التبليغ عن هذا الرد (اختياري):", "") : "") || "";
-  let sent = false;
-  try {
-    const res = await fetch("/api/report", { method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: text.slice(0, 1000), reason: String(reason).slice(0, 300), lang: lang() }) });
-    sent = res.ok;
-  } catch (e) { sent = false; }
-  if (!sent) { /* offline: keep locally so the report is never lost */
-    try {
-      const q = JSON.parse(localStorage.getItem("arqen-reports") || "[]");
-      q.push({ text: text.slice(0, 1000), reason: String(reason).slice(0, 300), ts: Date.now() });
-      localStorage.setItem("arqen-reports", JSON.stringify(q));
-    } catch (e) {}
-  }
-  toast("تم استلام التبليغ. شكراً، سنراجع هذا الرد.");
-}
-function sentenceHTML(s) {
-  return '<p class="foreign" dir="ltr" lang="' + lang() + '">' + esc(s.text) + "</p>"
-    + '<p class="pron">🔤 ' + esc(s.pron || "") + "</p>"
-    + '<p class="meaning">' + esc(s.meaning) + "</p>"
-    + '<button type="button" class="speak-btn" data-speak="' + esc(s.text) + '">🔊 استمع</button>';
-}
-function startChat(lessonId) {
-  chat.started = true;
-  chat.session += 1;
-  const session = chat.session;
-  chat.lessonId = lessonId || null;
-  const pool = lessonId
-    ? allSentences(lang()).filter(s => s.lessonId === lessonId)
-    : allSentences(lang());
-  chat.queue = shuffle(pool).slice(0, Math.min(8, pool.length));
-  chat.idx = 0; chat.correct = 0; chat.awaiting = false;
-  $("chatLog").innerHTML = "";
-  $("chatChoices").innerHTML = "";
-  renderAvatars();
-  const a = ASSISTANTS[assistantKind()], m = LANG_META[lang()];
-  addMsg("<p>أهلاً! أنا <b>" + esc(a.name) + "</b>، " + esc(a.label) + " لتعليم " + esc(m.name) + " " + m.flag + ".</p>"
-    + "<p>سأطرح عليك " + chat.queue.length + " أسئلة قصيرة. أجب بالاختيار أو بالكتابة، وسأصحّح لك فوراً. هيّا نبدأ! 💪</p>");
-  setTimeout(() => { if (session === chat.session) askNext(); }, 450);
-}
-function askNext() {
-  $("chatChoices").innerHTML = "";
-  if (chat.idx >= chat.queue.length) {
-    chat.awaiting = false; chat.current = null;
-    const total = chat.queue.length;
-    addMsg("<p><b>انتهت الجولة! 🎉</b></p><p>أجبت إجابة صحيحة عن " + chat.correct + " من " + total
-      + ". نقاط خبرتك الآن: <b>" + state.xp + "</b> ⭐ وسلسلتك: <b>" + displayStreak() + "</b> يوم 🔥</p>"
-      + "<p>تابع غداً لتحافظ على السلسلة، أو العب جولة أخرى الآن.</p>");
-    const chip = document.createElement("button");
-    chip.type = "button"; chip.className = "choice-chip"; chip.textContent = "🔄 جولة جديدة";
-    chip.addEventListener("click", () => startChat(chat.lessonId));
-    $("chatChoices").appendChild(chip);
-    return;
-  }
-  const s = chat.queue[chat.idx];
-  chat.current = s;
-  chat.mode = chat.idx % 3; /* 0 meaning-choice, 1 write foreign, 2 pron-choice */
-  chat.awaiting = true;
-  const pool = shuffle(allSentences(lang()).filter(x => x.id !== s.id));
-  const others = [pool[0] || s, pool[1] || pool[0] || s]; /* safe even with tiny remote data */
-
-  if (chat.mode === 0) {
-    addMsg("<p>ما معنى هذه الجملة؟</p>"
-      + '<p class="foreign" dir="ltr" lang="' + lang() + '">' + esc(s.text) + "</p>"
-      + '<p class="pron">🔤 ' + esc(s.pron || "") + "</p>"
-      + '<button type="button" class="speak-btn" data-speak="' + esc(s.text) + '">🔊 استمع</button>');
-    renderChoices(shuffle([s.meaning, others[0].meaning, others[1].meaning]));
-  } else if (chat.mode === 1) {
-    addMsg("<p>كيف تقول بال" + esc(LANG_META[lang()].name) + ":</p>"
-      + '<p><b>«' + esc(s.meaning) + "»</b></p>"
-      + "<p>اكتب الجملة في الأسفل، أو اخترها من الاقتراحات. لا تقلق من علامات الترقيم.</p>");
-    renderChoices(shuffle([s.text, others[0].text, others[1].text]));
-  } else {
-    addMsg("<p>كيف تُنطق هذه الجملة؟ اختر النطق الصحيح بالحروف العربية:</p>"
-      + '<p class="foreign" dir="ltr" lang="' + lang() + '">' + esc(s.text) + "</p>"
-      + '<p class="meaning">' + esc(s.meaning) + "</p>");
-    renderChoices(shuffle([s.pron, others[0].pron, others[1].pron]));
-  }
-}
-function renderChoices(options) {
-  const box = $("chatChoices");
-  box.innerHTML = "";
-  options.forEach(opt => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "choice-chip"; b.textContent = opt;
-    if (/[A-Za-z]/.test(opt)) b.dir = "ltr";
-    b.addEventListener("click", () => answer(opt));
-    box.appendChild(b);
-  });
-  const hint = document.createElement("button");
-  hint.type = "button"; hint.className = "choice-chip"; hint.textContent = "💡 تلميح";
-  hint.addEventListener("click", () => {
-    const s = chat.current;
-    if (!s) return;
-    const tip = chat.mode === 1
-      ? "تبدأ الجملة بـ «" + s.text.split(" ")[0] + "» ونطقها: " + (s.pron || "")
-      : "نطقها: " + (s.pron || "") + " — استمع لها بزر 🔊 في رسالتي.";
-    addMsg("<p>💡 " + esc(tip) + "</p>");
-  });
-  box.appendChild(hint);
-}
-function isCorrect(input) {
-  const s = chat.current;
-  if (!s) return false;
-  const given = normalize(input);
-  if (!given) return false;
-  if (chat.mode === 0) return given === normalize(s.meaning) || given === normalize(s.text);
-  if (chat.mode === 1) return given === normalize(s.text);
-  return given === normalize(s.pron) || given === normalize(s.text);
-}
-function answer(input) {
-  if (!chat.awaiting || !chat.current) return;
-  const s = chat.current;
-  chat.awaiting = false;
-  addMsg("<p>" + esc(input) + "</p>", "user");
-  $("chatChoices").innerHTML = "";
-  const ok = isCorrect(input);
-  if (ok) {
-    chat.correct += 1;
-    award(s.id, 10);
-    addMsg('<p class="ok">أحسنت! إجابة صحيحة ✓ (+١٠ نقاط)</p>' + sentenceHTML(s));
-  } else {
-    registerActivity(); saveState(); renderStats();
-    addMsg('<p class="no">ليست الإجابة الصحيحة، لكن لا بأس — هكذا نتعلّم! 💡</p>'
-      + "<p>الإجابة الصحيحة:</p>" + sentenceHTML(s));
-  }
-  chat.idx += 1;
-  const session = chat.session;
-  setTimeout(() => { if (session === chat.session) askNext(); }, 1100);
-}
-
-/* ---------- Flashcards ---------- */
-let deck = [], deckPos = 0, cardFlipped = false;
-function resetDeck() {
-  deck = (WORDS[lang()] || []).map((_, i) => i);
-  deckPos = 0; cardFlipped = false;
-}
-function renderCard() {
-  if (!deck.length) resetDeck();
-  const words = WORDS[lang()] || [];
-  if (!words.length) return;
-  deckPos = ((deckPos % deck.length) + deck.length) % deck.length;
-  const w = words[deck[deckPos]];
-  const known = state.knownCards[lang()].includes(w.id);
-  const card = $("flashCard");
-  card.classList.toggle("flipped", cardFlipped);
-  card.innerHTML = cardFlipped
-    ? '<span class="meaning">' + esc(w.meaning) + "</span>"
-      + '<span class="word" dir="ltr" lang="' + lang() + '">' + esc(w.word) + "</span>"
-      + '<span class="pron">🔤 ' + esc(w.pron) + "</span>"
-      + '<span class="example" dir="ltr" lang="' + lang() + '">' + esc(w.example) + "</span>"
-      + '<span class="tap-hint">اضغط للعودة للكلمة</span>'
-    : '<span class="word" dir="ltr" lang="' + lang() + '">' + esc(w.word) + "</span>"
-      + '<span class="pron">🔤 ' + esc(w.pron) + "</span>"
-      + (known ? '<span class="mastered-tag">تعرفها ✓</span>' : "")
-      + '<span class="tap-hint">اضغط البطاقة لترى المعنى</span>';
-  $("flashCounter").textContent = "بطاقة " + (deckPos + 1) + " من " + deck.length
-    + " • تعرف " + state.knownCards[lang()].length + " كلمة";
-}
-function nextCard(step) { deckPos += step; cardFlipped = false; renderCard(); }
-
-/* ---------- Subscription (premium) ----------
-   Purchases happen ONLY inside the Android/iOS app through the native
-   billing plugin (Capacitor.Plugins.ArqenBilling — contract in
-   mobile-billing.md) and are verified server-side via /api/billing/verify.
-   No external purchase links, no premium without store verification. */
-const AUTH_TOKEN_KEY = "arqen-token";
-const FALLBACK_PLANS = [
-  { product_id: "arqen_premium_monthly", period: "month", suggested_price_eur: 4.99, currency: "EUR", title_ar: "أركان بريميوم — شهري" },
-  { product_id: "arqen_premium_yearly", period: "year", suggested_price_eur: 39.99, currency: "EUR", title_ar: "أركان بريميوم — سنوي" }
-];
-const PLANS_NOTE_FALLBACK = "الأسعار مقترحة فقط؛ السعر النهائي يُضبط في Google Play Console وApp Store Connect وقد يختلف حسب البلد والعملة. السعر الذي يعرضه المتجر عند الشراء هو المعتمد.";
-let cachedPlans = null;
-
-function getAuthToken() {
-  try { return localStorage.getItem(AUTH_TOKEN_KEY) || null; }
-  catch (e) { return null; }
-}
-function billingPlugin() {
-  const plugins = (typeof window !== "undefined" && window.Capacitor
-    && window.Capacitor.Plugins) || null;
-  if (!plugins) return null;
-  for (const name of ["ArqenBilling", "InAppPurchases", "InAppPurchase", "Billing"]) {
-    const p = plugins[name];
-    if (p && typeof p.purchase === "function") return p;
-  }
-  return null;
-}
-function isNativeApp() {
-  const cap = typeof window !== "undefined" ? window.Capacitor : null;
-  if (!cap) return false;
-  if (typeof cap.isNativePlatform === "function") return cap.isNativePlatform();
-  return !!cap.Plugins;
-}
-function storePlatform() {
-  const cap = typeof window !== "undefined" ? window.Capacitor : null;
-  const platform = cap && typeof cap.getPlatform === "function" ? cap.getPlatform() : "";
-  return platform === "ios" ? "apple" : "google";
-}
-async function apiFetch(path, options) {
-  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
-  try {
-    const res = await fetch(path, Object.assign({}, options, {
-      signal: ctrl ? ctrl.signal : undefined
-    }));
-    let data = null;
-    try { data = await res.json(); } catch (e) { /* non-JSON body */ }
-    return { status: res.status, data };
-  } catch (e) {
-    return { status: 0, data: null };
-  } finally { if (timer) clearTimeout(timer); }
-}
-function authHeaders() {
-  const token = getAuthToken();
-  return token ? { Authorization: "Bearer " + token } : {};
-}
-function normalizePurchase(raw, fallbackProductId) {
-  if (!raw || typeof raw !== "object") return null;
-  const item = {
-    platform: raw.platform || storePlatform(),
-    product_id: raw.product_id || raw.productId || fallbackProductId,
-    purchase_token: raw.purchase_token || raw.purchaseToken || raw.receipt || null,
-    transaction_id: raw.transaction_id || raw.transactionId || null
+function freshProgress() {
+  return {
+    assistant: "rami", lang: "nl", onboarded: false, points: 0,
+    learned: {}, completed: {}, quizBest: {},
+    streak: { count: 0, last: "" },
+    settings: { tts: true, theme: "light" },
+    chat: [], reports: [], updatedAt: ""
   };
-  if (!item.product_id || (!item.purchase_token && !item.transaction_id)) return null;
-  if (!item.purchase_token) delete item.purchase_token;
-  if (!item.transaction_id) delete item.transaction_id;
-  return item;
 }
-function billingUnavailableMessage() {
-  return isNativeApp()
-    ? "الشراء داخل التطبيق غير مفعّل بعد في هذه النسخة. سيتوفر قريباً مع تحديث التطبيق."
-    : "الشراء متاح داخل تطبيق أندرويد/iOS فقط، وليس عبر الموقع. افتح التطبيق واشترك من الإعدادات.";
+const progressKey = () => "arqen-progress-" + (user ? user.id : "guest");
+function loadProgress() {
+  P = Object.assign(freshProgress(), store.get(progressKey(), {}));
+  P.settings = Object.assign({ tts: true, theme: "light" }, P.settings || {});
+  document.documentElement.dataset.theme = P.settings.theme;
 }
-async function loadPlans() {
-  if (cachedPlans) return cachedPlans;
-  const data = await fetchJSON("/api/plans");
-  const plans = data && Array.isArray(data.plans)
-    ? data.plans.filter(p => p && p.product_id && typeof p.suggested_price_eur === "number")
-    : [];
-  cachedPlans = plans.length
-    ? { plans, note: data.note || PLANS_NOTE_FALLBACK }
-    : { plans: FALLBACK_PLANS, note: PLANS_NOTE_FALLBACK };
-  return cachedPlans;
+let syncTimer = null;
+function saveProgress(sync = true) {
+  P.updatedAt = new Date().toISOString();
+  store.set(progressKey(), P);
+  renderTopStats();
+  if (sync && CLOUD && user && user.mode === "cloud") {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(syncProgressUp, 900);
+  } else renderSyncPill();
 }
-function planCardHTML(plan, plans) {
-  const periodAr = plan.period === "year" ? "سنة" : "شهر";
-  let badge = "";
-  if (plan.period === "year") {
-    const monthly = plans.find(p => p.period === "month");
-    if (monthly && monthly.suggested_price_eur > 0) {
-      const saving = Math.round((1 - plan.suggested_price_eur / (monthly.suggested_price_eur * 12)) * 100);
-      if (saving > 0) badge = '<span class="plan-badge">وفّر ' + saving + "٪ تقريباً</span>";
-    }
+function renderSyncPill(state) {
+  const el = $("#sync-pill"); if (!el) return;
+  if (!user || user.mode === "guest") el.textContent = "💾 محفوظ على الجهاز";
+  else if (user.mode === "local") el.textContent = "💾 حساب محلي";
+  else el.textContent = state === "ok" ? "☁️ متزامن" : state === "err" ? "⚠️ تعذّرت المزامنة" : "☁️ سحابي";
+}
+function renderTopStats() {
+  if (!P) return;
+  $("#stat-points").textContent = P.points;
+  $("#stat-streak").textContent = P.streak.count;
+  renderSyncPill();
+}
+function touchStreak() {
+  const t = today();
+  if (P.streak.last === t) return;
+  const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  P.streak.count = P.streak.last === y ? P.streak.count + 1 : 1;
+  P.streak.last = t;
+}
+function addPoints(n, why) {
+  P.points += n; touchStreak();
+  if (why) toast(`+${n} نقطة — ${why} ⭐`);
+}
+
+/* ---------- الدروس: تحميل وتطبيع الصيغتين ---------- */
+function normalizeLessons(raw) {
+  const src = (raw && raw.lessons) ? raw.lessons : raw || {};
+  const out = { nl: [], de: [] };
+  for (const lang of ["nl", "de"]) {
+    out[lang] = (src[lang] || []).map((l, i) => ({
+      id: l.id || `${lang}-${i}`,
+      title: l.title || l.title_ar || `الدرس ${i + 1}`,
+      level: l.level || "A1",
+      items: (l.items || l.sentences || []).map((it, j) => ({
+        id: it.id || `${l.id || lang + "-" + i}-${j + 1}`,
+        phrase: it.phrase || it.text || "",
+        pron: it.pron_ar || it.pron || "",
+        meaning: it.meaning_ar || it.meaning || ""
+      })).filter((it) => it.phrase)
+    })).filter((l) => l.items.length);
   }
-  return '<div class="plan-card">'
-    + "<div><strong>" + esc(plan.title_ar || plan.product_id) + "</strong>" + badge
-    + '<p class="plan-price"><span dir="ltr">' + plan.suggested_price_eur.toFixed(2)
-    + " €</span> / " + periodAr + "</p></div>"
-    + '<button type="button" class="btn-primary plan-btn" data-plan="'
-    + esc(plan.product_id) + '">اشترك الآن</button></div>';
+  return out;
 }
-async function renderSubscription() {
-  const statusEl = $("premiumStatus"), listEl = $("planList"), noteEl = $("plansNote");
-  if (!statusEl || !listEl) return;
-  const { plans, note } = await loadPlans();
-  listEl.innerHTML = plans.map(p => planCardHTML(p, plans)).join("");
-  if (noteEl) noteEl.textContent = note;
-  if (!getAuthToken()) {
-    statusEl.textContent = "اشتراكك يرتبط بحسابك في أركان. سجّل الدخول أولاً، ثم اشترك من داخل تطبيق أندرويد/iOS.";
-    return;
-  }
-  const { status, data } = await apiFetch("/api/entitlement", { headers: authHeaders() });
-  if (status === 200 && data && data.premium) {
-    const until = data.expires_at
-      ? new Date(data.expires_at).toLocaleDateString("ar", { year: "numeric", month: "long", day: "numeric" })
-      : "";
-    statusEl.textContent = "⭐ اشتراك بريميوم فعّال" + (until ? " حتى " + until : "") + ". شكراً لدعمك أركان!";
-  } else if (status === 200) {
-    statusEl.textContent = "لا يوجد اشتراك بريميوم فعّال على حسابك حالياً.";
-  } else if (status === 401) {
-    statusEl.textContent = "انتهت جلسة تسجيل الدخول. سجّل الدخول من جديد لعرض حالة اشتراكك.";
-  } else {
-    statusEl.textContent = "تعذّر التحقق من حالة الاشتراك الآن. تحقق من اتصالك وحاول لاحقاً.";
-  }
-}
-async function subscribe(productId) {
-  if (!getAuthToken()) {
-    toast("سجّل الدخول أولاً ليرتبط الاشتراك بحسابك.");
-    return;
-  }
-  const plugin = billingPlugin();
-  if (!plugin) { toast(billingUnavailableMessage()); return; }
-  let raw;
+async function loadLessons() {
   try {
-    raw = await plugin.purchase({ productId });
-  } catch (e) {
-    const msg = String((e && (e.message || e.code)) || "");
-    toast(/cancel/i.test(msg) ? "ألغيت عملية الشراء، لم يُخصم منك شيء."
-                              : "تعذّر إتمام الشراء من المتجر. حاول مرة أخرى.");
-    return;
+    const res = await fetch("content/lessons.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    lessons = normalizeLessons(await res.json());
+  } catch {
+    lessons = { nl: [], de: [] };
+    toast("تعذّر تحميل الدروس. تحقّق من الاتصال ثم أعد فتح التطبيق.", 5000);
   }
-  const item = normalizePurchase(raw, productId);
-  if (!item) {
-    toast("تم الشراء من المتجر لكن لم تصلنا بياناته. استخدم «استرجاع المشتريات».");
-    return;
+}
+const allItems = (lang) => lessons[lang].flatMap((l) => l.items.map((it) => ({ ...it, lesson: l })));
+const lessonDone = (l) => Boolean(P.completed[l.id]);
+function lessonUnlocked(lang, idx) {
+  return idx === 0 || lessonDone(lessons[lang][idx - 1]) || lessonDone(lessons[lang][idx]);
+}
+function nextLesson(lang) {
+  const list = lessons[lang];
+  const i = list.findIndex((l) => !lessonDone(l));
+  return i === -1 ? null : { lesson: list[i], idx: i };
+}
+function speak(text, lang) {
+  if (!P.settings.tts || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/—.*$/, "").trim());
+  u.lang = LANGS[lang].tts; u.rate = 0.85;
+  const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.startsWith(lang));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- الحساب: Supabase REST أو محلي ---------- */
+async function sbFetch(path, opts = {}) {
+  const headers = { apikey: SUPABASE_ANON, "Content-Type": "application/json", ...(opts.headers || {}) };
+  if (session && session.access_token) headers.Authorization = "Bearer " + session.access_token;
+  const res = await fetch(SUPABASE_URL + path, { ...opts, headers });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.msg || body.message || body.error_description || body.error || ("خطأ " + res.status));
+  return body;
+}
+async function refreshSessionIfNeeded() {
+  if (!CLOUD || !session || !session.refresh_token) return;
+  try {
+    const payload = JSON.parse(atob(session.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    if (payload.exp * 1000 > Date.now() + 60000) return;
+  } catch { /* تابع إلى التجديد */ }
+  try {
+    const s = await sbFetch("/auth/v1/token?grant_type=refresh_token", {
+      method: "POST", body: JSON.stringify({ refresh_token: session.refresh_token })
+    });
+    if (s.access_token) { session = s; store.set("arqen-session", session); }
+  } catch { /* ستبقى الجلسة القديمة وتظهر رسالة عند الفشل */ }
+}
+async function syncProgressUp() {
+  try {
+    await refreshSessionIfNeeded();
+    const rows = ["nl","de"].map((lang)=>({
+      user_id:user.id, lang,
+      lesson:Object.keys(P.completed||{}).filter((id)=>id.startsWith(lang)).length,
+      xp:P.points||0, streak:(P.streak&&P.streak.count)||0,
+      mastered:Object.keys(P.completed||{}).filter((id)=>id.startsWith(lang)),
+      known_cards:Object.keys(P.learned||{}),
+      last_active_day:(P.streak&&P.streak.last)||null,
+      today_date:today(), updated_at:new Date().toISOString()
+    }));
+    await sbFetch("/rest/v1/progress?on_conflict=user_id,lang",{method:"POST",
+      headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(rows)});
+    await sbFetch("/rest/v1/profiles?id=eq."+encodeURIComponent(user.id),{method:"PATCH",
+      headers:{Prefer:"return=minimal"},body:JSON.stringify({
+        display_name:user.name||"", assistant_kind:P.assistant==="lian"?"female":"male",
+        target_lang:P.lang, updated_at:new Date().toISOString()})});
+    renderSyncPill("ok");
+  } catch { renderSyncPill("err"); }
+}
+async function syncProgressDown() {
+  if (!CLOUD || !user || user.mode !== "cloud") return;
+  try {
+    await refreshSessionIfNeeded();
+    const rows = await sbFetch(`/rest/v1/progress?user_id=eq.${encodeURIComponent(user.id)}&select=lang,lesson,xp,streak,mastered,known_cards,last_active_day`);
+    if (Array.isArray(rows)) for (const r of rows) {
+      P.points = Math.max(P.points||0, r.xp||0);
+      if ((r.streak||0) > ((P.streak&&P.streak.count)||0)) P.streak={count:r.streak,last:r.last_active_day||P.streak.last};
+      for (const id of (r.mastered||[])) P.completed[id]=P.completed[id]||true;
+      for (const id of (r.known_cards||[])) P.learned[id]=P.learned[id]||today();
+    }
+    const prof = await sbFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=display_name,assistant_kind,target_lang`);
+    if (Array.isArray(prof)&&prof[0]) {
+      if (prof[0].assistant_kind) P.assistant = prof[0].assistant_kind==="female"?"lian":"rami";
+      if (prof[0].target_lang) P.lang = prof[0].target_lang;
+      if (prof[0].display_name) user.name = prof[0].display_name;
+      if (rows.length && (P.points>0 || Object.keys(P.completed).length)) P.onboarded = true;
+    }
+    store.set(progressKey(), P);
+    renderSyncPill("ok");
+  } catch { renderSyncPill("err"); }
+}
+
+async function hashPassword(password, salt) {
+  const text = salt + ":" + password;
+  if (crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
-  const { status, data } = await apiFetch("/api/billing/verify", {
-    method: "POST",
-    headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
-    body: JSON.stringify(item)
+  let h = 5381; for (const c of text) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0;
+  return "fallback-" + h.toString(16);
+}
+const localUsers = () => store.get("arqen-users", {});
+async function localAuth(mode, name, email, password) {
+  const users = localUsers();
+  const key = email.toLowerCase();
+  if (mode === "signup") {
+    if (users[key]) throw new Error("يوجد حساب محلي بهذا البريد على هذا الجهاز. سجّل الدخول.");
+    const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    users[key] = { id: "local-" + key, name: name || key.split("@")[0], email: key, salt, hash: await hashPassword(password, salt) };
+    store.set("arqen-users", users);
+    return users[key];
+  }
+  const u = users[key];
+  if (!u) throw new Error("لا يوجد حساب محلي بهذا البريد على هذا الجهاز. أنشئ حسابًا أولًا.");
+  if (u.hash !== await hashPassword(password, u.salt)) throw new Error("كلمة المرور غير صحيحة.");
+  return u;
+}
+
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  $("#tab-login").classList.toggle("active", mode === "login");
+  $("#tab-signup").classList.toggle("active", mode === "signup");
+  $("#tab-login").setAttribute("aria-selected", mode === "login");
+  $("#tab-signup").setAttribute("aria-selected", mode === "signup");
+  $("#name-field").classList.toggle("hidden", mode === "login");
+  $("#auth-submit").textContent = mode === "login" ? "تسجيل الدخول" : "إنشاء الحساب";
+  $("#auth-password").autocomplete = mode === "login" ? "current-password" : "new-password";
+  $("#auth-error").classList.add("hidden"); $("#auth-ok").classList.add("hidden");
+}
+function authError(msg) { const e = $("#auth-error"); e.textContent = msg; e.classList.remove("hidden"); $("#auth-ok").classList.add("hidden"); }
+function authOk(msg) { const e = $("#auth-ok"); e.textContent = msg; e.classList.remove("hidden"); $("#auth-error").classList.add("hidden"); }
+
+async function handleAuth(e) {
+  e.preventDefault();
+  const name = $("#auth-name").value.trim();
+  const email = $("#auth-email").value.trim();
+  const password = $("#auth-password").value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return authError("أدخل بريدًا إلكترونيًا صحيحًا.");
+  if (password.length < 8) return authError("كلمة المرور يجب أن تكون ثمانية أحرف على الأقل.");
+  if (authMode === "signup" && !name) return authError("أدخل اسمك لإنشاء الحساب.");
+  const btn = $("#auth-submit"); btn.disabled = true; btn.textContent = "جارٍ التنفيذ…";
+  try {
+    if (CLOUD) {
+      if (authMode === "signup") {
+        const r = await sbFetch("/auth/v1/signup", {
+          method: "POST", body: JSON.stringify({ email, password, data: { display_name: name, name } })
+        });
+        if (!r.access_token) { // تأكيد البريد مفعّل في مشروع Supabase
+          setAuthMode("login");
+          return authOk("أُنشئ حسابك. تحقّق من بريدك لتأكيد الحساب، ثم سجّل الدخول.");
+        }
+        session = r;
+      } else {
+        session = await sbFetch("/auth/v1/token?grant_type=password", {
+          method: "POST", body: JSON.stringify({ email, password })
+        });
+      }
+      store.set("arqen-session", session);
+      const u = session.user || {};
+      user = { id: u.id, email: u.email || email, name: (u.user_metadata && u.user_metadata.name) || name || email.split("@")[0], mode: "cloud" };
+    } else {
+      const u = await localAuth(authMode, name, email, password);
+      user = { id: u.id, email: u.email, name: u.name, mode: "local" };
+      session = null;
+    }
+    store.set("arqen-user", user);
+    await enterApp();
+  } catch (err) {
+    authError(friendlyAuthError(err));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = authMode === "login" ? "تسجيل الدخول" : "إنشاء الحساب";
+  }
+}
+function friendlyAuthError(err) {
+  const m = String(err && err.message || err);
+  if (/invalid login credentials/i.test(m)) return "البريد أو كلمة المرور غير صحيحة.";
+  if (/already registered|already exists/i.test(m)) return "هذا البريد مسجّل من قبل. سجّل الدخول.";
+  if (/email.*confirm/i.test(m)) return "أكّد بريدك الإلكتروني أولًا من رسالة التأكيد.";
+  if (/failed to fetch|network/i.test(m)) return "تعذّر الاتصال بالخادم. تحقّق من الإنترنت وحاول مجددًا.";
+  return m;
+}
+async function logout() {
+  if (CLOUD && session) { try { await sbFetch("/auth/v1/logout", { method: "POST" }); } catch { /* */ } }
+  user = null; session = null; P = null;
+  store.del("arqen-user"); store.del("arqen-session");
+  $("#app").classList.add("hidden"); $("#onboard-screen").classList.add("hidden");
+  $("#auth-screen").classList.remove("hidden");
+  setAuthMode("login");
+  toast("سجّلت خروجك. إلى اللقاء قريبًا!");
+}
+
+/* ---------- الدخول والتهيئة ---------- */
+async function enterApp() {
+  loadProgress();
+  if (!lessons.nl.length && !lessons.de.length) await loadLessons();
+  await syncProgressDown();
+  $("#auth-screen").classList.add("hidden");
+  if (!P.onboarded) { renderOnboard(); $("#onboard-screen").classList.remove("hidden"); $("#app").classList.add("hidden"); return; }
+  $("#onboard-screen").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  renderTopStats();
+  show("home");
+}
+let obAssistant = "rami", obLang = "nl";
+function renderOnboard() {
+  obAssistant = P.assistant; obLang = P.lang;
+  $("#onboard-assistants").innerHTML = Object.entries(ASSISTANTS).map(([k, a]) => `
+    <button type="button" class="assistant-card ${k === obAssistant ? "selected" : ""}" data-assistant="${k}" aria-pressed="${k === obAssistant}">
+      ${robotSVG(k)}<h3>${a.name}</h3><p>${a.desc}</p>
+    </button>`).join("");
+  $("#onboard-langs").innerHTML = Object.entries(LANGS).map(([k, l]) => `
+    <button type="button" class="lang-card ${k === obLang ? "selected" : ""}" data-lang="${k}" aria-pressed="${k === obLang}">
+      <span class="flag">${l.flag}</span><b>${l.name}</b><br><span class="muted" dir="ltr">${l.hello}!</span>
+    </button>`).join("");
+  $$("#onboard-assistants [data-assistant]").forEach((b) => b.onclick = () => { obAssistant = b.dataset.assistant; renderOnboard(); });
+  $$("#onboard-langs [data-lang]").forEach((b) => b.onclick = () => { obLang = b.dataset.lang; renderOnboard(); });
+}
+
+/* ---------- التنقل ---------- */
+function show(v) {
+  view = v;
+  for (const name of ["home", "lessons", "lesson", "quiz", "chat", "subscribe", "settings"])
+    $("#view-" + name).classList.toggle("hidden", name !== v);
+  $$(".bottom-nav button").forEach((b) =>
+    b.classList.toggle("active", b.dataset.nav === v || (v === "lesson" || v === "quiz") && b.dataset.nav === "lessons"));
+  ({ home: renderHome, lessons: renderLessons, chat: renderChat,
+     subscribe: renderSubscribe, settings: renderSettings }[v] || (() => {}))();
+  window.scrollTo({ top: 0 });
+}
+
+/* ---------- الرئيسية ---------- */
+function renderHome() {
+  const lang = P.lang, list = lessons[lang];
+  const doneCount = list.filter(lessonDone).length;
+  const pct = list.length ? Math.round(doneCount / list.length * 100) : 0;
+  const nxt = nextLesson(lang);
+  const a = ASSISTANTS[P.assistant];
+  $("#view-home").innerHTML = `
+    <div class="hero">${robotSVG(P.assistant)}
+      <div><h2>مرحبًا ${esc(user.name)} 👋</h2>
+      <p>أنا ${a.name}، مساعدك في تعلّم ${LANGS[lang].name}. ${nxt
+        ? `درس اليوم: «${esc(nxt.lesson.title)}».`
+        : "أحسنت! أكملت كل الدروس المتاحة، راجعها أو جرّب اللغة الأخرى."}</p>
+      ${nxt ? `<button class="btn primary" style="margin-top:14px" id="home-continue">تابِع: ${esc(nxt.lesson.title)} ←</button>` : ""}
+      </div></div>
+    <div class="stat-grid">
+      <div class="card stat-card"><div class="num">${P.points}</div><div class="lbl">⭐ نقطة</div></div>
+      <div class="card stat-card"><div class="num">${P.streak.count}</div><div class="lbl">🔥 يوم متتالٍ</div></div>
+      <div class="card stat-card"><div class="num">${doneCount}/${list.length}</div><div class="lbl">📚 درس مكتمل (${LANGS[lang].name})</div></div>
+      <div class="card stat-card"><div class="num">${Object.keys(P.learned).length}</div><div class="lbl">🗣️ عبارة تعلّمتها</div></div>
+    </div>
+    <div class="card">
+      <h3>تقدّمك في ${LANGS[lang].name} — ${pct}٪</h3>
+      <div class="progressbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn teal" id="home-lessons">كل الدروس</button>
+        <button class="btn ghost" id="home-chat">تدرّب مع ${a.name} 💬</button>
+        <button class="btn ghost" id="home-switch-lang">بدّل إلى ${LANGS[lang === "nl" ? "de" : "nl"].name} ${LANGS[lang === "nl" ? "de" : "nl"].flag}</button>
+      </div>
+    </div>`;
+  const cont = $("#home-continue");
+  if (cont) cont.onclick = () => openLesson(lang, nxt.idx);
+  $("#home-lessons").onclick = () => show("lessons");
+  $("#home-chat").onclick = () => show("chat");
+  $("#home-switch-lang").onclick = () => { P.lang = lang === "nl" ? "de" : "nl"; saveProgress(); renderHome(); };
+}
+
+/* ---------- قائمة الدروس ---------- */
+function renderLessons() {
+  const lang = P.lang, list = lessons[lang];
+  $("#view-lessons").innerHTML = `
+    <h2>منهج ${LANGS[lang].name} ${LANGS[lang].flag}</h2>
+    <p class="muted">دروس متدرجة: أكمل اختبار الدرس بنسبة ٦٠٪ على الأقل لفتح الدرس التالي.</p>
+    <div class="lang-switch" role="group" aria-label="اختيار اللغة">
+      ${Object.entries(LANGS).map(([k, l]) =>
+        `<button type="button" data-lang="${k}" class="${k === lang ? "active" : ""}">${l.flag} ${l.name}</button>`).join("")}
+    </div>
+    <div class="lesson-list">
+    ${list.length ? list.map((l, i) => {
+      const done = lessonDone(l), open = lessonUnlocked(lang, i);
+      const best = P.quizBest[l.id];
+      return `<button type="button" class="card lesson-item ${done ? "done" : ""} ${open ? "" : "locked"}"
+          data-lesson="${i}" ${open ? "" : "disabled aria-disabled='true'"}>
+        <span class="idx">${done ? "✓" : open ? i + 1 : "🔒"}</span>
+        <span class="grow"><h3>${esc(l.title)}</h3>
+          <span class="meta">${l.items.length} عبارات · المستوى ${esc(l.level)}${best != null ? ` · أفضل نتيجة ${best}٪` : ""}</span></span>
+        ${done ? `<span class="badge">مكتمل</span>` : open ? `<span class="badge teal">ابدأ</span>` : `<span class="badge">مقفل</span>`}
+      </button>`;
+    }).join("") : `<div class="card">لا توجد دروس محمّلة بعد. تحقّق من الاتصال وأعد فتح التطبيق.</div>`}
+    </div>`;
+  $$("#view-lessons [data-lang]").forEach((b) => b.onclick = () => { P.lang = b.dataset.lang; saveProgress(); renderLessons(); });
+  $$("#view-lessons [data-lesson]").forEach((b) => b.onclick = () => openLesson(lang, +b.dataset.lesson));
+}
+
+/* ---------- الدرس ---------- */
+function openLesson(lang, idx) {
+  currentLesson = { lang, idx, lesson: lessons[lang][idx] };
+  renderLesson(); show("lesson");
+}
+function renderLesson() {
+  const { lang, lesson } = currentLesson;
+  const learnedCount = lesson.items.filter((it) => P.learned[it.id]).length;
+  $("#view-lesson").innerHTML = `
+    <button class="ghost-btn" id="lesson-back">→ عودة إلى الدروس</button>
+    <h2>${esc(lesson.title)} <span class="badge teal">${LANGS[lang].name} · ${esc(lesson.level)}</span></h2>
+    <p class="muted">استمع إلى كل عبارة وكرّرها بصوت مرتفع، ثم علّمها بأنها تعلّمتها. (${learnedCount}/${lesson.items.length})</p>
+    ${lesson.items.map((it) => `
+      <div class="card sentence">
+        <button class="icon-btn speak" data-speak="${esc(it.phrase)}" aria-label="استمع إلى العبارة">🔊</button>
+        <div class="grow">
+          <div class="phrase" dir="ltr">${esc(it.phrase)}</div>
+          <div class="pron">النطق: ${esc(it.pron)}</div>
+          <div class="meaning">المعنى: ${esc(it.meaning)}</div>
+        </div>
+        <button class="icon-btn ${P.learned[it.id] ? "learned" : ""}" data-learn="${esc(it.id)}"
+          aria-label="${P.learned[it.id] ? "تعلّمتها" : "علّمها كمتعلَّمة"}" aria-pressed="${Boolean(P.learned[it.id])}">✓</button>
+      </div>`).join("")}
+    <button class="btn primary big" id="lesson-quiz">ابدأ التمرين والاختبار ✍️</button>
+    <p class="fineprint">نقطتان لكل عبارة تتعلّمها، وخمس نقاط لكل إجابة صحيحة، وعشرون نقطة مكافأة عند إكمال الدرس.</p>`;
+  $("#lesson-back").onclick = () => show("lessons");
+  $$("#view-lesson [data-speak]").forEach((b) => b.onclick = () => speak(b.dataset.speak, lang));
+  $$("#view-lesson [data-learn]").forEach((b) => b.onclick = () => {
+    const id = b.dataset.learn;
+    if (P.learned[id]) delete P.learned[id];
+    else { P.learned[id] = today(); addPoints(2, "عبارة جديدة"); }
+    saveProgress(); renderLesson();
   });
-  if (status === 200 && data && data.premium) {
-    toast("⭐ تم تفعيل اشتراك بريميوم. شكراً لك!");
-  } else if (status === 501) {
-    toast("تم الشراء من المتجر، لكن التحقق على السيرفر غير مهيأ بعد. احتفظ بإيصالك واستخدم «استرجاع المشتريات» لاحقاً لتفعيل اشتراكك.");
-  } else if (status === 401) {
-    toast("انتهت جلسة تسجيل الدخول. سجّل الدخول ثم استخدم «استرجاع المشتريات».");
-  } else if (status === 200) {
-    toast("تم التحقق من الشراء، لكن الاشتراك غير فعّال حالياً (ربما منتهٍ).");
-  } else {
-    toast("تعذّر التحقق من الشراء الآن. استخدم «استرجاع المشتريات» بعد قليل.");
+  $("#lesson-quiz").onclick = () => startQuiz(lang, currentLesson.idx);
+}
+
+/* ---------- التمارين والاختبارات ---------- */
+function buildQuiz(lang, lesson) {
+  const pool = allItems(lang);
+  const items = shuffle(lesson.items).slice(0, Math.min(6, lesson.items.length));
+  const types = ["meaning", "phrase", "typing", "meaning", "phrase", "pron"];
+  return items.map((it, i) => {
+    const type = types[i % types.length];
+    const others = shuffle(pool.filter((x) => x.id !== it.id)).slice(0, 3);
+    if (type === "meaning") return { type, item: it,
+      prompt: `ما معنى هذه العبارة؟`, phrase: it.phrase,
+      options: shuffle([it, ...others].map((x) => x.meaning)), answer: it.meaning };
+    if (type === "phrase") return { type, item: it,
+      prompt: `كيف تقول ب${LANGS[lang].name}: «${it.meaning}»؟`,
+      options: shuffle([it, ...others].map((x) => x.phrase)), answer: it.phrase, ltr: true };
+    if (type === "pron") return { type, item: it,
+      prompt: `ما النطق الصحيح لهذه العبارة؟`, phrase: it.phrase,
+      options: shuffle([it, ...others].map((x) => x.pron)), answer: it.pron };
+    return { type, item: it, prompt: `اكتب ب${LANGS[lang].name}: «${it.meaning}»`, answer: it.phrase };
+  });
+}
+function startQuiz(lang, idx) {
+  const lesson = lessons[lang][idx];
+  quiz = { lang, idx, lesson, qs: buildQuiz(lang, lesson), i: 0, correct: 0, answered: false };
+  renderQuiz(); show("quiz");
+}
+function renderQuiz() {
+  const el = $("#view-quiz");
+  if (quiz.i >= quiz.qs.length) return renderQuizResult();
+  const q = quiz.qs[quiz.i];
+  const pct = Math.round(quiz.i / quiz.qs.length * 100);
+  el.innerHTML = `
+    <button class="ghost-btn" id="quiz-back">→ عودة إلى الدرس</button>
+    <h2>اختبار: ${esc(quiz.lesson.title)}</h2>
+    <p class="muted">السؤال ${quiz.i + 1} من ${quiz.qs.length} · إجابات صحيحة: ${quiz.correct}</p>
+    <div class="progressbar"><i style="width:${pct}%"></i></div>
+    <div class="card" style="margin-top:18px">
+      <div class="quiz-q">${esc(q.prompt)}
+        ${q.phrase ? `<span class="phrase" dir="ltr">${esc(q.phrase)}</span>
+          <button class="icon-btn speak" id="quiz-speak" aria-label="استمع">🔊</button>` : ""}
+      </div>
+      ${q.type === "typing" ? `
+        <input class="type-input" id="quiz-input" dir="ltr" autocomplete="off" autocapitalize="off"
+          placeholder="اكتب العبارة هنا…" aria-label="إجابتك">
+        <button class="btn primary big" id="quiz-check">تحقّق</button>`
+      : `<div class="options">${q.options.map((o) =>
+          `<button type="button" class="option" data-opt="${esc(o)}" ${q.ltr ? 'dir="ltr" style="text-align:left"' : ""}>${esc(o)}</button>`).join("")}</div>`}
+      <div id="quiz-feedback"></div>
+    </div>`;
+  $("#quiz-back").onclick = () => { openLesson(quiz.lang, quiz.idx); };
+  const sp = $("#quiz-speak"); if (sp) sp.onclick = () => speak(q.phrase, quiz.lang);
+  quiz.answered = false;
+  $$("#view-quiz [data-opt]").forEach((b) => b.onclick = () => answerQuiz(b.dataset.opt, b));
+  const check = $("#quiz-check");
+  if (check) {
+    const input = $("#quiz-input"); input.focus();
+    check.onclick = () => answerQuiz(input.value, null);
+    input.onkeydown = (e) => { if (e.key === "Enter") answerQuiz(input.value, null); };
   }
-  renderSubscription();
+}
+function answerQuiz(given, btn) {
+  if (quiz.answered) return;
+  const q = quiz.qs[quiz.i];
+  const ok = q.type === "typing"
+    ? normLatin(given) === normLatin(q.answer) || normLatin(given) === normLatin(q.answer.split("—")[0])
+    : given === q.answer;
+  quiz.answered = true;
+  if (ok) { quiz.correct++; addPoints(5); }
+  $$("#view-quiz [data-opt]").forEach((b) => {
+    b.disabled = true;
+    if (b.dataset.opt === q.answer) b.classList.add("correct");
+    else if (b === btn) b.classList.add("wrong");
+  });
+  const check = $("#quiz-check"); if (check) check.disabled = true;
+  $("#quiz-feedback").innerHTML = `
+    <div class="feedback ${ok ? "good" : "bad"}">${ok
+      ? "أحسنت! إجابة صحيحة (+٥ نقاط) 🎉"
+      : `ليست الإجابة الصحيحة. الصواب: <span dir="ltr"><b>${esc(q.type === "meaning" || q.type === "pron" ? q.answer : q.item.phrase)}</b></span>
+         — النطق: ${esc(q.item.pron)} · المعنى: ${esc(q.item.meaning)}`}</div>
+    <button class="btn primary big" id="quiz-next">${quiz.i + 1 >= quiz.qs.length ? "عرض النتيجة" : "السؤال التالي ←"}</button>`;
+  saveProgress();
+  $("#quiz-next").onclick = () => { quiz.i++; renderQuiz(); };
+  $("#quiz-next").focus();
+}
+function renderQuizResult() {
+  const total = quiz.qs.length;
+  const pct = Math.round(quiz.correct / total * 100);
+  const pass = pct >= 60;
+  const firstPass = pass && !P.completed[quiz.lesson.id];
+  if (pass) {
+    P.completed[quiz.lesson.id] = { score: pct, at: today() };
+    quiz.lesson.items.forEach((it) => { if (!P.learned[it.id]) P.learned[it.id] = today(); });
+    if (firstPass) addPoints(20, "أكملت الدرس");
+  }
+  P.quizBest[quiz.lesson.id] = Math.max(P.quizBest[quiz.lesson.id] || 0, pct);
+  saveProgress();
+  const nxt = lessons[quiz.lang][quiz.idx + 1];
+  $("#view-quiz").innerHTML = `
+    <div class="card" style="text-align:center;padding:34px 22px">
+      <div style="font-size:3.4rem">${pass ? "🏆" : "💪"}</div>
+      <h2>${pass ? "مبارك! أكملت الدرس" : "محاولة جيدة، واصل التدريب"}</h2>
+      <p class="muted">نتيجتك في «${esc(quiz.lesson.title)}»: <b>${quiz.correct} من ${total} (${pct}٪)</b>
+      ${firstPass ? "<br>حصلت على مكافأة إكمال الدرس: +٢٠ نقطة ⭐" : ""}
+      ${pass && nxt ? `<br>فُتح الدرس التالي: «${esc(nxt.title)}» 🔓` : ""}
+      ${!pass ? "<br>تحتاج إلى ٦٠٪ على الأقل لفتح الدرس التالي. راجع العبارات ثم أعد الاختبار." : ""}</p>
+      <div class="row" style="justify-content:center;margin-top:16px">
+        ${pass && nxt ? `<button class="btn primary" id="res-next">الدرس التالي: ${esc(nxt.title)} ←</button>` : ""}
+        <button class="btn ${pass ? "ghost" : "primary"}" id="res-retry">إعادة الاختبار</button>
+        <button class="btn ghost" id="res-lessons">كل الدروس</button>
+      </div>
+    </div>`;
+  const nb = $("#res-next"); if (nb) nb.onclick = () => openLesson(quiz.lang, quiz.idx + 1);
+  $("#res-retry").onclick = () => startQuiz(quiz.lang, quiz.idx);
+  $("#res-lessons").onclick = () => show("lessons");
+}
+
+/* ---------- الدردشة التعليمية ---------- */
+const COMMON_ERRORS = {
+  nl: [
+    [/^ik ben goed$/i, "Het gaat goed met mij.", "هيت خات خود ميت ماي", "أنا بخير. (لا نقول Ik ben goed بهذا المعنى)"],
+    [/^ik ben honger$/i, "Ik heb honger.", "إك هيب هونغر", "أنا جائع. (مع الجوع والعطش نستخدم hebben)"],
+    [/^ik ben dorst$/i, "Ik heb dorst.", "إك هيب دورست", "أنا عطشان."],
+    [/^hoe heet je naam/i, "Hoe heet jij?", "هو هيت ياي؟", "ما اسمك؟"],
+    [/^ik woon in nederland stad/i, "Ik woon in Nederland.", "إك ڤون إن نيدرلاند", "أعيش في هولندا."]
+  ],
+  de: [
+    [/^ich bin gut$/i, "Mir geht es gut.", "مير غيت إس غوت", "أنا بخير. (لا نقول Ich bin gut بهذا المعنى)"],
+    [/^ich bin hunger$/i, "Ich habe Hunger.", "إيش هابه هونغر", "أنا جائع. (مع الجوع نستخدم haben)"],
+    [/^ich bin durst$/i, "Ich habe Durst.", "إيش هابه دورست", "أنا عطشان."],
+    [/^wie heißt du name/i, "Wie heißt du?", "ڤي هايست دو؟", "ما اسمك؟"],
+    [/^ich wohne in deutschland stadt/i, "Ich wohne in Deutschland.", "إيش ڤونه إن دويتشلاند", "أعيش في ألمانيا."]
+  ]
+};
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++)
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+function assistantReply(raw) {
+  const lang = P.lang, a = ASSISTANTS[P.assistant];
+  const text = raw.trim();
+  const items = allItems(lang);
+  const norm = normLatin(text);
+  const ar = normAr(text);
+
+  // جواب عن سؤال دردشة سابق
+  if (chatPending) {
+    const target = chatPending; chatPending = null;
+    if (norm && (norm === normLatin(target.phrase) || norm === normLatin(target.phrase.split("—")[0]))) {
+      addPoints(5, "إجابة صحيحة في الدردشة"); saveProgress();
+      return { text: "إجابة صحيحة، أحسنت! +٥ نقاط 🎉 هل تريد عبارة أخرى؟ قل: علّمني عبارة جديدة.",
+        phrase: target.phrase, pron: target.pron, meaning: target.meaning };
+    }
+    return { text: `ليست الإجابة الدقيقة. الصواب هو ما يلي، كرّره بصوت مرتفع ثم حاول كتابته مجددًا:`,
+      phrase: target.phrase, pron: target.pron, meaning: target.meaning };
+  }
+
+  // أخطاء شائعة معروفة
+  for (const [re, fix, pron, meaning] of COMMON_ERRORS[lang])
+    if (re.test(norm)) return { text: "قريب جدًا! لكن الصياغة الصحيحة هي:", phrase: fix, pron, meaning };
+
+  // عبارة صحيحة من المنهج
+  const exact = items.find((it) => norm && norm === normLatin(it.phrase));
+  if (exact) {
+    if (!P.learned[exact.id]) { P.learned[exact.id] = today(); addPoints(2, "عبارة استخدمتها صحيحة"); saveProgress(); }
+    return { text: `ممتاز! عبارتك صحيحة تمامًا ✅ معناها: ${exact.meaning} جرّب الآن عبارة من درس «${exact.lesson.title}» أو قل: اختبرني.`,
+      phrase: exact.phrase, pron: exact.pron, meaning: exact.meaning };
+  }
+
+  // عبارة قريبة: تصحيح
+  if (norm.length >= 3 && /[a-z]/.test(norm)) {
+    let best = null, bestD = 1e9;
+    for (const it of items) {
+      const d = levenshtein(norm, normLatin(it.phrase));
+      if (d < bestD) { bestD = d; best = it; }
+    }
+    if (best && bestD <= Math.max(2, Math.floor(norm.length / 3)))
+      return { text: "أحسنت المحاولة! التصحيح هو ما يلي. انتبه إلى الفرق وكرّر العبارة:",
+        phrase: best.phrase, pron: best.pron, meaning: best.meaning };
+  }
+
+  // نوايا بالعربية
+  if (/^(السلام|مرحبا|اهلا|صباح|مساء)/.test(ar) || /^(hallo|hello|hi)\b/.test(norm)) {
+    const greet = items[0];
+    return { text: `مرحبًا بك! أنا ${a.name}. نتدرّب اليوم على ${LANGS[lang].name}. اكتب لي عبارة ب${LANGS[lang].name} لأصحّحها، أو قل: علّمني عبارة جديدة.`,
+      ...(greet ? { phrase: greet.phrase, pron: greet.pron, meaning: greet.meaning } : {}) };
+  }
+  if (/(علمني|عباره جديده|كلمه جديده|جمله جديده)/.test(ar)) {
+    const fresh = items.filter((it) => !P.learned[it.id]);
+    const it = (fresh.length ? fresh : items)[Math.floor(Math.random() * (fresh.length ? fresh.length : items.length))];
+    if (!it) return { text: "لا توجد عبارات محمّلة بعد. افتح الدروس أولًا." };
+    return { text: `عبارة جديدة من درس «${it.lesson.title}». استمع إليها وكرّرها، ثم اكتبها لي هنا لأتحقق منك:`,
+      phrase: it.phrase, pron: it.pron, meaning: it.meaning };
+  }
+  if (/(اختبرني|سوال|تمرين)/.test(ar)) {
+    const it = items[Math.floor(Math.random() * items.length)];
+    if (!it) return { text: "لا توجد عبارات محمّلة بعد. افتح الدروس أولًا." };
+    chatPending = it;
+    return { text: `حسنًا! كيف تقول ب${LANGS[lang].name}: «${it.meaning}»؟ اكتب إجابتك هنا.` };
+  }
+  const meaningAsk = ar.match(/(?:ما معنى|معنى|ترجم)\s+(.+)/);
+  if (meaningAsk) {
+    const q = normLatin(meaningAsk[1]);
+    const it = items.find((x) => normLatin(x.phrase).includes(q) && q.length >= 2);
+    if (it) return { text: "معناها ما يلي:", phrase: it.phrase, pron: it.pron, meaning: it.meaning };
+    return { text: "لم أجد هذه العبارة في منهجك الحالي. جرّب عبارة من دروسك، أو اسألني: علّمني عبارة جديدة." };
+  }
+  const howAsk = ar.match(/(?:كيف اقول|كيف أقول)\s+(.+)/) || ar.match(/كيف اقول\s+(.+)/);
+  const arQuery = (howAsk ? howAsk[1] : ar).replace(/[؟?]/g, "").trim();
+  if (/[\u0600-\u06FF]/.test(text) && arQuery.length >= 2) {
+    const it = items.filter((x) => normAr(x.meaning).includes(arQuery) ||
+      arQuery.split(" ").some((w) => w.length >= 3 && normAr(x.meaning).includes(w)))
+      .sort((a, b) => a.meaning.length - b.meaning.length)[0];
+    if (it) return { text: `ب${LANGS[lang].name} تقول ما يلي:`, phrase: it.phrase, pron: it.pron, meaning: it.meaning };
+  }
+  if (/(شكرا|احسنت|رائع)/.test(ar))
+    return { text: "العفو! استمرارك هو سرّ التقدّم. هل نكمل بعبارة جديدة أم باختبار قصير؟" };
+  if (/(من انت|اسمك)/.test(ar))
+    return { text: `أنا ${a.name}، مساعدك الشخصي في أركان. أشرح لك ${LANGS[lang].name} بالعربية الفصحى وأصحّح جملك. جرّب أن تكتب لي عبارة ب${LANGS[lang].name}.` };
+
+  return { text: `لم أفهم تمامًا، لكن لا بأس! اكتب عبارة ب${LANGS[lang].name} لأصحّحها، أو جرّب: «علّمني عبارة جديدة»، «اختبرني»، «كيف أقول: شكرًا؟».` };
+}
+
+function renderChat() {
+  const a = ASSISTANTS[P.assistant];
+  if (!P.chat.length) {
+    P.chat.push({ who: "bot", text: `مرحبًا ${user.name}! أنا ${a.name}. اكتب لي عبارة ب${LANGS[P.lang].name} وسأصحّحها لك، أو اختر أحد الاقتراحات في الأسفل.`,
+      phrase: LANGS[P.lang].hello + "!", pron: "هالو", meaning: "مرحبًا!" });
+    saveProgress(false);
+  }
+  $("#view-chat").innerHTML = `
+    <div class="chat-head">${robotSVG(P.assistant)}
+      <div><h2 style="margin:0">${a.name}</h2>
+      <span class="muted">مساعدك في ${LANGS[P.lang].name} ${LANGS[P.lang].flag} · يصحّح ويشرح بالفصحى</span></div>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chips">
+      <button class="chip" data-chip="علّمني عبارة جديدة">✨ علّمني عبارة جديدة</button>
+      <button class="chip" data-chip="اختبرني">✍️ اختبرني</button>
+      <button class="chip" data-chip="كيف أقول: شكرًا؟">🤔 كيف أقول: شكرًا؟</button>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" autocomplete="off" placeholder="اكتب عبارتك ب${LANGS[P.lang].name} أو سؤالك بالعربية…"
+        aria-label="رسالتك إلى المساعد" maxlength="300">
+      <button class="btn primary send" type="submit">إرسال</button>
+    </form>
+    <p class="fineprint">ردود ${a.name} تعليمية وقد تخطئ أحيانًا. إن لاحظت خطأً فاستخدم زر التبليغ ⚑ أسفل الردّ.</p>`;
+  drawChat();
+  $$("#view-chat [data-chip]").forEach((b) => b.onclick = () => sendChat(b.dataset.chip));
+  $("#chat-form").onsubmit = (e) => {
+    e.preventDefault();
+    const v = $("#chat-input").value.trim();
+    if (v) { $("#chat-input").value = ""; sendChat(v); }
+  };
+}
+function drawChat() {
+  const log = $("#chat-log"); if (!log) return;
+  log.innerHTML = P.chat.map((m, i) => m.who === "me"
+    ? `<div class="msg me">${esc(m.text)}</div>`
+    : `<div class="msg bot">${esc(m.text)}
+        ${m.phrase ? `<div class="phrase" dir="ltr">${esc(m.phrase)}</div>
+          <div class="pron">النطق: ${esc(m.pron || "")}</div>
+          <div class="meaning">المعنى: ${esc(m.meaning || "")}</div>` : ""}
+        <div class="msg-tools">
+          ${m.phrase ? `<button type="button" data-say="${i}" aria-label="استمع إلى العبارة">🔊 استمع</button>` : ""}
+          <button type="button" class="report-btn" data-report="${i}" aria-label="تبليغ عن هذا الرد">⚑ تبليغ</button>
+        </div></div>`).join("");
+  $$("#chat-log [data-say]").forEach((b) => b.onclick = () => speak(P.chat[+b.dataset.say].phrase, P.lang));
+  $$("#chat-log [data-report]").forEach((b) => b.onclick = () => openReport(P.chat[+b.dataset.report]));
+  log.scrollTop = log.scrollHeight;
+  window.scrollTo({ top: document.body.scrollHeight });
+}
+function sendChat(text) {
+  P.chat.push({ who: "me", text });
+  if (CLOUD && user && user.mode === "cloud") {
+    refreshSessionIfNeeded().then(() => sbFetch("/rest/v1/chat_messages", { method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ user_id: user.id, role: "user", text: text.slice(0,4000), lang: P.lang }) })).catch(() => {});
+  }
+  P.chat = P.chat.slice(-80);
+  saveProgress(false); drawChat();
+  const log = $("#chat-log");
+  const typing = document.createElement("div");
+  typing.className = "msg bot"; typing.innerHTML = `<span class="typing"><i></i><i></i><i></i></span>`;
+  log.appendChild(typing); window.scrollTo({ top: document.body.scrollHeight });
+  setTimeout(() => {
+    const reply = assistantReply(text);
+    P.chat.push({ who: "bot", ...reply });
+    P.chat = P.chat.slice(-80);
+    touchStreak(); saveProgress(); drawChat();
+  }, 550);
+}
+
+/* ---------- التبليغ ⚑ ---------- */
+function openReport(msg) {
+  reportTarget = msg;
+  $("#report-text").textContent = [msg.text, msg.phrase].filter(Boolean).join(" — ");
+  $("#report-note").value = "";
+  $("#report-modal").classList.remove("hidden");
+  $("#report-reason").focus();
+}
+async function sendReport() {
+  if (!reportTarget) return;
+  const report = {
+    reason: $("#report-reason").value, note: $("#report-note").value.trim(),
+    message: [reportTarget.text, reportTarget.phrase].filter(Boolean).join(" — "),
+    lang: P.lang, assistant: P.assistant, at: new Date().toISOString()
+  };
+  P.reports.push(report); saveProgress(false);
+  $("#report-modal").classList.add("hidden");
+  let sent = false;
+  if (CLOUD && user.mode === "cloud") {
+    try {
+      await refreshSessionIfNeeded();
+      await sbFetch("/rest/v1/reports", { method: "POST", headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ user_id: user.id, text: (report.message||"").slice(0,1000),
+          reason: (report.reason + (report.note ? " — " + report.note : "")).slice(0,300), lang: report.lang }) });
+      sent = true;
+    } catch { /* يبقى محفوظًا محليًا */ }
+  }
+  toast(sent ? "شكرًا! وصلنا تبليغك وسنراجعه. ⚑"
+             : "شكرًا! حُفظ تبليغك على هذا الجهاز وسيُراجَع عند تفعيل المزامنة. ⚑", 4200);
+  reportTarget = null;
+}
+
+/* ---------- الاشتراك: Play Billing / StoreKit فقط ---------- */
+const PLANS = [
+  { id: "arqen_premium_monthly", name: "الشهري", price: "€4.99", per: "شهريًا", featured: false },
+  { id: "arqen_premium_yearly", name: "السنوي", price: "€39.99", per: "سنويًا — وفّر ٣٣٪", featured: true }
+];
+function billingPlugin() {
+  const cap = window.Capacitor;
+  if (!cap || !cap.Plugins) return null;
+  return cap.Plugins.ArqenBilling || cap.Plugins.InAppPurchases || cap.Plugins.Billing || null;
+}
+function inNativeApp() {
+  return Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+}
+function renderSubscribe() {
+  const native = inNativeApp();
+  $("#view-subscribe").innerHTML = `
+    <h2>أركان بريميوم 👑</h2>
+    <p class="muted">ادعم تطوير أركان واستمتع بتجربة كاملة. الاشتراك يتم داخل التطبيق فقط
+      عبر Google Play على أندرويد أو App Store على آيفون — لا روابط شراء خارجية.</p>
+    <div class="plan-grid">
+      ${PLANS.map((p) => `
+        <div class="card plan ${p.featured ? "featured" : ""}">
+          ${p.featured ? `<span class="badge">الأكثر توفيرًا</span>` : `<span class="badge teal">مرن</span>`}
+          <h3>الاشتراك ${p.name}</h3>
+          <div class="price" dir="ltr">${p.price}</div>
+          <div class="muted">${p.per}</div>
+          <ul>
+            <li>كل دروس الهولندية والألمانية ومستوياتها القادمة</li>
+            <li>دردشة تعليمية موسّعة مع رامي وليان</li>
+            <li>مزامنة تقدّمك بين أجهزتك</li>
+            <li>إلغاء في أي وقت من متجر التطبيقات</li>
+          </ul>
+          <button class="btn primary big" data-plan="${p.id}">اشترك ${p.name}</button>
+        </div>`).join("")}
+    </div>
+    <div class="card">
+      <p class="notice ${native ? "cloud" : ""}">${native
+        ? "أنت داخل التطبيق: سيُفتح الدفع الرسمي من متجر جهازك (Google Play أو App Store) عند الضغط على اشترك."
+        : "أنت على الويب: الشراء متاح داخل تطبيق أركان على أندرويد وآيفون فقط، عبر Google Play أو App Store. لا نبيع الاشتراكات عبر روابط خارجية."}</p>
+      <p class="muted" style="font-size:.92rem">الأسعار المعروضة تقريبية؛ السعر النهائي هو ما يعرضه متجر جهازك عند الشراء
+        وقد يختلف حسب البلد والعملة. يتجدد الاشتراك تلقائيًا ما لم تُلغِه من إعدادات المتجر قبل نهاية الفترة.
+        ${user.mode === "guest" ? "<br><b>سجّل الدخول أولًا</b> ليرتبط الاشتراك بحسابك." : ""}</p>
+      <div class="row">
+        <button class="btn teal" id="restore-btn">استعادة المشتريات</button>
+        <span class="muted" id="sub-status" role="status"></span>
+      </div>
+    </div>`;
+  $$("#view-subscribe [data-plan]").forEach((b) => b.onclick = () => purchase(b.dataset.plan));
+  $("#restore-btn").onclick = restorePurchases;
+}
+async function verifyWithServer(payload) {
+  if (!API_BASE) return null; // لا خادم تحقق مُهيّأ بعد
+  const headers = { "Content-Type": "application/json" };
+  if (session && session.access_token) headers.Authorization = "Bearer " + session.access_token;
+  const res = await fetch(API_BASE + "/api/billing/verify", {
+    method: "POST", headers, body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error("تعذّر التحقق من الشراء لدى الخادم (" + res.status + ")");
+  return res.json().catch(() => ({}));
+}
+async function purchase(productId) {
+  const status = $("#sub-status");
+  if (user.mode === "guest") { status.textContent = "سجّل الدخول أولًا ليرتبط الاشتراك بحسابك."; return; }
+  const plugin = billingPlugin();
+  if (!plugin) {
+    status.textContent = inNativeApp()
+      ? "الدفع داخل التطبيق غير مفعّل بعد في هذه النسخة. حدّث التطبيق من المتجر."
+      : "الشراء داخل تطبيق أركان على أندرويد أو آيفون فقط، عبر Google Play أو App Store.";
+    return;
+  }
+  status.textContent = "جارٍ فتح نافذة الدفع الرسمية…";
+  try {
+    const result = await plugin.purchase({ productId });
+    const verified = await verifyWithServer({ ...result, productId });
+    status.textContent = verified
+      ? "تم الاشتراك وتفعيله على حسابك. شكرًا لك! 👑"
+      : "أتممت الشراء من المتجر. سيُفعَّل على حسابك فور اكتمال التحقق من الخادم.";
+    toast("شكرًا لاشتراكك في أركان بريميوم 👑");
+  } catch (err) {
+    status.textContent = /cancel/i.test(String(err && err.message || err))
+      ? "أُلغيت عملية الشراء، لم يُخصم منك شيء."
+      : "تعذّر إتمام الشراء: " + (err && err.message || err);
+  }
 }
 async function restorePurchases() {
-  if (!getAuthToken()) {
-    toast("سجّل الدخول أولاً لاسترجاع مشترياتك على حسابك.");
-    return;
-  }
+  const status = $("#sub-status");
   const plugin = billingPlugin();
-  if (!plugin || typeof plugin.restore !== "function") {
-    toast(billingUnavailableMessage());
+  if (!plugin || !plugin.restore) {
+    status.textContent = inNativeApp()
+      ? "الاستعادة غير مفعّلة بعد في هذه النسخة."
+      : "استعادة المشتريات تتم داخل تطبيق أركان على أندرويد أو آيفون.";
     return;
   }
-  let raw;
+  status.textContent = "جارٍ البحث عن مشترياتك السابقة…";
   try {
-    raw = await plugin.restore();
-  } catch (e) {
-    toast("تعذّر استرجاع المشتريات من المتجر. حاول مرة أخرى.");
-    return;
+    const r = await plugin.restore();
+    const list = Array.isArray(r) ? r : (r.purchases || []);
+    if (!list.length) { status.textContent = "لم نجد اشتراكًا سابقًا على هذا الحساب في المتجر."; return; }
+    for (const p of list) await verifyWithServer(p);
+    status.textContent = "استُعيد اشتراكك بنجاح. مرحبًا بعودتك! 👑";
+  } catch (err) {
+    status.textContent = "تعذّرت الاستعادة: " + (err && err.message || err);
   }
-  const list = Array.isArray(raw) ? raw
-    : (raw && Array.isArray(raw.purchases) ? raw.purchases : []);
-  const purchases = list.map(p => normalizePurchase(p)).filter(Boolean);
-  if (!purchases.length) {
-    toast("لم نجد مشتريات سابقة على حساب المتجر هذا.");
-    return;
-  }
-  const { status, data } = await apiFetch("/api/billing/restore", {
-    method: "POST",
-    headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
-    body: JSON.stringify({ purchases })
-  });
-  if (status === 200 && data && data.premium) {
-    toast("⭐ تم استرجاع اشتراك بريميوم بنجاح.");
-  } else if (status === 501) {
-    toast("وجدنا مشترياتك، لكن التحقق على السيرفر غير مهيأ بعد. حاول الاسترجاع لاحقاً.");
-  } else if (status === 401) {
-    toast("انتهت جلسة تسجيل الدخول. سجّل الدخول وحاول من جديد.");
-  } else if (status === 200) {
-    toast("تم التحقق، لكن لا يوجد اشتراك فعّال حالياً على هذه المشتريات.");
-  } else {
-    toast("تعذّر استرجاع المشتريات الآن. حاول بعد قليل.");
-  }
-  renderSubscription();
 }
 
-/* ---------- Settings ---------- */
+/* ---------- الإعدادات ---------- */
 function renderSettings() {
-  document.querySelectorAll("[data-set-lang]").forEach(b =>
-    b.classList.toggle("selected", b.dataset.setLang === lang()));
-  document.querySelectorAll("[data-set-assistant]").forEach(b =>
-    b.classList.toggle("selected", b.dataset.setAssistant === assistantKind()));
-  document.querySelectorAll("[data-set-goal]").forEach(b =>
-    b.classList.toggle("selected", Number(b.dataset.setGoal) === state.goal));
-  renderSubscription();
-  $("dataInfo").textContent = "نقاط الخبرة: " + state.xp + " ⭐ • سلسلة الأيام: " + displayStreak()
-    + " 🔥 • جمل أتقنتها: " + (state.mastered.nl.length + state.mastered.de.length)
-    + ". تُحفظ البيانات على هذا الجهاز فقط.";
+  const modeText = user.mode === "cloud" ? "حساب سحابي — تقدّمك متزامن"
+    : user.mode === "local" ? "حساب محلي على هذا الجهاز فقط"
+    : "زائر — تقدّمك محفوظ على هذا الجهاز";
+  $("#view-settings").innerHTML = `
+    <h2>الإعدادات ⚙️</h2>
+    <div class="card">
+      <div class="setting-row"><div><b>${esc(user.name)}</b>
+        <div class="desc" dir="ltr" style="text-align:right">${esc(user.email || "")}</div>
+        <div class="desc">${modeText}</div></div>
+        <span class="badge ${user.mode === "cloud" ? "teal" : ""}">${user.mode === "cloud" ? "☁️ سحابي" : "💾 محلي"}</span></div>
+      <div class="setting-row"><div><b>المساعد الشخصي</b><div class="desc">من يرافقك في الدروس والدردشة؟</div></div>
+        <div class="row">
+          ${Object.entries(ASSISTANTS).map(([k, a]) =>
+            `<button class="btn ${P.assistant === k ? "primary" : "ghost"}" data-set-assistant="${k}">${a.name}</button>`).join("")}
+        </div></div>
+      <div class="setting-row"><div><b>لغة التعلّم</b><div class="desc">اللغة المعروضة في الدروس والدردشة</div></div>
+        <div class="row">
+          ${Object.entries(LANGS).map(([k, l]) =>
+            `<button class="btn ${P.lang === k ? "teal" : "ghost"}" data-set-lang="${k}">${l.flag} ${l.name}</button>`).join("")}
+        </div></div>
+      <div class="setting-row"><div><b>النطق الصوتي</b><div class="desc">تشغيل صوت العبارات عند الضغط على 🔊</div></div>
+        <label class="switch"><input type="checkbox" id="set-tts" ${P.settings.tts ? "checked" : ""} aria-label="النطق الصوتي"><i></i></label></div>
+      <div class="setting-row"><div><b>الوضع الليلي</b><div class="desc">مظهر داكن مريح للعين</div></div>
+        <label class="switch"><input type="checkbox" id="set-theme" ${P.settings.theme === "dark" ? "checked" : ""} aria-label="الوضع الليلي"><i></i></label></div>
+      ${installPrompt ? `<div class="setting-row"><div><b>تثبيت التطبيق</b><div class="desc">ثبّت أركان على شاشتك الرئيسية ويعمل دون اتصال</div></div>
+        <button class="btn teal" id="set-install">تثبيت</button></div>` : ""}
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="setting-row"><div><b>تصدير تقدّمي</b><div class="desc">تنزيل نسخة من نقاطك ودروسك بصيغة JSON</div></div>
+        <button class="btn ghost" id="set-export">تصدير</button></div>
+      <div class="setting-row"><div><b>تصفير التقدّم</b><div class="desc">حذف النقاط والدروس المكتملة والدردشة، مع بقاء حسابك</div></div>
+        <button class="btn ghost" id="set-reset" style="color:var(--danger)">تصفير</button></div>
+      ${user.mode === "local" ? `<div class="setting-row"><div><b>حذف الحساب المحلي</b><div class="desc">يحذف حسابك وتقدّمك من هذا الجهاز نهائيًا</div></div>
+        <button class="btn ghost" id="set-delete" style="color:var(--danger)">حذف الحساب</button></div>` : ""}
+      <div class="setting-row"><div><b>تسجيل الخروج</b><div class="desc">يبقى تقدّمك محفوظًا ${user.mode === "cloud" ? "في حسابك السحابي" : "على هذا الجهاز"}</div></div>
+        <button class="btn primary" id="set-logout">خروج</button></div>
+    </div>
+    <p class="fineprint">أركان Arqen — الإصدار ${VERSION} · تعلّم الهولندية والألمانية بالعربية الفصحى.<br>
+      لا نجمع بياناتك لبيعها، وتقدّمك ${CLOUD ? "يُزامَن مع حسابك فقط" : "يبقى على جهازك في هذه النسخة"}.</p>`;
+  $$("#view-settings [data-set-assistant]").forEach((b) => b.onclick = () => {
+    P.assistant = b.dataset.setAssistant; saveProgress(); renderSettings();
+    toast("مساعدك الآن: " + ASSISTANTS[P.assistant].name);
+  });
+  $$("#view-settings [data-set-lang]").forEach((b) => b.onclick = () => {
+    P.lang = b.dataset.setLang; saveProgress(); renderSettings();
+  });
+  $("#set-tts").onchange = (e) => { P.settings.tts = e.target.checked; saveProgress(); };
+  $("#set-theme").onchange = (e) => {
+    P.settings.theme = e.target.checked ? "dark" : "light";
+    document.documentElement.dataset.theme = P.settings.theme; saveProgress();
+  };
+  const inst = $("#set-install");
+  if (inst) inst.onclick = async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; renderSettings(); };
+  $("#set-export").onclick = () => {
+    const blob = new Blob([JSON.stringify({ user: { name: user.name, email: user.email }, progress: P }, null, 2)],
+      { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "arqen-progress.json"; a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  $("#set-reset").onclick = () => {
+    if (!confirm("هل أنت متأكد؟ سيُحذف تقدّمك ونقاطك ودردشتك نهائيًا.")) return;
+    const keep = { assistant: P.assistant, lang: P.lang, settings: P.settings, onboarded: true };
+    P = Object.assign(freshProgress(), keep);
+    saveProgress(); renderTopStats(); renderSettings();
+    toast("صُفّر تقدّمك. بداية جديدة موفّقة!");
+  };
+  const del = $("#set-delete");
+  if (del) del.onclick = () => {
+    if (!confirm("حذف حسابك المحلي وتقدّمك من هذا الجهاز نهائيًا؟")) return;
+    const users = localUsers(); delete users[(user.email || "").toLowerCase()];
+    store.set("arqen-users", users); store.del(progressKey());
+    logout();
+  };
+  $("#set-logout").onclick = logout;
 }
 
-/* ---------- Wiring ---------- */
+/* ---------- الإقلاع ---------- */
 function init() {
-  renderAvatars(); renderStats(); resetDeck();
-
-  document.querySelectorAll("[data-lang]").forEach(b =>
-    b.addEventListener("click", () => { pendingLang = b.dataset.lang; syncOnboarding(); }));
-  document.querySelectorAll("[data-assistant]").forEach(b =>
-    b.addEventListener("click", () => { pendingAssistant = b.dataset.assistant; syncOnboarding(); }));
-  $("startBtn").addEventListener("click", () => {
-    state.lang = pendingLang; state.assistant = pendingAssistant; state.onboarded = true;
-    saveState(); resetDeck(); chat.started = false; chat.session += 1;
-    showView("home");
-    toast("أهلاً بك في أركان! اخترت " + LANG_META[lang()].name + " مع " + ASSISTANTS[assistantKind()].name + ".");
+  $("#auth-mode").innerHTML = CLOUD
+    ? "☁️ الحساب السحابي مفعّل: تقدّمك يُحفظ ويُزامَن بين أجهزتك."
+    : "💾 <b>وضع الحساب المحلي:</b> لم تُهيّأ المزامنة السحابية بعد، فيُحفظ حسابك وتقدّمك على هذا الجهاز فقط.";
+  $("#auth-mode").classList.toggle("cloud", CLOUD);
+  $("#tab-login").onclick = () => setAuthMode("login");
+  $("#tab-signup").onclick = () => setAuthMode("signup");
+  $("#auth-form").onsubmit = handleAuth;
+  $("#toggle-pass").onclick = () => {
+    const p = $("#auth-password");
+    const showIt = p.type === "password";
+    p.type = showIt ? "text" : "password";
+    $("#toggle-pass").textContent = showIt ? "إخفاء" : "إظهار";
+    $("#toggle-pass").setAttribute("aria-label", showIt ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
+  };
+  $("#guest-btn").onclick = async () => {
+    user = { id: "guest", email: "", name: "زائرنا", mode: "guest" };
+    store.set("arqen-user", user);
+    await enterApp();
+  };
+  $("#onboard-done").onclick = () => {
+    P.assistant = obAssistant; P.lang = obLang; P.onboarded = true;
+    saveProgress();
+    $("#onboard-screen").classList.add("hidden");
+    $("#app").classList.remove("hidden");
+    renderTopStats(); show("home");
+    toast(`أهلًا بك في أركان! ${ASSISTANTS[P.assistant].name} جاهز لمرافقتك 🎉`);
+  };
+  $$(".bottom-nav button").forEach((b) => b.onclick = () => show(b.dataset.nav));
+  $("#report-send").onclick = sendReport;
+  $("#report-cancel").onclick = () => { $("#report-modal").classList.add("hidden"); reportTarget = null; };
+  $("#report-modal").addEventListener("click", (e) => {
+    if (e.target.id === "report-modal") $("#report-modal").classList.add("hidden");
   });
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; });
+  window.addEventListener("online", () => { toast("عاد الاتصال بالإنترنت 🌐"); if (CLOUD && user && user.mode === "cloud") syncProgressUp(); });
+  window.addEventListener("offline", () => toast("انقطع الاتصال — دروسك وتقدّمك متاحان دون اتصال."));
 
-  document.querySelectorAll("[data-goto]").forEach(b =>
-    b.addEventListener("click", () => showView(b.dataset.goto)));
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
+    navigator.serviceWorker.register("sw.js").catch(() => { /* يعمل دون تثبيت */ });
 
-  $("restartChatBtn").addEventListener("click", () => startChat());
-  $("practiceLessonBtn").addEventListener("click", () => {
-    chat.started = true; /* prevent showView from auto-starting a general round */
-    showView("chat"); startChat(currentLessonId);
+  // استعادة الجلسة
+  user = store.get("arqen-user", null);
+  session = store.get("arqen-session", null);
+  loadLessons().then(async () => {
+    if (user) await enterApp();
   });
-  $("chatForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const v = $("chatInput").value.trim();
-    if (!v) return;
-    $("chatInput").value = "";
-    if (chat.awaiting) answer(v);
-    else addMsg("<p>اختر «جولة جديدة» لنبدأ من جديد، أو تدرّب من الدروس 📚</p>");
-  });
-
-  $("flashCard").addEventListener("click", () => { cardFlipped = !cardFlipped; renderCard(); });
-  $("flashNext").addEventListener("click", () => nextCard(1));
-  $("flashPrev").addEventListener("click", () => nextCard(-1));
-  $("flashShuffle").addEventListener("click", () => { deck = shuffle(deck); deckPos = 0; cardFlipped = false; renderCard(); });
-  $("flashSpeak").addEventListener("click", () => {
-    const w = (WORDS[lang()] || [])[deck[deckPos]];
-    if (w) speak(w.example || w.word);
-  });
-  $("flashKnown").addEventListener("click", () => {
-    const w = (WORDS[lang()] || [])[deck[deckPos]];
-    if (w && !state.knownCards[lang()].includes(w.id)) {
-      state.knownCards[lang()].push(w.id);
-      award(null, 5);
-      toast("رائع! كلمة جديدة في رصيدك (+٥ نقاط) ⭐");
-    } else { registerActivity(); saveState(); renderStats(); }
-    nextCard(1);
-  });
-  $("flashAgain").addEventListener("click", () => {
-    const w = (WORDS[lang()] || [])[deck[deckPos]];
-    if (w) {
-      state.knownCards[lang()] = state.knownCards[lang()].filter(id => id !== w.id);
-      saveState();
-    }
-    toast("لا بأس، ستعود إليها في المراجعة.");
-    nextCard(1);
-  });
-
-  document.querySelectorAll("[data-set-lang]").forEach(b =>
-    b.addEventListener("click", () => {
-      state.lang = b.dataset.setLang; saveState();
-      resetDeck(); chat.started = false; chat.session += 1; renderSettings(); renderAvatars();
-      toast("لغة التعلم الآن: " + LANG_META[lang()].name + " " + LANG_META[lang()].flag);
-    }));
-  document.querySelectorAll("[data-set-assistant]").forEach(b =>
-    b.addEventListener("click", () => {
-      state.assistant = b.dataset.setAssistant; saveState();
-      chat.started = false; chat.session += 1; renderSettings(); renderAvatars();
-      toast("مساعدك الآن: " + ASSISTANTS[assistantKind()].name);
-    }));
-  document.querySelectorAll("[data-set-goal]").forEach(b =>
-    b.addEventListener("click", () => {
-      state.goal = Number(b.dataset.setGoal); saveState(); renderSettings();
-    }));
-  $("restoreBtn").addEventListener("click", restorePurchases);
-  $("planList").addEventListener("click", e => {
-    const btn = e.target.closest("[data-plan]");
-    if (btn) subscribe(btn.dataset.plan);
-  });
-  $("resetBtn").addEventListener("click", () => {
-    if (!window.confirm("سيُحذف كل تقدمك (النقاط والسلسلة والجمل المتقنة). هل أنت متأكد؟")) return;
-    const keep = { lang: state.lang, assistant: state.assistant, onboarded: state.onboarded, goal: state.goal };
-    state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), keep);
-    saveState(); resetDeck(); chat.started = false; chat.session += 1;
-    renderSettings(); renderStats();
-    toast("تمت إعادة التعيين. بداية جديدة موفقة! 🌱");
-  });
-
-  if (state.onboarded && state.lang && state.assistant) {
-    pendingLang = state.lang; pendingAssistant = state.assistant;
-    showView("home");
-  } else {
-    showView("onboarding");
-  }
-  syncOnboarding();
-
-  loadRemoteLessons();
-
-  if ("serviceWorker" in navigator &&
-      (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    navigator.serviceWorker.register("sw.js").catch(() => { /* offline cache is progressive enhancement */ });
-  }
 }
-
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
-}
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { FALLBACK_LESSONS, WORDS, LANG_META, normalize, validLessons, avatarSVG, FALLBACK_PLANS, normalizePurchase };
-}
+document.addEventListener("DOMContentLoaded", init);

@@ -1,76 +1,42 @@
-"use strict";
-/* Arqen أركان — Service Worker: offline app shell */
-const CACHE = "arqen-v1";
+/* أركان — Service Worker: قشرة التطبيق والدروس تعمل دون اتصال. */
+const CACHE = "arqen-v3";
 const SHELL = [
-  "./",
-  "./index.html",
-  "./styles.css",
-  "./app.js",
-  "./manifest.webmanifest",
-  "./icons/icon.svg",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/maskable-512.png",
-  "./icons/apple-touch-icon.png",
-  "./content/lessons.json"
+  "./", "./index.html", "./offline.html", "./styles.css", "./config.js",
+  "./app.js", "./manifest.webmanifest", "./content/lessons.json",
+  "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png",
+  "./icons/maskable-512.png", "./icons/apple-touch-icon.png"
 ];
-
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => Promise.allSettled(SHELL.map(url => cache.add(url))))
-      .then(() => self.skipWaiting())
-  );
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
-
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
-
-self.addEventListener("fetch", event => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-
-  /* API: network first, fall back to cache (app also has embedded fallback data) */
-  if (url.pathname.startsWith("/api/")) {
-    event.respondWith(
-      fetch(req)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy));
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
+self.addEventListener("fetch", (e) => {
+  const { request } = e;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("content/lessons.json")) {
+    e.respondWith(fetch(request).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(request, copy));
+      return res;
+    }).catch(() => caches.match(request)));
     return;
   }
-
-  /* Navigations: network first, offline → cached index.html */
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req).catch(() => caches.match("./index.html"))
-    );
+  if (request.mode === "navigate") {
+    e.respondWith(fetch(request).catch(() =>
+      caches.match("./index.html").then((r) => r || caches.match("./offline.html"))));
     return;
   }
-
-  /* Static assets: cache first, then network (and refresh cache) */
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(req, { ignoreSearch: true }).then(cached => {
-        const network = fetch(req).then(res => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then(c => c.put(req, copy));
-          }
-          return res;
-        }).catch(() => cached);
-        return cached || network;
-      })
-    );
-  }
+  e.respondWith(caches.match(request).then((hit) => {
+    const net = fetch(request).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(request, copy)); }
+      return res;
+    }).catch(() => hit);
+    return hit || net;
+  }));
 });
