@@ -307,3 +307,42 @@ html[data-theme="dark"] .chat-status{color:#FFC79A}
   .chat-form input{flex-basis:100%}
   .mic-btn{flex:1}
 }
+
+/* ===== Mobile fix 360-430: no horizontal overflow ===== */
+html,body{overflow-x:hidden;max-width:100%}
+img,svg{max-width:100%}
+main{width:100%}
+.topbar{gap:8px;padding:10px 12px}
+.brand{flex:none}.top-stats{gap:6px;min-width:0}
+.pill{padding:3px 9px;font-size:.85rem}
+.bottom-nav{width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}
+.bottom-nav button{min-width:0;padding:8px 1px 7px;gap:2px}
+.nav-ico{display:grid;place-items:center;line-height:1}
+.nav-lbl{display:block;max-width:100%;font-size:.78rem;line-height:1.25;white-space:nowrap}
+.hero{padding:22px 18px}
+.hero-copy{min-width:0;width:100%}
+.hero h2{overflow-wrap:anywhere}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero-actions .btn{flex:1 1 140px;padding:11px 12px}
+.goal-card{gap:14px;padding:18px 16px}
+.goal-card>div{min-width:0}
+.week-dots{flex-wrap:wrap}
+.day-dot{width:30px;height:30px}
+.stat-grid{grid-template-columns:1fr 1fr}
+.home-grid .stat-grid{grid-template-columns:1fr 1fr}
+.continue-card{padding:16px;gap:12px}
+.continue-card .grow{min-width:0}
+.path-row{grid-auto-columns:44%;scroll-snap-type:x mandatory;scroll-padding-inline:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.path-row::-webkit-scrollbar{display:none}
+.path-card{scroll-snap-align:start;min-width:0}
+.path-card b,.path-card small{overflow-wrap:anywhere}
+.lang-switch{flex-wrap:wrap}
+.lang-switch button{flex:1 1 140px;min-width:0}
+@media(max-width:430px){
+ main{padding:16px 12px 104px}
+ .card{padding:18px 16px}
+ .hero .avatar{width:104px;height:132px}
+ .goal-ring{width:92px;height:92px}
+ .stat-card .num{font-size:1.6rem}
+ .pill.sync{display:none}
+}
