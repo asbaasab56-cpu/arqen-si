@@ -10,9 +10,12 @@ const API_BASE = (CFG.apiBase || "").replace(/\/+$/, "");
 const CLOUD = Boolean(SUPABASE_URL && SUPABASE_ANON);
 const VERSION = "1.0.0";
 
+/* هذا التطبيق للهولندية فقط (قرار أمير 23/12): لا اختيار لغة ولا دروس
+   ألمانية في الواجهة. محتوى الألمانية محفوظ في content/lessons.json
+   لتطبيق مستقل لاحقًا، ويُحجب هنا لا يُحذف. */
+const APP_LANG = "nl";
 const LANGS = {
-  nl: { name: "الهولندية", flag: "NL", tts: "nl-NL", hello: "Hallo" },
-  de: { name: "الألمانية", flag: "DE", tts: "de-DE", hello: "Hallo" }
+  nl: { name: "الهولندية", flag: "NL", tts: "nl-NL", hello: "Hallo" }
 };
 const ASSISTANTS = {
   rami: { name: "رامي", desc: "مساعدك الشخصي: يشرح بهدوء ويصحّح جملك خطوة بعد خطوة." },
@@ -74,6 +77,7 @@ function loadProgress() {
   P = Object.assign(freshProgress(), store.get(progressKey(), {}));
   P.settings = Object.assign({ tts: true, theme: "light" }, P.settings || {});
   P.srs = P.srs || {}; P.learned = P.learned || {}; P.completed = P.completed || {};
+  P.lang = APP_LANG; // أي تقدّم قديم بلغة أخرى يُعاد للهولندية في هذا التطبيق
   applyTheme(P.settings.theme);
 }
 function applyTheme(theme) {
@@ -221,7 +225,7 @@ async function shareApp(text) {
     ? location.origin + location.pathname : APP_URL;
   const payload = {
     title: "أركان Arqen",
-    text: text || "تعلّم الهولندية والألمانية بالعربية الفصحى مع أركان: دروس قصيرة، نطق بالحروف العربية، ومراجعة ذكية قبل أن تنسى.",
+    text: text || "تعلّم الهولندية بالعربية الفصحى مع أركان: دروس قصيرة، نطق بالحروف العربية، ومراجعة ذكية قبل أن تنسى.",
     url
   };
   const capShare = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
@@ -237,9 +241,21 @@ async function shareApp(text) {
     toast("نُسخ رابط أركان — الصقه أينما تريد مشاركته");
   } catch { toast("رابط أركان: " + url, 6000); }
 }
+/* حالة روبوت الدردشة: idle/listening/thinking/speaking — تقود النبض والموجة CSS */
+let chatStateTimer = null;
+function setChatState(state, holdMs = 0) {
+  const stage = $("#chat-stage"); if (!stage) return;
+  stage.dataset.state = state;
+  const lbl = $("#chat-state-label");
+  if (lbl) lbl.textContent = { idle: "جاهز للحديث", listening: "أستمع إليك…",
+    thinking: "يفكّر في ردّه…", speaking: "يتحدّث الآن…" }[state] || state;
+  clearTimeout(chatStateTimer);
+  if (holdMs) chatStateTimer = setTimeout(() => setChatState("idle"), holdMs);
+}
 function speak(text, lang) {
   if (!P.settings.tts) return;
-  if (window.ArqenVoice) ArqenVoice.speak(text, LANGS[lang].tts);
+  if (window.ArqenVoice && ArqenVoice.speak(text, LANGS[lang].tts))
+    setChatState("speaking", Math.min(7000, Math.max(1800, String(text).length * 95)));
 }
 
 /* ---------- الحساب: Supabase REST أو محلي ---------- */
@@ -299,7 +315,7 @@ async function syncProgressDown() {
     const prof = await sbFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=display_name,assistant_kind,target_lang`);
     if (Array.isArray(prof)&&prof[0]) {
       if (prof[0].assistant_kind) P.assistant = prof[0].assistant_kind==="female"?"lian":"rami";
-      if (prof[0].target_lang) P.lang = prof[0].target_lang;
+      P.lang = APP_LANG; // target_lang في الخادم لا يغيّر لغة هذا التطبيق
       if (prof[0].display_name) user.name = prof[0].display_name;
       if (rows.length && (P.points>0 || Object.keys(P.completed).length)) P.onboarded = true;
     }
@@ -471,19 +487,14 @@ async function enterApp() {
   renderTopStats();
   show("home");
 }
-let obAssistant = "rami", obLang = "nl";
+let obAssistant = "rami";
 function renderOnboard() {
-  obAssistant = P.assistant; obLang = P.lang;
+  obAssistant = P.assistant;
   $("#onboard-assistants").innerHTML = Object.entries(ASSISTANTS).map(([k, a]) => `
     <button type="button" class="assistant-card ${k === obAssistant ? "selected" : ""}" data-assistant="${k}" aria-pressed="${k === obAssistant}">
       ${robotSVG(k)}<h3>${a.name}</h3><p>${a.desc}</p>
     </button>`).join("");
-  $("#onboard-langs").innerHTML = Object.entries(LANGS).map(([k, l]) => `
-    <button type="button" class="lang-card ${k === obLang ? "selected" : ""}" data-lang="${k}" aria-pressed="${k === obLang}">
-      <span class="flag">${l.flag}</span><b>${l.name}</b><br><span class="muted" dir="ltr">${l.hello}!</span>
-    </button>`).join("");
   $$("#onboard-assistants [data-assistant]").forEach((b) => b.onclick = () => { obAssistant = b.dataset.assistant; renderOnboard(); });
-  $$("#onboard-langs [data-lang]").forEach((b) => b.onclick = () => { obLang = b.dataset.lang; renderOnboard(); });
 }
 
 /* ---------- التنقل ---------- */
@@ -527,7 +538,7 @@ function renderHome() {
       <h2>مرحبًا ${esc(user.name)}</h2>
       <p>أنا ${a.name}، مساعدك في تعلّم ${LANGS[lang].name}. ${nxt
         ? `درس اليوم: «${esc(nxt.lesson.title)}».`
-        : "أحسنت! أكملت كل الدروس المتاحة، راجعها أو جرّب اللغة الأخرى."}</p>
+        : "أحسنت! أكملت كل دروس الهولندية المتاحة، راجعها لترسيخها."}</p>
       <div class="row hero-actions">
         ${nxt ? `<button class="btn primary" id="home-continue">تابِع: ${esc(nxt.lesson.title)}</button>` : ""}
         <button class="btn hero-ghost" id="home-chat">تدرّب مع ${a.name}</button>
@@ -579,7 +590,6 @@ function renderHome() {
     </div>
     <div class="row home-switch">
       <button class="btn teal" id="home-lessons">كل الدروس</button>
-      <button class="btn ghost" id="home-switch-lang">بدّل إلى ${LANGS[lang === "nl" ? "de" : "nl"].name} (${LANGS[lang === "nl" ? "de" : "nl"].flag})</button>
     </div>`;
   const cont = $("#home-continue");
   if (cont) cont.onclick = () => openLesson(lang, nxt.idx);
@@ -591,7 +601,6 @@ function renderHome() {
   const hr = $("#home-review"); if (hr) hr.onclick = startReview;
   $("#home-share").onclick = () => shareApp();
   const hp = $("#home-premium"); if (hp) hp.onclick = () => show("subscribe");
-  $("#home-switch-lang").onclick = () => { P.lang = lang === "nl" ? "de" : "nl"; saveProgress(); renderHome(); };
 }
 
 /* ---------- قائمة الدروس ---------- */
@@ -600,10 +609,6 @@ function renderLessons() {
   $("#view-lessons").innerHTML = `
     <h2>منهج ${LANGS[lang].name} <span class="badge teal">${LANGS[lang].flag}</span></h2>
     <p class="muted">دروس متدرجة: أكمل اختبار الدرس بنسبة ٦٠٪ على الأقل لفتح الدرس التالي. مستوى A1 مجاني كاملًا، والدروس المتقدمة (A2 فما فوق) لمشتركي بريميوم.</p>
-    <div class="lang-switch" role="group" aria-label="اختيار اللغة">
-      ${Object.entries(LANGS).map(([k, l]) =>
-        `<button type="button" data-lang="${k}" class="${k === lang ? "active" : ""}">${l.name} (${l.flag})</button>`).join("")}
-    </div>
     <div class="lesson-list">
     ${list.length ? list.map((l, i) => {
       const done = lessonDone(l), open = lessonUnlocked(lang, i), prem = premiumLocked(l);
@@ -617,7 +622,6 @@ function renderLessons() {
       </button>`;
     }).join("") : `<div class="card">لا توجد دروس محمّلة بعد. تحقّق من الاتصال وأعد فتح التطبيق.</div>`}
     </div>`;
-  $$("#view-lessons [data-lang]").forEach((b) => b.onclick = () => { P.lang = b.dataset.lang; saveProgress(); renderLessons(); });
   $$("#view-lessons [data-lesson]").forEach((b) => b.onclick = () => openLesson(lang, +b.dataset.lesson));
 }
 
@@ -1041,17 +1045,38 @@ function assistantReply(raw) {
 
 function renderChat() {
   const a = ASSISTANTS[P.assistant];
+  const dark = document.documentElement.dataset.theme === "dark";
+  const robotSrc = P.assistant === "lian" ? "assets/lian-light.webp" : "assets/rami-dark.webp";
+  const connected = Boolean(CLOUD && user && user.mode === "cloud");
   if (!P.chat.length) {
     P.chat.push({ who: "bot", text: `مرحبًا ${user.name}! أنا ${a.name}. اكتب لي عبارة ب${LANGS[P.lang].name} وسأصحّحها لك، أو اختر أحد الاقتراحات في الأسفل.`,
       phrase: LANGS[P.lang].hello + "!", pron: "هالو", meaning: "مرحبًا!" });
     saveProgress(false);
   }
+  const wave = Array.from({ length: 24 }, (_, i) =>
+    `<span style="--i:${i};--h:${18 + Math.round(58 * Math.abs(Math.sin(i * 1.7)))}%"></span>`).join("");
   $("#view-chat").innerHTML = `
-    <div class="chat-head">${robotSVG(P.assistant)}
-      <div><h2 style="margin:0">${a.name}</h2>
-      <span class="muted">مساعدك في ${LANGS[P.lang].name} (${LANGS[P.lang].flag}) · يصحّح ويشرح بالفصحى</span>
-      <span class="chat-status" id="chat-status" role="status">${chatStatusText()}</span></div>
-    </div>
+    <section class="chat-stage" id="chat-stage" data-state="idle" aria-label="تحدّث مع ${a.name}">
+      <div class="robot-orbit" aria-hidden="true">
+        <span class="orbit-ring ring-a"></span><span class="orbit-ring ring-b"></span>
+        <img class="chat-robot" src="${robotSrc}" alt="" width="420" height="420" fetchpriority="high">
+        <span class="online-dot ${connected ? "on" : ""}"></span>
+      </div>
+      <div class="chat-stage-copy">
+        <span class="chat-live-pill"><i aria-hidden="true"></i>${connected ? "متصل الآن" : "الوضع المحلي"}</span>
+        <h2>تحدّث مع ${a.name}</h2>
+        <p>مدربك الذكي في ${LANGS[P.lang].name}: اضغط الميكروفون وتحدّث،
+           وسأصحّح جملك وأشرحها بالفصحى.</p>
+        <div class="voice-wave" aria-hidden="true">${wave}</div>
+        <div class="chat-stage-actions">
+          <button class="btn mic-big" type="button" id="chat-mic-big" aria-label="اضغط وتحدّث بالميكروفون">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            <span>اضغط وتحدّث</span></button>
+          <span class="chat-state-label" id="chat-state-label" role="status">جاهز للحديث</span>
+        </div>
+        <span class="chat-status" id="chat-status" role="status">${chatStatusText()}</span>
+      </div>
+    </section>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
     <div class="chips">
       <button class="chip" data-chip="علّمني عبارة جديدة">علّمني عبارة جديدة</button>
@@ -1067,18 +1092,22 @@ function renderChat() {
     <p class="fineprint">ردود ${a.name} تعليمية وقد تخطئ أحيانًا. إن لاحظت خطأً فاستخدم زر التبليغ أسفل الردّ.</p>`;
   drawChat();
   $$("#view-chat [data-chip]").forEach((b) => b.onclick = () => sendChat(b.dataset.chip));
-  $("#chat-mic").onclick = async () => {
-    const btn = $("#chat-mic");
+  const startMic = async (btn) => {
     if (!window.ArqenVoice || !ArqenVoice.recognitionSupported()) {
       toast("التعرّف الصوتي غير متاح في هذا المتصفح. جرّب Chrome على أندرويد أو الحاسوب.", 5000); return;
     }
-    btn.disabled = true; btn.textContent = "أستمع…";
+    const label = btn.querySelector("span");
+    btn.disabled = true; if (label) label.textContent = "أستمع…"; else btn.textContent = "أستمع…";
+    setChatState("listening");
     try {
       const heard = await ArqenVoice.recognize(LANGS[P.lang].tts);
+      setChatState("idle");
       if (heard) sendChat(heard);
-    } catch (err) { toast(err.message, 5000); }
-    finally { btn.disabled = false; btn.textContent = "تكلّم"; }
+    } catch (err) { setChatState("idle"); toast(err.message, 5000); }
+    finally { btn.disabled = false; if (label) label.textContent = "اضغط وتحدّث"; else btn.textContent = "تكلّم"; }
   };
+  $("#chat-mic").onclick = (e) => startMic(e.currentTarget);
+  $("#chat-mic-big").onclick = (e) => startMic(e.currentTarget);
   $("#chat-form").onsubmit = (e) => {
     e.preventDefault();
     const v = $("#chat-input").value.trim();
@@ -1101,7 +1130,6 @@ function drawChat() {
   $$("#chat-log [data-say]").forEach((b) => b.onclick = () => speak(P.chat[+b.dataset.say].phrase, P.lang));
   $$("#chat-log [data-report]").forEach((b) => b.onclick = () => openReport(P.chat[+b.dataset.report]));
   log.scrollTop = log.scrollHeight;
-  window.scrollTo({ top: document.body.scrollHeight });
 }
 let liveChatState = "unknown"; // unknown | live | unavailable
 function chatStatusText() {
@@ -1144,7 +1172,7 @@ async function sendChat(text) {
   const typing = document.createElement("div");
   typing.className = "msg-row";
   typing.innerHTML = `${robotSVG(P.assistant)}<div class="msg bot typing-msg">يكتب…</div>`;
-  log.appendChild(typing); window.scrollTo({ top: document.body.scrollHeight });
+  log.appendChild(typing); setChatState("thinking");
   let reply;
   try {
     reply = await liveReply(text);
@@ -1156,6 +1184,7 @@ async function sendChat(text) {
   }
   typing.remove();
   P.chat.push({ who: "bot", ...reply });
+  if (reply.phrase) speak(reply.phrase, P.lang); else setChatState("idle");
   P.chat = P.chat.slice(-80);
   touchStreak(); saveProgress(); drawChat();
   const st = $("#chat-status"); if (st) st.textContent = chatStatusText();
@@ -1214,7 +1243,7 @@ function renderSubscribe() {
       عبر Google Play على أندرويد أو App Store على آيفون — لا روابط شراء خارجية.</p>
     <p class="notice ${isPremium() ? "cloud" : ""}">${isPremium()
       ? `اشتراكك في أركان بريميوم فعّال حتى ${new Date(P.premium.until).toLocaleDateString("ar")}. كل الدروس المتقدمة مفتوحة لك.`
-      : `أنت على الخطة المجانية: مستوى A1 كاملًا بالهولندية والألمانية، مع المراجعة المتباعدة والدردشة التعليمية. بريميوم يفتح الدروس المتقدمة (A2 فما فوق)${lockedPremiumCount(P.lang) ? ` — منها ${lockedPremiumCount(P.lang)} درسًا مقفلًا الآن في ${LANGS[P.lang].name}` : ""}.`}</p>
+      : `أنت على الخطة المجانية: مستوى A1 كاملًا بالهولندية، مع المراجعة المتباعدة والدردشة التعليمية. بريميوم يفتح الدروس المتقدمة (A2 فما فوق)${lockedPremiumCount(P.lang) ? ` — منها ${lockedPremiumCount(P.lang)} درسًا مقفلًا الآن في ${LANGS[P.lang].name}` : ""}.`}</p>
     <div class="plan-grid">
       ${PLANS.map((p) => `
         <div class="card plan ${p.featured ? "featured" : ""}">
@@ -1223,7 +1252,7 @@ function renderSubscribe() {
           <div class="price" dir="ltr">${p.price}</div>
           <div class="muted">${p.per}</div>
           <ul>
-            <li>كل دروس المستويات المتقدمة (A2 فما فوق) بالهولندية والألمانية</li>
+            <li>كل دروس المستويات المتقدمة (A2 فما فوق) بالهولندية</li>
             <li>الدروس المتقدمة الجديدة فور إضافتها إلى المنهج</li>
             <li>مستوى A1 والمراجعة والدردشة تبقى مجانية للجميع</li>
             <li>إلغاء في أي وقت من متجر التطبيقات</li>
@@ -1324,11 +1353,6 @@ function renderSettings() {
           ${Object.entries(ASSISTANTS).map(([k, a]) =>
             `<button class="btn ${P.assistant === k ? "primary" : "ghost"}" data-set-assistant="${k}">${a.name}</button>`).join("")}
         </div></div>
-      <div class="setting-row"><div><b>لغة التعلّم</b><div class="desc">اللغة المعروضة في الدروس والدردشة</div></div>
-        <div class="row">
-          ${Object.entries(LANGS).map(([k, l]) =>
-            `<button class="btn ${P.lang === k ? "teal" : "ghost"}" data-set-lang="${k}">${l.name} (${l.flag})</button>`).join("")}
-        </div></div>
       <div class="setting-row"><div><b>النطق الصوتي</b><div class="desc">تشغيل صوت العبارات عند الضغط على </div></div>
         <label class="switch"><input type="checkbox" id="set-tts" ${P.settings.tts ? "checked" : ""} aria-label="النطق الصوتي"><i></i></label></div>
       <div class="setting-row"><div><b>الوضع الليلي</b><div class="desc">مظهر داكن مريح للعين</div></div>
@@ -1337,7 +1361,7 @@ function renderSettings() {
         ? `اشتراكك فعّال حتى ${new Date(P.premium.until).toLocaleDateString("ar")}`
         : "أنت على الخطة المجانية (A1 كاملًا). بريميوم يفتح الدروس المتقدمة."}</div></div>
         <button class="btn ${isPremium() ? "ghost" : "primary"}" id="set-premium">${isPremium() ? "إدارة الاشتراك" : "اكتشف بريميوم"}</button></div>
-      <div class="setting-row"><div><b>مشاركة أركان</b><div class="desc">ادعُ صديقًا يتعلّم الهولندية أو الألمانية</div></div>
+      <div class="setting-row"><div><b>مشاركة أركان</b><div class="desc">ادعُ صديقًا يتعلّم الهولندية</div></div>
         <button class="btn ghost" id="set-share">مشاركة</button></div>
       ${installPrompt ? `<div class="setting-row"><div><b>تثبيت التطبيق</b><div class="desc">ثبّت أركان على شاشتك الرئيسية ويعمل دون اتصال</div></div>
         <button class="btn teal" id="set-install">تثبيت</button></div>` : ""}
@@ -1352,14 +1376,11 @@ function renderSettings() {
       <div class="setting-row"><div><b>تسجيل الخروج</b><div class="desc">يبقى تقدّمك محفوظًا ${user.mode === "cloud" ? "في حسابك السحابي" : "على هذا الجهاز"}</div></div>
         <button class="btn primary" id="set-logout">خروج</button></div>
     </div>
-    <p class="fineprint">أركان Arqen — الإصدار ${VERSION} · تعلّم الهولندية والألمانية بالعربية الفصحى.<br>
+    <p class="fineprint">أركان Arqen — الإصدار ${VERSION} · تعلّم الهولندية بالعربية الفصحى.<br>
       لا نجمع بياناتك لبيعها، وتقدّمك ${CLOUD ? "يُزامَن مع حسابك فقط" : "يبقى على جهازك في هذه النسخة"}.</p>`;
   $$("#view-settings [data-set-assistant]").forEach((b) => b.onclick = () => {
     P.assistant = b.dataset.setAssistant; saveProgress(); renderSettings();
     toast("مساعدك الآن: " + ASSISTANTS[P.assistant].name);
-  });
-  $$("#view-settings [data-set-lang]").forEach((b) => b.onclick = () => {
-    P.lang = b.dataset.setLang; saveProgress(); renderSettings();
   });
   $("#set-premium").onclick = () => show("subscribe");
   $("#set-share").onclick = () => shareApp();
@@ -1417,7 +1438,7 @@ function init() {
     await enterApp();
   };
   $("#onboard-done").onclick = () => {
-    P.assistant = obAssistant; P.lang = obLang; P.onboarded = true;
+    P.assistant = obAssistant; P.lang = APP_LANG; P.onboarded = true;
     saveProgress();
     $("#onboard-screen").classList.add("hidden");
     $("#app").classList.remove("hidden");

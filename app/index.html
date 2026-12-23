@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أركان Arqen — تعلّم الهولندية والألمانية</title>
-<meta name="description" content="تعلّم الهولندية والألمانية بالعربية الفصحى: دروس متدرجة، تمارين واختبارات، ودردشة تعليمية مع رامي أو ليان.">
+<title>أركان Arqen — تعلّم الهولندية</title>
+<meta name="description" content="تعلّم الهولندية بالعربية الفصحى: دروس متدرجة، تمارين واختبارات، ودردشة تعليمية مع رامي أو ليان.">
 <meta name="theme-color" content="#FFF8EC">
 <script>try{var t=JSON.parse(localStorage.getItem("arqen-theme")||'"light"');if(t==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#050B22"}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
   <div class="auth-hero">
     <img class="auth-logo" src="icons/icon.svg" alt="شعار أركان" width="84" height="84">
     <h1>أركان <span class="latin" dir="ltr">Arqen</span></h1>
-    <p>تعلّم الهولندية والألمانية بالعربية الفصحى، خطوة بعد خطوة،
+    <p>تعلّم الهولندية بالعربية الفصحى، خطوة بعد خطوة،
        مع مساعدك الشخصي رامي أو ليان.</p>
     <ul class="auth-points">
       <li>دروس متدرجة بالنطق مكتوبًا بالحروف العربية</li>
@@ -74,14 +74,13 @@
   </div>
 </section>
 
-<!-- ===== التهيئة: المساعد واللغة ===== -->
-<section id="onboard-screen" class="onboard hidden" aria-label="اختيار المساعد واللغة">
+<!-- ===== التهيئة: اختيار المساعد (التطبيق للهولندية فقط) ===== -->
+<section id="onboard-screen" class="onboard hidden" aria-label="اختيار المساعد">
   <button class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والفاتح" aria-pressed="false">☾</button>
   <h2>اختر مساعدك الشخصي</h2>
   <p class="muted">سيرافقك في الدروس والدردشة ويصحّح جملك. يمكنك تغييره لاحقًا من الإعدادات.</p>
   <div class="assistant-grid" id="onboard-assistants"></div>
-  <h2>ما اللغة التي تريد تعلّمها؟</h2>
-  <div class="lang-grid" id="onboard-langs"></div>
+  <p class="muted onboard-lang-note">هذا التطبيق مخصّص لتعلّم <b>الهولندية</b> بالعربية الفصحى.</p>
   <button id="onboard-done" class="btn primary big" type="button">ابدأ التعلّم</button>
 </section>
 

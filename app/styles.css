@@ -557,3 +557,76 @@ html[data-theme="dark"] .lesson-cover{filter:brightness(.94) saturate(1.03)}
   .lesson-item .lesson-cover{width:66px}
   .path-card .lesson-cover{width:70px}
 }
+
+/* ===== Phase 5: دردشة الروبوت كيما التصميم 3 + هولندية فقط (أمر أمير 23/12 18:42) =====
+   مسرح لاصق فوق الرسائل: روبوت كبير في حلقات متوهجة، موجة صوت، ميكروفون كبير،
+   حالة متصل صادقة، نبض transform/opacity فقط وقت الاستماع/التفكير/الكلام. */
+.onboard-lang-note{text-align:center;margin:4px 0 8px}
+.chat-stage{position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:6;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;
+  overflow:clip;border:1px solid var(--border);border-radius:30px;padding:18px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--card) 94%,transparent),color-mix(in srgb,var(--chip) 72%,transparent));
+  box-shadow:var(--shadow);backdrop-filter:blur(16px);margin-bottom:16px}
+html[data-theme="dark"] .chat-stage{
+  background:radial-gradient(260px 200px at 12% 20%,rgba(242,107,29,.28),transparent 65%),
+  radial-gradient(300px 240px at 88% 90%,rgba(34,211,238,.24),transparent 65%),
+  linear-gradient(150deg,rgba(10,23,64,.96),rgba(5,11,34,.96))}
+.robot-orbit{position:relative;width:168px;height:168px;flex:none;display:grid;place-items:center}
+.chat-robot{width:148px;height:148px;object-fit:cover;object-position:top;border-radius:50%;
+  border:3px solid color-mix(in srgb,var(--orange-bright) 75%,transparent);
+  box-shadow:0 16px 38px rgba(0,0,0,.30);animation:robot-bob 4.5s ease-in-out infinite;will-change:transform}
+.orbit-ring{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+.ring-a{inset:2px;border:2px solid color-mix(in srgb,var(--orange-bright) 80%,transparent);
+  border-inline-start-color:transparent;border-bottom-color:transparent;animation:ring-spin 9s linear infinite}
+.ring-b{inset:-7px;border:2px solid color-mix(in srgb,var(--mint) 75%,transparent);
+  border-inline-end-color:transparent;border-top-color:transparent;animation:ring-spin 14s linear infinite reverse}
+.online-dot{position:absolute;bottom:14px;inset-inline-start:18px;width:18px;height:18px;border-radius:50%;
+  background:#94A3B8;border:3px solid var(--card)}
+.online-dot.on{background:#22C55E;box-shadow:0 0 0 5px rgba(34,197,94,.22)}
+.chat-stage-copy{min-width:0}
+.chat-stage-copy h2{margin:6px 0 2px;font-size:1.65rem;font-weight:900}
+.chat-stage-copy p{margin:0;color:var(--muted)}
+.chat-live-pill{display:inline-flex;align-items:center;gap:7px;background:var(--chip);color:var(--teal);
+  border-radius:999px;padding:3px 12px;font-weight:900;font-size:.85rem}
+html[data-theme="dark"] .chat-live-pill{color:var(--teal-mid)}
+.chat-live-pill i{width:9px;height:9px;border-radius:50%;background:#22C55E}
+.voice-wave{display:flex;align-items:center;gap:3px;height:38px;margin:10px 0 4px;overflow:clip}
+.voice-wave span{flex:1 1 0;min-width:2px;height:var(--h);border-radius:999px;opacity:.38;
+  background:linear-gradient(180deg,var(--teal-mid),var(--orange-bright));transform:scaleY(.45);
+  transform-origin:center;will-change:transform,opacity}
+.chat-stage[data-state="listening"] .voice-wave span,
+.chat-stage[data-state="speaking"] .voice-wave span,
+.chat-stage[data-state="thinking"] .voice-wave span{
+  opacity:1;animation:wave-pulse .9s ease-in-out calc(var(--i)*55ms) infinite alternate}
+.chat-stage[data-state="thinking"] .voice-wave span{animation-duration:1.5s;opacity:.75}
+.chat-stage[data-state="listening"] .chat-robot,
+.chat-stage[data-state="speaking"] .chat-robot{animation:robot-talk .55s ease-in-out infinite alternate}
+.chat-stage[data-state="thinking"] .ring-a{animation-duration:2.2s}
+.chat-stage-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.mic-big{min-height:56px;border-radius:999px;padding:12px 24px;color:#fff;font-weight:900;
+  background:linear-gradient(145deg,#F26B1D,#C2410C);border:0;cursor:pointer;
+  box-shadow:0 14px 30px rgba(242,107,29,.45);display:inline-flex;align-items:center;gap:9px;font:inherit}
+.mic-big:disabled{opacity:.75;cursor:wait}
+.chat-stage[data-state="listening"] .mic-big{animation:mic-pulse 1s ease-in-out infinite alternate}
+.chat-state-label{font-weight:900;color:var(--orange-dark)}
+html[data-theme="dark"] .chat-state-label{color:#FFC79A}
+.chat-stage .chat-status{margin-top:8px}
+@keyframes robot-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes robot-talk{from{transform:translateY(0) scale(1)}to{transform:translateY(-4px) scale(1.025)}}
+@keyframes ring-spin{to{transform:rotate(360deg)}}
+@keyframes wave-pulse{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@keyframes mic-pulse{from{transform:scale(1)}to{transform:scale(1.045)}}
+@media(max-width:430px){
+  .chat-stage{grid-template-columns:minmax(0,1fr) 128px;gap:10px;padding:14px;border-radius:26px;
+    top:calc(62px + env(safe-area-inset-top))}
+  .robot-orbit{width:128px;height:128px}
+  .chat-robot{width:112px;height:112px}
+  .online-dot{bottom:8px;inset-inline-start:10px;width:15px;height:15px}
+  .chat-stage-copy h2{font-size:1.32rem}
+  .chat-stage-copy p{font-size:.92rem}
+  .voice-wave{height:30px;gap:2px}
+  .mic-big{min-height:52px;padding:10px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .chat-robot,.orbit-ring,.voice-wave span,.mic-big{animation:none!important}
+}
