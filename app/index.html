@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أركان Arqen — تعلّم الهولندية والألمانية</title>
+<meta name="description" content="أركان Arqen: تعلّم الهولندية والألمانية بالعربية الفصحى، دروس A1 ودردشة تفاعلية وبطاقات كلمات.">
+<meta name="theme-color" content="#0B5563">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أركان">
+<meta name="application-name" content="Arqen أركان">
+<meta name="msapplication-TileColor" content="#0B5563">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="icons/icon.svg" alt="" width="44" height="44">
+    <div><strong>أركان</strong><span>Arqen</span></div>
+  </div>
+  <div class="top-stats" aria-label="تقدمك">
+    <span class="pill" title="سلسلة الأيام">🔥 <b id="streakVal">0</b></span>
+    <span class="pill" title="نقاط الخبرة">⭐ <b id="xpVal">0</b></span>
+  </div>
+</header>
+
+<main id="app" class="app">
+  <!-- Onboarding -->
+  <section id="view-onboarding" class="view">
+    <div class="hero">
+      <h1>تعلّم لغة جديدة<br>جملةً جملة</h1>
+      <p>دروس A1 قصيرة بالعربية الفصحى، مع النطق بالحروف العربية ومساعد ذكي يدرّبك بالدردشة.</p>
+    </div>
+
+    <h2 class="section-title">١ — اختر لغتك</h2>
+    <div class="choice-grid" role="radiogroup" aria-label="اختيار اللغة">
+      <button class="choice-card" data-lang="nl" type="button">
+        <span class="flag" aria-hidden="true">🇳🇱</span>
+        <strong>الهولندية</strong><span lang="nl" dir="ltr">Nederlands</span>
+        <small>للعمل والحياة في هولندا</small>
+      </button>
+      <button class="choice-card" data-lang="de" type="button">
+        <span class="flag" aria-hidden="true">🇩🇪</span>
+        <strong>الألمانية</strong><span lang="de" dir="ltr">Deutsch</span>
+        <small>للعمل والحياة في ألمانيا</small>
+      </button>
+    </div>
+
+    <h2 class="section-title">٢ — اختر مساعدك</h2>
+    <div class="choice-grid" role="radiogroup" aria-label="اختيار المساعد">
+      <button class="choice-card" data-assistant="male" type="button">
+        <span id="avatarMale" class="avatar-slot" aria-hidden="true"></span>
+        <strong>رامي</strong><small>مساعد روبوت</small>
+      </button>
+      <button class="choice-card" data-assistant="female" type="button">
+        <span id="avatarFemale" class="avatar-slot" aria-hidden="true"></span>
+        <strong>ليان</strong><small>مساعدة روبوت</small>
+      </button>
+    </div>
+
+    <button id="startBtn" class="btn-primary" type="button" disabled>ابدأ التعلم ←</button>
+    <p class="hint">تقدّمك يُحفظ على جهازك. يعمل التطبيق دون اتصال بعد أول فتح.</p>
+  </section>
+
+  <!-- Home -->
+  <section id="view-home" class="view" hidden>
+    <div class="greeting card">
+      <span id="homeAvatar" class="avatar-slot big" aria-hidden="true"></span>
+      <div>
+        <h1 id="greetingTitle">أهلاً بك!</h1>
+        <p id="greetingSub"></p>
+      </div>
+    </div>
+
+    <div class="progress-card card">
+      <div class="progress-head"><strong>تقدّم اليوم</strong><span id="todayLabel"></span></div>
+      <div class="bar" role="progressbar" aria-label="تقدم اليوم"><div id="todayBar" class="bar-fill"></div></div>
+      <div class="stats-row">
+        <div><b id="statXp">0</b><small>نقطة خبرة</small></div>
+        <div><b id="statStreak">0</b><small>يوم متتالٍ</small></div>
+        <div><b id="statDone">0</b><small>جملة أتقنتها</small></div>
+        <div><b id="statLevel">A1</b><small>المستوى</small></div>
+      </div>
+    </div>
+
+    <button class="action-card teal" data-goto="chat" type="button">
+      <span class="action-icon">💬</span>
+      <span><strong>دردشة تعليمية</strong><small>تدرّب مع مساعدك: أسئلة وتصحيح فوري</small></span>
+      <span class="chev">←</span>
+    </button>
+    <button class="action-card orange" data-goto="lessons" type="button">
+      <span class="action-icon">📚</span>
+      <span><strong>دروس A1</strong><small>جمل الحياة اليومية مع النطق والمعنى</small></span>
+      <span class="chev">←</span>
+    </button>
+    <button class="action-card" data-goto="cards" type="button">
+      <span class="action-icon">🃏</span>
+      <span><strong>بطاقات الكلمات</strong><small>راجع الكلمات وقلّب البطاقة لترى المعنى</small></span>
+      <span class="chev">←</span>
+    </button>
+  </section>
+
+  <!-- Chat -->
+  <section id="view-chat" class="view chat-view" hidden>
+    <div class="chat-head card">
+      <span id="chatAvatar" class="avatar-slot" aria-hidden="true"></span>
+      <div><strong id="chatAssistantName"></strong><small id="chatAssistantSub"></small></div>
+      <button id="restartChatBtn" class="btn-ghost" type="button">جولة جديدة</button>
+    </div>
+    <div id="chatLog" class="chat-log" aria-live="polite"></div>
+    <div id="chatChoices" class="chat-choices"></div>
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" type="text" dir="auto" autocomplete="off" autocapitalize="off"
+             placeholder="اكتب إجابتك هنا…" aria-label="اكتب إجابتك">
+      <button class="btn-primary btn-send" type="submit">أرسل</button>
+    </form>
+  </section>
+
+  <!-- Lessons -->
+  <section id="view-lessons" class="view" hidden>
+    <h1 class="page-title">دروس A1</h1>
+    <p class="page-sub" id="lessonsSub"></p>
+    <div id="lessonList" class="lesson-list"></div>
+  </section>
+
+  <!-- Lesson detail -->
+  <section id="view-lesson" class="view" hidden>
+    <button class="btn-ghost back" data-goto="lessons" type="button">→ عودة للدروس</button>
+    <h1 class="page-title" id="lessonTitle"></h1>
+    <p class="page-sub" id="lessonDesc"></p>
+    <div id="sentenceList" class="sentence-list"></div>
+    <button id="practiceLessonBtn" class="btn-primary" type="button">تدرّب على هذا الدرس بالدردشة 💬</button>
+  </section>
+
+  <!-- Cards -->
+  <section id="view-cards" class="view" hidden>
+    <h1 class="page-title">بطاقات الكلمات</h1>
+    <p class="page-sub">اضغط البطاقة لقلبها. قيّم نفسك بصدق ليتقدّم مستواك.</p>
+    <div class="flash-wrap">
+      <button id="flashCard" class="flash-card" type="button" aria-label="بطاقة كلمة، اضغط لقلبها"></button>
+    </div>
+    <div class="flash-meta"><span id="flashCounter"></span></div>
+    <div class="flash-actions">
+      <button id="flashAgain" class="btn-danger" type="button">أحتاج مراجعة</button>
+      <button id="flashSpeak" class="btn-ghost" type="button">🔊 انطق</button>
+      <button id="flashKnown" class="btn-success" type="button">أعرفها ✓</button>
+    </div>
+    <div class="flash-nav">
+      <button id="flashPrev" class="btn-ghost" type="button">→ السابقة</button>
+      <button id="flashShuffle" class="btn-ghost" type="button">🔀 خلط</button>
+      <button id="flashNext" class="btn-ghost" type="button">التالية ←</button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="view-settings" class="view" hidden>
+    <h1 class="page-title">الإعدادات</h1>
+
+    <div class="card settings-block">
+      <h2>لغة التعلم</h2>
+      <div class="seg" role="radiogroup" aria-label="لغة التعلم">
+        <button type="button" data-set-lang="nl">🇳🇱 الهولندية</button>
+        <button type="button" data-set-lang="de">🇩🇪 الألمانية</button>
+      </div>
+    </div>
+
+    <div class="card settings-block">
+      <h2>المساعد</h2>
+      <div class="seg" role="radiogroup" aria-label="المساعد">
+        <button type="button" data-set-assistant="male">رامي</button>
+        <button type="button" data-set-assistant="female">ليان</button>
+      </div>
+    </div>
+
+    <div class="card settings-block">
+      <h2>هدف اليوم</h2>
+      <div class="seg" role="radiogroup" aria-label="هدف اليوم">
+        <button type="button" data-set-goal="5">٥ جمل</button>
+        <button type="button" data-set-goal="10">١٠ جمل</button>
+        <button type="button" data-set-goal="20">٢٠ جملة</button>
+      </div>
+    </div>
+
+    <div class="card settings-block" id="subscriptionBlock">
+      <h2>⭐ أركان بريميوم</h2>
+      <p class="hint" id="premiumStatus">جارٍ التحقق من حالة اشتراكك…</p>
+      <div id="planList" class="plan-list"></div>
+      <p class="hint" id="plansNote"></p>
+      <button id="restoreBtn" class="btn-ghost wide" type="button">استرجاع المشتريات</button>
+      <p class="hint">الاشتراك يتجدد تلقائياً حتى تلغيه. الإلغاء وإدارة الاشتراك من إعدادات حسابك في Google Play أو App Store. الشراء يتم داخل التطبيق فقط، ولا توجد روابط شراء خارجية.</p>
+    </div>
+
+    <div class="card settings-block">
+      <h2>بياناتك</h2>
+      <p class="hint" id="dataInfo"></p>
+      <button id="resetBtn" class="btn-danger wide" type="button">إعادة تعيين كل التقدم</button>
+    </div>
+
+    <p class="hint center">أركان Arqen — تعلّم بالعربية الفصحى، خطوة خطوة.</p>
+  </section>
+</main>
+
+<nav id="tabbar" class="tabbar" aria-label="التنقل الرئيسي" hidden>
+  <button type="button" data-goto="home"><span>🏠</span>الرئيسية</button>
+  <button type="button" data-goto="chat"><span>💬</span>الدردشة</button>
+  <button type="button" data-goto="lessons"><span>📚</span>الدروس</button>
+  <button type="button" data-goto="cards"><span>🃏</span>البطاقات</button>
+  <button type="button" data-goto="settings"><span>⚙️</span>الإعدادات</button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
