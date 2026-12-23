@@ -4767,6 +4767,1806 @@
      }
     ]
    }
+  },
+  {
+   "id": "nl-a2-01-solliciteren",
+   "title_ar": "التقديم على وظيفة",
+   "level": "A2",
+   "unit": "work",
+   "items": [
+    {
+     "phrase": "Ik heb drie jaar ervaring in dit werk.",
+     "pron_ar": "إك هيب دري يار إرفارينغ إن ديت ڤيرك",
+     "meaning_ar": "لديّ ثلاث سنوات من الخبرة في هذا العمل."
+    },
+    {
+     "phrase": "Kunt u mij meer vertellen over de functie?",
+     "pron_ar": "كونت أو ماي مير ڤيرتيلن أوڤر ده فونكسي؟",
+     "meaning_ar": "هل يمكنك أن تخبرني أكثر عن الوظيفة؟"
+    },
+    {
+     "phrase": "Ik werk graag in een team.",
+     "pron_ar": "إك ڤيرك خراخ إن أُن تيم",
+     "meaning_ar": "أحب العمل ضمن فريق."
+    },
+    {
+     "phrase": "Ik kan volgende week al beginnen.",
+     "pron_ar": "إك كان ڤولخنده ڤيك أل بيخينن",
+     "meaning_ar": "يمكنني أن أبدأ في الأسبوع المقبل بالفعل."
+    },
+    {
+     "phrase": "Ik ben beschikbaar op maandag en dinsdag.",
+     "pron_ar": "إك بين بيشيكبار أوب مانداخ إن دينسداخ",
+     "meaning_ar": "أنا متاح يومي الاثنين والثلاثاء."
+    },
+    {
+     "phrase": "Krijg ik een reactie per e-mail?",
+     "pron_ar": "كرايخ إك أُن رياكسي بير إيميل؟",
+     "meaning_ar": "هل سأتلقى ردًا بالبريد الإلكتروني؟"
+    },
+    {
+     "phrase": "Bedankt voor het gesprek.",
+     "pron_ar": "بيدانكت فور هيت خيسبريك",
+     "meaning_ar": "شكرًا على المقابلة."
+    }
+   ],
+   "objectives_ar": [
+    "أن تتحدث عن خبرتك في مقابلة عمل",
+    "أن تسأل عن مهام الوظيفة وساعاتها",
+    "أن تطلب ردًا بعد المقابلة"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-01-solliciteren-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Kunt u mij meer vertellen over de functie?»؟",
+     "options": [
+      "شكرًا على المقابلة.",
+      "هل سأتلقى ردًا بالبريد الإلكتروني؟",
+      "لديّ ثلاث سنوات من الخبرة في هذا العمل.",
+      "هل يمكنك أن تخبرني أكثر عن الوظيفة؟"
+     ],
+     "answer_index": 3,
+     "explanation_ar": "«Kunt u mij meer vertellen over de functie?» تعني: هل يمكنك أن تخبرني أكثر عن الوظيفة؟ (النطق التقريبي: كونت أو ماي مير ڤيرتيلن أوڤر ده فونكسي؟)."
+    },
+    {
+     "id": "nl-a2-01-solliciteren-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «أنا متاح يومي الاثنين والثلاثاء.»؟",
+     "options": [
+      "Ik werk graag in een team.",
+      "Kunt u mij meer vertellen over de functie?",
+      "Krijg ik een reactie per e-mail?",
+      "Ik ben beschikbaar op maandag en dinsdag."
+     ],
+     "answer_index": 3,
+     "explanation_ar": "«Ik ben beschikbaar op maandag en dinsdag.» تعني: أنا متاح يومي الاثنين والثلاثاء. (النطق التقريبي: إك بين بيشيكبار أوب مانداخ إن دينسداخ)."
+    },
+    {
+     "id": "nl-a2-01-solliciteren-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik heb drie jaar ___ in dit werk.",
+     "options": [
+      "ervaring",
+      "functie",
+      "team",
+      "reactie"
+     ],
+     "answer_index": 0,
+     "answer": "ervaring",
+     "explanation_ar": "الخبرة بالهولندية: ervaring."
+    },
+    {
+     "id": "nl-a2-01-solliciteren-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik kan volgende ___ al beginnen.",
+     "options": [
+      "week",
+      "functie",
+      "team",
+      "reactie"
+     ],
+     "answer_index": 0,
+     "answer": "week",
+     "explanation_ar": "الأسبوع المقبل: volgende week."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-01-solliciteren-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Ik heb drie jaar ervaring in dit werk.»؟",
+      "options": [
+       "يمكنني أن أبدأ في الأسبوع المقبل بالفعل.",
+       "شكرًا على المقابلة.",
+       "هل يمكنك أن تخبرني أكثر عن الوظيفة؟",
+       "لديّ ثلاث سنوات من الخبرة في هذا العمل."
+      ],
+      "answer_index": 3,
+      "explanation_ar": "«Ik heb drie jaar ervaring in dit werk.» تعني: لديّ ثلاث سنوات من الخبرة في هذا العمل.."
+     },
+     {
+      "id": "nl-a2-01-solliciteren-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «أحب العمل ضمن فريق.»؟",
+      "options": [
+       "Bedankt voor het gesprek.",
+       "Krijg ik een reactie per e-mail?",
+       "Ik kan volgende week al beginnen.",
+       "Ik werk graag in een team."
+      ],
+      "answer_index": 3,
+      "explanation_ar": "«Ik werk graag in een team.» تعني: أحب العمل ضمن فريق.."
+     },
+     {
+      "id": "nl-a2-01-solliciteren-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Krijg ik een reactie per e-mail?»؟",
+      "options": [
+       "يمكنني أن أبدأ في الأسبوع المقبل بالفعل.",
+       "أحب العمل ضمن فريق.",
+       "شكرًا على المقابلة.",
+       "هل سأتلقى ردًا بالبريد الإلكتروني؟"
+      ],
+      "answer_index": 3,
+      "explanation_ar": "«Krijg ik een reactie per e-mail?» تعني: هل سأتلقى ردًا بالبريد الإلكتروني؟."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-02-contract-loon",
+   "title_ar": "العقد والراتب",
+   "level": "A2",
+   "unit": "work",
+   "items": [
+    {
+     "phrase": "Krijg ik een vast contract of een tijdelijk contract?",
+     "pron_ar": "كرايخ إك أُن ڤاست كونتراكت أوف أُن تايدليك كونتراكت؟",
+     "meaning_ar": "هل سأحصل على عقد دائم أم عقد مؤقت؟"
+    },
+    {
+     "phrase": "Hoeveel uur per week werk ik?",
+     "pron_ar": "هوڤيل أور بير ڤيك ڤيرك إك؟",
+     "meaning_ar": "كم ساعة أعمل في الأسبوع؟"
+    },
+    {
+     "phrase": "Wanneer wordt mijn loon betaald?",
+     "pron_ar": "ڤانير ڤورت ماين لون بيتالت؟",
+     "meaning_ar": "متى يُدفع راتبي؟"
+    },
+    {
+     "phrase": "Ik heb mijn loonstrook nog niet ontvangen.",
+     "pron_ar": "إك هيب ماين لونستروك نوخ نيت أونتفانغن",
+     "meaning_ar": "لم أتلقَّ قسيمة راتبي بعد."
+    },
+    {
+     "phrase": "Hoeveel vakantiedagen krijg ik per jaar?",
+     "pron_ar": "هوڤيل ڤاكانسيداخن كرايخ إك بير يار؟",
+     "meaning_ar": "كم يوم إجازة أحصل عليه في السنة؟"
+    },
+    {
+     "phrase": "Ik wil graag een vrije dag aanvragen.",
+     "pron_ar": "إك ڤيل خراخ أُن ڤرايه داخ آنڤراخن",
+     "meaning_ar": "أريد أن أطلب يوم إجازة."
+    },
+    {
+     "phrase": "Kunt u dit uitleggen in eenvoudig Nederlands?",
+     "pron_ar": "كونت أو ديت أوتليخن إن أينڤاودخ نيدرلاندس؟",
+     "meaning_ar": "هل يمكنك شرح هذا بهولندية بسيطة؟"
+    }
+   ],
+   "objectives_ar": [
+    "أن تسأل عن نوع العقد ومدته",
+    "أن تفهم الراتب وساعات العمل",
+    "أن تسأل عن أيام الإجازة"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-02-contract-loon-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Hoeveel uur per week werk ik?»؟",
+     "options": [
+      "كم يوم إجازة أحصل عليه في السنة؟",
+      "هل يمكنك شرح هذا بهولندية بسيطة؟",
+      "هل سأحصل على عقد دائم أم عقد مؤقت؟",
+      "كم ساعة أعمل في الأسبوع؟"
+     ],
+     "answer_index": 3,
+     "explanation_ar": "«Hoeveel uur per week werk ik?» تعني: كم ساعة أعمل في الأسبوع؟ (النطق التقريبي: هوڤيل أور بير ڤيك ڤيرك إك؟)."
+    },
+    {
+     "id": "nl-a2-02-contract-loon-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «كم يوم إجازة أحصل عليه في السنة؟»؟",
+     "options": [
+      "Hoeveel vakantiedagen krijg ik per jaar?",
+      "Ik wil graag een vrije dag aanvragen.",
+      "Ik heb mijn loonstrook nog niet ontvangen.",
+      "Wanneer wordt mijn loon betaald?"
+     ],
+     "answer_index": 0,
+     "explanation_ar": "«Hoeveel vakantiedagen krijg ik per jaar?» تعني: كم يوم إجازة أحصل عليه في السنة؟ (النطق التقريبي: هوڤيل ڤاكانسيداخن كرايخ إك بير يار؟)."
+    },
+    {
+     "id": "nl-a2-02-contract-loon-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Wanneer wordt mijn ___ betaald?",
+     "options": [
+      "contract",
+      "loon",
+      "week",
+      "dag"
+     ],
+     "answer_index": 1,
+     "answer": "loon",
+     "explanation_ar": "الراتب بالهولندية: loon (het loon)."
+    },
+    {
+     "id": "nl-a2-02-contract-loon-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik wil een vrije dag ___.",
+     "options": [
+      "aanvragen",
+      "betalen",
+      "ontvangen",
+      "uitleggen"
+     ],
+     "answer_index": 0,
+     "answer": "aanvragen",
+     "explanation_ar": "طلب الإجازة: aanvragen."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-02-contract-loon-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Krijg ik een vast contract of een tijdelijk contract?»؟",
+      "options": [
+       "كم ساعة أعمل في الأسبوع؟",
+       "أريد أن أطلب يوم إجازة.",
+       "هل سأحصل على عقد دائم أم عقد مؤقت؟",
+       "هل يمكنك شرح هذا بهولندية بسيطة؟"
+      ],
+      "answer_index": 2,
+      "explanation_ar": "«Krijg ik een vast contract of een tijdelijk contract?» تعني: هل سأحصل على عقد دائم أم عقد مؤقت؟."
+     },
+     {
+      "id": "nl-a2-02-contract-loon-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «متى يُدفع راتبي؟»؟",
+      "options": [
+       "Wanneer wordt mijn loon betaald?",
+       "Kunt u dit uitleggen in eenvoudig Nederlands?",
+       "Ik wil graag een vrije dag aanvragen.",
+       "Hoeveel uur per week werk ik?"
+      ],
+      "answer_index": 0,
+      "explanation_ar": "«Wanneer wordt mijn loon betaald?» تعني: متى يُدفع راتبي؟."
+     },
+     {
+      "id": "nl-a2-02-contract-loon-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Ik wil graag een vrije dag aanvragen.»؟",
+      "options": [
+       "كم ساعة أعمل في الأسبوع؟",
+       "أريد أن أطلب يوم إجازة.",
+       "كم يوم إجازة أحصل عليه في السنة؟",
+       "لم أتلقَّ قسيمة راتبي بعد."
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Ik wil graag een vrije dag aanvragen.» تعني: أريد أن أطلب يوم إجازة.."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-03-ziek-werk",
+   "title_ar": "المرض والغياب عن العمل",
+   "level": "A2",
+   "unit": "work",
+   "items": [
+    {
+     "phrase": "Ik ben ziek en kan vandaag niet werken.",
+     "pron_ar": "إك بين زيك إن كان ڤانداخ نيت ڤيركن",
+     "meaning_ar": "أنا مريض ولا أستطيع العمل اليوم."
+    },
+    {
+     "phrase": "Ik heb me vanochtend ziek gemeld.",
+     "pron_ar": "إك هيب مه ڤانوختند زيك خيميلت",
+     "meaning_ar": "أبلغت عن مرضي هذا الصباح."
+    },
+    {
+     "phrase": "Morgen voel ik me hopelijk beter.",
+     "pron_ar": "مورخن ڤول إك مه هوبليك بيتر",
+     "meaning_ar": "آمل أن أشعر بتحسن غدًا."
+    },
+    {
+     "phrase": "Er is een probleem met de planning.",
+     "pron_ar": "إر إس أُن بروبليم ميت ده بلانينغ",
+     "meaning_ar": "هناك مشكلة في جدول العمل."
+    },
+    {
+     "phrase": "Kunt u mijn dienst ruilen met een collega?",
+     "pron_ar": "كونت أو ماين دينست راويلن ميت أُن كوليخا؟",
+     "meaning_ar": "هل يمكنك تبديل ورديتي مع زميل؟"
+    },
+    {
+     "phrase": "Ik heb meer tijd nodig voor deze taak.",
+     "pron_ar": "إك هيب مير تايد نودخ فور ديزه تاك",
+     "meaning_ar": "أحتاج إلى وقتٍ أكثر لهذه المهمة."
+    },
+    {
+     "phrase": "Zullen we dit morgen bespreken?",
+     "pron_ar": "زولن ڤه ديت مورخن بيسبريكن؟",
+     "meaning_ar": "هل نناقش هذا غدًا؟"
+    }
+   ],
+   "objectives_ar": [
+    "أن تبلّغ عن مرضك بالطريقة الصحيحة",
+    "أن تتحدث مع مديرك عن مشكلة في العمل",
+    "أن تطلب تغيير جدولك"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-03-ziek-werk-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Ik heb me vanochtend ziek gemeld.»؟",
+     "options": [
+      "أبلغت عن مرضي هذا الصباح.",
+      "هل نناقش هذا غدًا؟",
+      "هل يمكنك تبديل ورديتي مع زميل؟",
+      "هناك مشكلة في جدول العمل."
+     ],
+     "answer_index": 0,
+     "explanation_ar": "«Ik heb me vanochtend ziek gemeld.» تعني: أبلغت عن مرضي هذا الصباح. (النطق التقريبي: إك هيب مه ڤانوختند زيك خيميلت)."
+    },
+    {
+     "id": "nl-a2-03-ziek-werk-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «هل يمكنك تبديل ورديتي مع زميل؟»؟",
+     "options": [
+      "Ik heb meer tijd nodig voor deze taak.",
+      "Ik ben ziek en kan vandaag niet werken.",
+      "Kunt u mijn dienst ruilen met een collega?",
+      "Morgen voel ik me hopelijk beter."
+     ],
+     "answer_index": 2,
+     "explanation_ar": "«Kunt u mijn dienst ruilen met een collega?» تعني: هل يمكنك تبديل ورديتي مع زميل؟ (النطق التقريبي: كونت أو ماين دينست راويلن ميت أُن كوليخا؟)."
+    },
+    {
+     "id": "nl-a2-03-ziek-werk-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik heb me ziek ___.",
+     "options": [
+      "gemeld",
+      "gewerkt",
+      "geruild",
+      "besproken"
+     ],
+     "answer_index": 0,
+     "answer": "gemeld",
+     "explanation_ar": "الإبلاغ عن المرض: zich ziek melden."
+    },
+    {
+     "id": "nl-a2-03-ziek-werk-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Er is een probleem met de ___.",
+     "options": [
+      "taak",
+      "planning",
+      "collega",
+      "dienst"
+     ],
+     "answer_index": 1,
+     "answer": "planning",
+     "explanation_ar": "جدول العمل: de planning."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-03-ziek-werk-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Ik ben ziek en kan vandaag niet werken.»؟",
+      "options": [
+       "هل يمكنك تبديل ورديتي مع زميل؟",
+       "أبلغت عن مرضي هذا الصباح.",
+       "آمل أن أشعر بتحسن غدًا.",
+       "أنا مريض ولا أستطيع العمل اليوم."
+      ],
+      "answer_index": 3,
+      "explanation_ar": "«Ik ben ziek en kan vandaag niet werken.» تعني: أنا مريض ولا أستطيع العمل اليوم.."
+     },
+     {
+      "id": "nl-a2-03-ziek-werk-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «آمل أن أشعر بتحسن غدًا.»؟",
+      "options": [
+       "Morgen voel ik me hopelijk beter.",
+       "Ik heb meer tijd nodig voor deze taak.",
+       "Ik heb me vanochtend ziek gemeld.",
+       "Kunt u mijn dienst ruilen met een collega?"
+      ],
+      "answer_index": 0,
+      "explanation_ar": "«Morgen voel ik me hopelijk beter.» تعني: آمل أن أشعر بتحسن غدًا.."
+     },
+     {
+      "id": "nl-a2-03-ziek-werk-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Ik heb meer tijd nodig voor deze taak.»؟",
+      "options": [
+       "أحتاج إلى وقتٍ أكثر لهذه المهمة.",
+       "آمل أن أشعر بتحسن غدًا.",
+       "هناك مشكلة في جدول العمل.",
+       "أنا مريض ولا أستطيع العمل اليوم."
+      ],
+      "answer_index": 0,
+      "explanation_ar": "«Ik heb meer tijd nodig voor deze taak.» تعني: أحتاج إلى وقتٍ أكثر لهذه المهمة.."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-04-huisarts-klachten",
+   "title_ar": "عند طبيب الأسرة: الشكاوى",
+   "level": "A2",
+   "unit": "health",
+   "items": [
+    {
+     "phrase": "Ik heb al drie dagen pijn in mijn rug.",
+     "pron_ar": "إك هيب أل دري داخن باين إن ماين روخ",
+     "meaning_ar": "عندي ألم في ظهري منذ ثلاثة أيام."
+    },
+    {
+     "phrase": "De pijn wordt erger als ik loop.",
+     "pron_ar": "ده باين ڤورت إرخر ألس إك لوب",
+     "meaning_ar": "يزداد الألم عندما أمشي."
+    },
+    {
+     "phrase": "Ik slaap slecht door de pijn.",
+     "pron_ar": "إك سلاب سليخت دور ده باين",
+     "meaning_ar": "أنام بشكل سيئ بسبب الألم."
+    },
+    {
+     "phrase": "Moet ik naar het ziekenhuis?",
+     "pron_ar": "موت إك نار هيت زيكنهاوس؟",
+     "meaning_ar": "هل يجب أن أذهب إلى المستشفى؟"
+    },
+    {
+     "phrase": "Kunt u mij doorverwijzen naar een specialist?",
+     "pron_ar": "كونت أو ماي دورڤيرڤايزن نار أُن سبيسياليست؟",
+     "meaning_ar": "هل يمكنك تحويلي إلى أخصائي؟"
+    },
+    {
+     "phrase": "Wanneer moet ik terugkomen?",
+     "pron_ar": "ڤانير موت إك تروخكومن؟",
+     "meaning_ar": "متى يجب أن أعود؟"
+    },
+    {
+     "phrase": "Wat kan ik zelf doen tegen de pijn?",
+     "pron_ar": "ڤات كان إك زيلف دون تيخن ده باين؟",
+     "meaning_ar": "ما الذي يمكنني فعله بنفسي لتخفيف الألم؟"
+    }
+   ],
+   "objectives_ar": [
+    "أن تصف أعراضك بدقة للطبيب",
+    "أن تقول منذ متى تشعر بالألم",
+    "أن تسأل عن الخطوة التالية"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-04-huisarts-klachten-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «De pijn wordt erger als ik loop.»؟",
+     "options": [
+      "أنام بشكل سيئ بسبب الألم.",
+      "هل يمكنك تحويلي إلى أخصائي؟",
+      "متى يجب أن أعود؟",
+      "يزداد الألم عندما أمشي."
+     ],
+     "answer_index": 3,
+     "explanation_ar": "«De pijn wordt erger als ik loop.» تعني: يزداد الألم عندما أمشي. (النطق التقريبي: ده باين ڤورت إرخر ألس إك لوب)."
+    },
+    {
+     "id": "nl-a2-04-huisarts-klachten-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «هل يمكنك تحويلي إلى أخصائي؟»؟",
+     "options": [
+      "Moet ik naar het ziekenhuis?",
+      "Kunt u mij doorverwijzen naar een specialist?",
+      "De pijn wordt erger als ik loop.",
+      "Wat kan ik zelf doen tegen de pijn?"
+     ],
+     "answer_index": 1,
+     "explanation_ar": "«Kunt u mij doorverwijzen naar een specialist?» تعني: هل يمكنك تحويلي إلى أخصائي؟ (النطق التقريبي: كونت أو ماي دورڤيرڤايزن نار أُن سبيسياليست؟)."
+    },
+    {
+     "id": "nl-a2-04-huisarts-klachten-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik heb pijn in mijn ___.",
+     "options": [
+      "rug",
+      "pijn",
+      "dagen",
+      "loop"
+     ],
+     "answer_index": 0,
+     "answer": "rug",
+     "explanation_ar": "الظهر بالهولندية: de rug."
+    },
+    {
+     "id": "nl-a2-04-huisarts-klachten-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Kunt u mij ___ naar een specialist?",
+     "options": [
+      "terugkomen",
+      "doorverwijzen",
+      "slapen",
+      "lopen"
+     ],
+     "answer_index": 1,
+     "answer": "doorverwijzen",
+     "explanation_ar": "التحويل إلى أخصائي: doorverwijzen."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-04-huisarts-klachten-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Ik heb al drie dagen pijn in mijn rug.»؟",
+      "options": [
+       "هل يمكنك تحويلي إلى أخصائي؟",
+       "يزداد الألم عندما أمشي.",
+       "متى يجب أن أعود؟",
+       "عندي ألم في ظهري منذ ثلاثة أيام."
+      ],
+      "answer_index": 3,
+      "explanation_ar": "«Ik heb al drie dagen pijn in mijn rug.» تعني: عندي ألم في ظهري منذ ثلاثة أيام.."
+     },
+     {
+      "id": "nl-a2-04-huisarts-klachten-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «أنام بشكل سيئ بسبب الألم.»؟",
+      "options": [
+       "De pijn wordt erger als ik loop.",
+       "Ik slaap slecht door de pijn.",
+       "Moet ik naar het ziekenhuis?",
+       "Wat kan ik zelf doen tegen de pijn?"
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Ik slaap slecht door de pijn.» تعني: أنام بشكل سيئ بسبب الألم.."
+     },
+     {
+      "id": "nl-a2-04-huisarts-klachten-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Wanneer moet ik terugkomen?»؟",
+      "options": [
+       "عندي ألم في ظهري منذ ثلاثة أيام.",
+       "هل يجب أن أذهب إلى المستشفى؟",
+       "متى يجب أن أعود؟",
+       "ما الذي يمكنني فعله بنفسي لتخفيف الألم؟"
+      ],
+      "answer_index": 2,
+      "explanation_ar": "«Wanneer moet ik terugkomen?» تعني: متى يجب أن أعود؟."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-05-medicijnen",
+   "title_ar": "الأدوية والوصفة",
+   "level": "A2",
+   "unit": "health",
+   "items": [
+    {
+     "phrase": "Hoe vaak per dag moet ik dit medicijn innemen?",
+     "pron_ar": "هو ڤاك بير داخ موت إك ديت ميديساين نيمن؟",
+     "meaning_ar": "كم مرة في اليوم يجب أن آخذ هذا الدواء؟"
+    },
+    {
+     "phrase": "Moet ik het voor of na het eten innemen?",
+     "pron_ar": "موت إك هيت فور أوف نا هيت إيتن نيمن؟",
+     "meaning_ar": "هل يجب أن آخذه قبل الأكل أم بعده؟"
+    },
+    {
+     "phrase": "Zijn er bijwerkingen?",
+     "pron_ar": "زاين إر بايڤيركينغن؟",
+     "meaning_ar": "هل هناك آثار جانبية؟"
+    },
+    {
+     "phrase": "Ik krijg hoofdpijn van dit medicijn.",
+     "pron_ar": "إك كرايخ هوفتباين ڤان ديت ميديساين",
+     "meaning_ar": "يصيبني صداع من هذا الدواء."
+    },
+    {
+     "phrase": "Mijn medicijnen zijn bijna op.",
+     "pron_ar": "ماين ميديساينن زاين باينا أوب",
+     "meaning_ar": "أدويتي أوشكت على النفاد."
+    },
+    {
+     "phrase": "Kan ik een herhaalrecept krijgen?",
+     "pron_ar": "كان إك أُن هيرهالريسيبت كرايخن؟",
+     "meaning_ar": "هل يمكنني الحصول على وصفة طبية مُجدَّدة؟"
+    },
+    {
+     "phrase": "Dit medicijn helpt niet tegen de pijn.",
+     "pron_ar": "ديت ميديساين هيلبت نيت تيخن ده باين",
+     "meaning_ar": "هذا الدواء لا يخفف الألم."
+    }
+   ],
+   "objectives_ar": [
+    "أن تفهم كيفية تناول الدواء",
+    "أن تسأل عن الآثار الجانبية",
+    "أن تطلب تجديد الوصفة"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-05-medicijnen-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Moet ik het voor of na het eten innemen?»؟",
+     "options": [
+      "كم مرة في اليوم يجب أن آخذ هذا الدواء؟",
+      "هذا الدواء لا يخفف الألم.",
+      "هل يجب أن آخذه قبل الأكل أم بعده؟",
+      "يصيبني صداع من هذا الدواء."
+     ],
+     "answer_index": 2,
+     "explanation_ar": "«Moet ik het voor of na het eten innemen?» تعني: هل يجب أن آخذه قبل الأكل أم بعده؟ (النطق التقريبي: موت إك هيت فور أوف نا هيت إيتن نيمن؟)."
+    },
+    {
+     "id": "nl-a2-05-medicijnen-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «أدويتي أوشكت على النفاد.»؟",
+     "options": [
+      "Moet ik het voor of na het eten innemen?",
+      "Zijn er bijwerkingen?",
+      "Mijn medicijnen zijn bijna op.",
+      "Hoe vaak per dag moet ik dit medicijn innemen?"
+     ],
+     "answer_index": 2,
+     "explanation_ar": "«Mijn medicijnen zijn bijna op.» تعني: أدويتي أوشكت على النفاد. (النطق التقريبي: ماين ميديساينن زاين باينا أوب)."
+    },
+    {
+     "id": "nl-a2-05-medicijnen-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Hoe vaak moet ik dit ___ nemen?",
+     "options": [
+      "recept",
+      "medicijn",
+      "eten",
+      "dag"
+     ],
+     "answer_index": 1,
+     "answer": "medicijn",
+     "explanation_ar": "الدواء بالهولندية: het medicijn."
+    },
+    {
+     "id": "nl-a2-05-medicijnen-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik krijg ___ van dit medicijn.",
+     "options": [
+      "bijna",
+      "hoofdpijn",
+      "erger",
+      "slecht"
+     ],
+     "answer_index": 1,
+     "answer": "hoofdpijn",
+     "explanation_ar": "الصداع بالهولندية: hoofdpijn."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-05-medicijnen-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Hoe vaak per dag moet ik dit medicijn innemen?»؟",
+      "options": [
+       "أدويتي أوشكت على النفاد.",
+       "كم مرة في اليوم يجب أن آخذ هذا الدواء؟",
+       "يصيبني صداع من هذا الدواء.",
+       "هل يجب أن آخذه قبل الأكل أم بعده؟"
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Hoe vaak per dag moet ik dit medicijn innemen?» تعني: كم مرة في اليوم يجب أن آخذ هذا الدواء؟."
+     },
+     {
+      "id": "nl-a2-05-medicijnen-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «هل هناك آثار جانبية؟»؟",
+      "options": [
+       "Ik krijg hoofdpijn van dit medicijn.",
+       "Zijn er bijwerkingen?",
+       "Hoe vaak per dag moet ik dit medicijn innemen?",
+       "Mijn medicijnen zijn bijna op."
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Zijn er bijwerkingen?» تعني: هل هناك آثار جانبية؟."
+     },
+     {
+      "id": "nl-a2-05-medicijnen-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Kan ik een herhaalrecept krijgen?»؟",
+      "options": [
+       "هذا الدواء لا يخفف الألم.",
+       "أدويتي أوشكت على النفاد.",
+       "هل يمكنني الحصول على وصفة طبية مُجدَّدة؟",
+       "هل يجب أن آخذه قبل الأكل أم بعده؟"
+      ],
+      "answer_index": 2,
+      "explanation_ar": "«Kan ik een herhaalrecept krijgen?» تعني: هل يمكنني الحصول على وصفة طبية مُجدَّدة؟."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-06-verzekering-zorg",
+   "title_ar": "التأمين الصحي والرعاية",
+   "level": "A2",
+   "unit": "health",
+   "items": [
+    {
+     "phrase": "Wordt dit vergoed door mijn verzekering?",
+     "pron_ar": "ڤورت ديت ڤيرخوت دور ماين ڤيرزيكرينغ؟",
+     "meaning_ar": "هل يغطي تأميني هذا؟"
+    },
+    {
+     "phrase": "Wat is mijn eigen risico?",
+     "pron_ar": "ڤات إس ماين آيخن ريسيكو؟",
+     "meaning_ar": "ما هو مبلغ التحمل الذاتي الخاص بي؟"
+    },
+    {
+     "phrase": "Ik wil een afspraak maken bij de tandarts.",
+     "pron_ar": "إك ڤيل أُن أفسبـراك ماكن باي ده تاندارتس",
+     "meaning_ar": "أريد حجز موعد عند طبيب الأسنان."
+    },
+    {
+     "phrase": "Mijn kies doet pijn als ik iets kouds drink.",
+     "pron_ar": "ماين كيس دوت باين ألس إك إيتس كاوتس درينك",
+     "meaning_ar": "يؤلمني ضرسي عندما أشرب شيئًا باردًا."
+    },
+    {
+     "phrase": "Kunt u de rekening naar mijn verzekering sturen?",
+     "pron_ar": "كونت أو ده ريكينينغ نار ماين ڤيرزيكرينغ ستورن؟",
+     "meaning_ar": "هل يمكنك إرسال الفاتورة إلى شركة تأميني؟"
+    },
+    {
+     "phrase": "Ik heb een verwijzing van de huisarts.",
+     "pron_ar": "إك هيب أُن ڤيرڤايزينغ ڤان ده هاوسارتس",
+     "meaning_ar": "عندي تحويل من طبيب الأسرة."
+    },
+    {
+     "phrase": "Hoe lang is de wachtlijst?",
+     "pron_ar": "هو لانغ إس ده ڤاخت لايست؟",
+     "meaning_ar": "ما مدة قائمة الانتظار؟"
+    }
+   ],
+   "objectives_ar": [
+    "أن تسأل عما يغطيه التأمين",
+    "أن تفهم مبلغ التحمل الذاتي",
+    "أن تحجز موعدًا عند طبيب الأسنان"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-06-verzekering-zorg-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Wat is mijn eigen risico?»؟",
+     "options": [
+      "ما مدة قائمة الانتظار؟",
+      "ما هو مبلغ التحمل الذاتي الخاص بي؟",
+      "عندي تحويل من طبيب الأسرة.",
+      "يؤلمني ضرسي عندما أشرب شيئًا باردًا."
+     ],
+     "answer_index": 1,
+     "explanation_ar": "«Wat is mijn eigen risico?» تعني: ما هو مبلغ التحمل الذاتي الخاص بي؟ (النطق التقريبي: ڤات إس ماين آيخن ريسيكو؟)."
+    },
+    {
+     "id": "nl-a2-06-verzekering-zorg-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «هل يمكنك إرسال الفاتورة إلى شركة تأميني؟»؟",
+     "options": [
+      "Wat is mijn eigen risico?",
+      "Kunt u de rekening naar mijn verzekering sturen?",
+      "Ik wil een afspraak maken bij de tandarts.",
+      "Hoe lang is de wachtlijst?"
+     ],
+     "answer_index": 1,
+     "explanation_ar": "«Kunt u de rekening naar mijn verzekering sturen?» تعني: هل يمكنك إرسال الفاتورة إلى شركة تأميني؟ (النطق التقريبي: كونت أو ده ريكينينغ نار ماين ڤيرزيكرينغ ستورن؟)."
+    },
+    {
+     "id": "nl-a2-06-verzekering-zorg-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Wordt dit ___ door mijn verzekering?",
+     "options": [
+      "vergoed",
+      "gemaakt",
+      "gestuurd",
+      "gedaan"
+     ],
+     "answer_index": 0,
+     "answer": "vergoed",
+     "explanation_ar": "التغطية التأمينية: vergoed worden."
+    },
+    {
+     "id": "nl-a2-06-verzekering-zorg-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik heb een ___ van de huisarts.",
+     "options": [
+      "rekening",
+      "verwijzing",
+      "wachtlijst",
+      "kies"
+     ],
+     "answer_index": 1,
+     "answer": "verwijzing",
+     "explanation_ar": "التحويل الطبي: de verwijzing."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-06-verzekering-zorg-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Wordt dit vergoed door mijn verzekering?»؟",
+      "options": [
+       "ما هو مبلغ التحمل الذاتي الخاص بي؟",
+       "هل يغطي تأميني هذا؟",
+       "ما مدة قائمة الانتظار؟",
+       "يؤلمني ضرسي عندما أشرب شيئًا باردًا."
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Wordt dit vergoed door mijn verzekering?» تعني: هل يغطي تأميني هذا؟."
+     },
+     {
+      "id": "nl-a2-06-verzekering-zorg-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «أريد حجز موعد عند طبيب الأسنان.»؟",
+      "options": [
+       "Kunt u de rekening naar mijn verzekering sturen?",
+       "Wordt dit vergoed door mijn verzekering?",
+       "Ik wil een afspraak maken bij de tandarts.",
+       "Wat is mijn eigen risico?"
+      ],
+      "answer_index": 2,
+      "explanation_ar": "«Ik wil een afspraak maken bij de tandarts.» تعني: أريد حجز موعد عند طبيب الأسنان.."
+     },
+     {
+      "id": "nl-a2-06-verzekering-zorg-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Ik heb een verwijzing van de huisarts.»؟",
+      "options": [
+       "هل يمكنك إرسال الفاتورة إلى شركة تأميني؟",
+       "أريد حجز موعد عند طبيب الأسنان.",
+       "عندي تحويل من طبيب الأسرة.",
+       "هل يغطي تأميني هذا؟"
+      ],
+      "answer_index": 2,
+      "explanation_ar": "«Ik heb een verwijzing van de huisarts.» تعني: عندي تحويل من طبيب الأسرة.."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-07-inschrijven-brp",
+   "title_ar": "التسجيل في البلدية",
+   "level": "A2",
+   "unit": "municipality",
+   "items": [
+    {
+     "phrase": "Ik heb een afspraak om me in te schrijven.",
+     "pron_ar": "إك هيب أُن أفسبـراك أوم مه إن ته سخرايڤن",
+     "meaning_ar": "عندي موعد لتسجيل نفسي."
+    },
+    {
+     "phrase": "Welke documenten moet ik meenemen?",
+     "pron_ar": "ڤيلكه دوكومينتن موت إك مينيمن؟",
+     "meaning_ar": "ما الوثائق التي يجب أن أحضرها؟"
+    },
+    {
+     "phrase": "Wat is mijn burgerservicenummer?",
+     "pron_ar": "ڤات إس ماين بورخرسيرڤيسنومر؟",
+     "meaning_ar": "ما هو رقم الخدمة المدنية الخاص بي؟"
+    },
+    {
+     "phrase": "Ik ben verhuisd naar een nieuw adres.",
+     "pron_ar": "إك بين ڤيرهاوست نار أُن نيو أدريس",
+     "meaning_ar": "انتقلت إلى عنوان جديد."
+    },
+    {
+     "phrase": "Moet ik de verhuizing binnen vijf dagen doorgeven?",
+     "pron_ar": "موت إك ده ڤيرهاوزينغ بينن ڤايف داخن دورخيڤن؟",
+     "meaning_ar": "هل يجب أن أبلّغ عن الانتقال خلال خمسة أيام؟"
+    },
+    {
+     "phrase": "Kunt u mij een uittreksel geven?",
+     "pron_ar": "كونت أو ماي أُن أوتتريكسل خيڤن؟",
+     "meaning_ar": "هل يمكنك إعطائي مستخرجًا رسميًا؟"
+    },
+    {
+     "phrase": "Mijn kind is geboren in Nederland.",
+     "pron_ar": "ماين كينت إس خيبورن إن نيدرلاند",
+     "meaning_ar": "وُلد طفلي في هولندا."
+    }
+   ],
+   "objectives_ar": [
+    "أن تسجّل نفسك في سجل البلدية",
+    "أن تسأل عن رقم الخدمة المدنية",
+    "أن تبلّغ عن تغيير عنوانك"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-07-inschrijven-brp-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Welke documenten moet ik meenemen?»؟",
+     "options": [
+      "هل يمكنك إعطائي مستخرجًا رسميًا؟",
+      "انتقلت إلى عنوان جديد.",
+      "ما هو رقم الخدمة المدنية الخاص بي؟",
+      "ما الوثائق التي يجب أن أحضرها؟"
+     ],
+     "answer_index": 3,
+     "explanation_ar": "«Welke documenten moet ik meenemen?» تعني: ما الوثائق التي يجب أن أحضرها؟ (النطق التقريبي: ڤيلكه دوكومينتن موت إك مينيمن؟)."
+    },
+    {
+     "id": "nl-a2-07-inschrijven-brp-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «هل يجب أن أبلّغ عن الانتقال خلال خمسة أيام؟»؟",
+     "options": [
+      "Kunt u mij een uittreksel geven?",
+      "Wat is mijn burgerservicenummer?",
+      "Moet ik de verhuizing binnen vijf dagen doorgeven?",
+      "Welke documenten moet ik meenemen?"
+     ],
+     "answer_index": 2,
+     "explanation_ar": "«Moet ik de verhuizing binnen vijf dagen doorgeven?» تعني: هل يجب أن أبلّغ عن الانتقال خلال خمسة أيام؟ (النطق التقريبي: موت إك ده ڤيرهاوزينغ بينن ڤايف داخن دورخيڤن؟)."
+    },
+    {
+     "id": "nl-a2-07-inschrijven-brp-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik heb een afspraak om me in te ___.",
+     "options": [
+      "schrijven",
+      "verhuizen",
+      "nemen",
+      "geven"
+     ],
+     "answer_index": 0,
+     "answer": "schrijven",
+     "explanation_ar": "التسجيل: zich inschrijven."
+    },
+    {
+     "id": "nl-a2-07-inschrijven-brp-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik ben ___ naar een nieuw adres.",
+     "options": [
+      "geboren",
+      "verhuisd",
+      "ingeschreven",
+      "doorgegeven"
+     ],
+     "answer_index": 1,
+     "answer": "verhuisd",
+     "explanation_ar": "الانتقال: verhuisd."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-07-inschrijven-brp-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Ik heb een afspraak om me in te schrijven.»؟",
+      "options": [
+       "ما الوثائق التي يجب أن أحضرها؟",
+       "وُلد طفلي في هولندا.",
+       "هل يجب أن أبلّغ عن الانتقال خلال خمسة أيام؟",
+       "عندي موعد لتسجيل نفسي."
+      ],
+      "answer_index": 3,
+      "explanation_ar": "«Ik heb een afspraak om me in te schrijven.» تعني: عندي موعد لتسجيل نفسي.."
+     },
+     {
+      "id": "nl-a2-07-inschrijven-brp-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «ما هو رقم الخدمة المدنية الخاص بي؟»؟",
+      "options": [
+       "Ik heb een afspraak om me in te schrijven.",
+       "Wat is mijn burgerservicenummer?",
+       "Moet ik de verhuizing binnen vijf dagen doorgeven?",
+       "Ik ben verhuisd naar een nieuw adres."
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Wat is mijn burgerservicenummer?» تعني: ما هو رقم الخدمة المدنية الخاص بي؟."
+     },
+     {
+      "id": "nl-a2-07-inschrijven-brp-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Kunt u mij een uittreksel geven?»؟",
+      "options": [
+       "هل يمكنك إعطائي مستخرجًا رسميًا؟",
+       "عندي موعد لتسجيل نفسي.",
+       "ما الوثائق التي يجب أن أحضرها؟",
+       "انتقلت إلى عنوان جديد."
+      ],
+      "answer_index": 0,
+      "explanation_ar": "«Kunt u mij een uittreksel geven?» تعني: هل يمكنك إعطائي مستخرجًا رسميًا؟."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-08-digid-brieven",
+   "title_ar": "DigiD والرسائل الرسمية",
+   "level": "A2",
+   "unit": "municipality",
+   "items": [
+    {
+     "phrase": "Ik heb een brief gekregen van de Belastingdienst.",
+     "pron_ar": "إك هيب أُن بريف خيكريخن ڤان ده بيلاستينغدينست",
+     "meaning_ar": "تلقيت رسالة من مصلحة الضرائب."
+    },
+    {
+     "phrase": "Ik begrijp deze brief niet goed.",
+     "pron_ar": "إك بيخرايب ديزه بريف نيت خوت",
+     "meaning_ar": "لا أفهم هذه الرسالة جيدًا."
+    },
+    {
+     "phrase": "Voor welke datum moet ik reageren?",
+     "pron_ar": "فور ڤيلكه داتوم موت إك رياخيرن؟",
+     "meaning_ar": "قبل أي تاريخ يجب أن أرد؟"
+    },
+    {
+     "phrase": "Hoe activeer ik mijn DigiD?",
+     "pron_ar": "هو أكتيڤير إك ماين ديخيد؟",
+     "meaning_ar": "كيف أفعّل حساب DigiD الخاص بي؟"
+    },
+    {
+     "phrase": "Ik ben mijn wachtwoord vergeten.",
+     "pron_ar": "إك بين ماين ڤاختڤورت ڤيرخيتن",
+     "meaning_ar": "نسيت كلمة المرور الخاصة بي."
+    },
+    {
+     "phrase": "Kan ik dit ook op papier invullen?",
+     "pron_ar": "كان إك ديت أوك أوب بابير إنڤولن؟",
+     "meaning_ar": "هل يمكنني ملء هذا على الورق أيضًا؟"
+    },
+    {
+     "phrase": "Kunt u mij helpen met dit formulier?",
+     "pron_ar": "كونت أو ماي هيلبن ميت ديت فورمولير؟",
+     "meaning_ar": "هل يمكنك مساعدتي في هذا النموذج؟"
+    }
+   ],
+   "objectives_ar": [
+    "أن تفعّل حساب DigiD",
+    "أن تطلب شرح رسالة رسمية",
+    "أن تسأل عن الموعد النهائي للرد"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-08-digid-brieven-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Ik begrijp deze brief niet goed.»؟",
+     "options": [
+      "تلقيت رسالة من مصلحة الضرائب.",
+      "لا أفهم هذه الرسالة جيدًا.",
+      "هل يمكنني ملء هذا على الورق أيضًا؟",
+      "هل يمكنك مساعدتي في هذا النموذج؟"
+     ],
+     "answer_index": 1,
+     "explanation_ar": "«Ik begrijp deze brief niet goed.» تعني: لا أفهم هذه الرسالة جيدًا. (النطق التقريبي: إك بيخرايب ديزه بريف نيت خوت)."
+    },
+    {
+     "id": "nl-a2-08-digid-brieven-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «نسيت كلمة المرور الخاصة بي.»؟",
+     "options": [
+      "Ik heb een brief gekregen van de Belastingdienst.",
+      "Voor welke datum moet ik reageren?",
+      "Ik ben mijn wachtwoord vergeten.",
+      "Kan ik dit ook op papier invullen?"
+     ],
+     "answer_index": 2,
+     "explanation_ar": "«Ik ben mijn wachtwoord vergeten.» تعني: نسيت كلمة المرور الخاصة بي. (النطق التقريبي: إك بين ماين ڤاختڤورت ڤيرخيتن)."
+    },
+    {
+     "id": "nl-a2-08-digid-brieven-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik heb een ___ gekregen van de Belastingdienst.",
+     "options": [
+      "brief",
+      "datum",
+      "formulier",
+      "wachtwoord"
+     ],
+     "answer_index": 0,
+     "answer": "brief",
+     "explanation_ar": "الرسالة الرسمية: de brief."
+    },
+    {
+     "id": "nl-a2-08-digid-brieven-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Voor welke datum moet ik ___?",
+     "options": [
+      "invullen",
+      "reageren",
+      "activeren",
+      "vergeten"
+     ],
+     "answer_index": 1,
+     "answer": "reageren",
+     "explanation_ar": "الرد قبل الموعد: reageren."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-08-digid-brieven-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Ik heb een brief gekregen van de Belastingdienst.»؟",
+      "options": [
+       "كيف أفعّل حساب DigiD الخاص بي؟",
+       "تلقيت رسالة من مصلحة الضرائب.",
+       "قبل أي تاريخ يجب أن أرد؟",
+       "هل يمكنني ملء هذا على الورق أيضًا؟"
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Ik heb een brief gekregen van de Belastingdienst.» تعني: تلقيت رسالة من مصلحة الضرائب.."
+     },
+     {
+      "id": "nl-a2-08-digid-brieven-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «قبل أي تاريخ يجب أن أرد؟»؟",
+      "options": [
+       "Kunt u mij helpen met dit formulier?",
+       "Ik heb een brief gekregen van de Belastingdienst.",
+       "Hoe activeer ik mijn DigiD?",
+       "Voor welke datum moet ik reageren?"
+      ],
+      "answer_index": 3,
+      "explanation_ar": "«Voor welke datum moet ik reageren?» تعني: قبل أي تاريخ يجب أن أرد؟."
+     },
+     {
+      "id": "nl-a2-08-digid-brieven-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Kan ik dit ook op papier invullen?»؟",
+      "options": [
+       "نسيت كلمة المرور الخاصة بي.",
+       "كيف أفعّل حساب DigiD الخاص بي؟",
+       "هل يمكنني ملء هذا على الورق أيضًا؟",
+       "قبل أي تاريخ يجب أن أرد؟"
+      ],
+      "answer_index": 2,
+      "explanation_ar": "«Kan ik dit ook op papier invullen?» تعني: هل يمكنني ملء هذا على الورق أيضًا؟."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-09-toeslagen-vergunning",
+   "title_ar": "البدلات والتصاريح",
+   "level": "A2",
+   "unit": "municipality",
+   "items": [
+    {
+     "phrase": "Heb ik recht op huurtoeslag?",
+     "pron_ar": "هيب إك ريخت أوب هورتوسلاخ؟",
+     "meaning_ar": "هل لي حق في بدل الإيجار؟"
+    },
+    {
+     "phrase": "Hoe vraag ik zorgtoeslag aan?",
+     "pron_ar": "هو ڤراخ إك زورختوسلاخ آن؟",
+     "meaning_ar": "كيف أطلب بدل الرعاية الصحية؟"
+    },
+    {
+     "phrase": "Mijn inkomen is veranderd.",
+     "pron_ar": "ماين إنكومن إس ڤيرانديرد",
+     "meaning_ar": "تغيّر دخلي."
+    },
+    {
+     "phrase": "Wanneer verloopt mijn verblijfsvergunning?",
+     "pron_ar": "ڤانير ڤيرلوبت ماين ڤيربلايفسڤيرخونينغ؟",
+     "meaning_ar": "متى ينتهي تصريح إقامتي؟"
+    },
+    {
+     "phrase": "Ik wil mijn vergunning verlengen.",
+     "pron_ar": "إك ڤيل ماين ڤيرخونينغ ڤيرلينغن",
+     "meaning_ar": "أريد تمديد تصريحي."
+    },
+    {
+     "phrase": "Welke papieren heeft de IND nodig?",
+     "pron_ar": "ڤيلكه بابيرن هيفت ده إي إن دي نودخ؟",
+     "meaning_ar": "ما الأوراق التي تحتاج إليها دائرة الهجرة؟"
+    },
+    {
+     "phrase": "Krijg ik een brief als er een beslissing is?",
+     "pron_ar": "كرايخ إك أُن بريف ألس إر أُن بيسليسينغ إس؟",
+     "meaning_ar": "هل سأتلقى رسالة عندما يصدر قرار؟"
+    }
+   ],
+   "objectives_ar": [
+    "أن تسأل عن بدل الإيجار والرعاية",
+    "أن تسأل عن تصريح الإقامة",
+    "أن تطلب مساعدة في الطلب"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-09-toeslagen-vergunning-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Hoe vraag ik zorgtoeslag aan?»؟",
+     "options": [
+      "كيف أطلب بدل الرعاية الصحية؟",
+      "ما الأوراق التي تحتاج إليها دائرة الهجرة؟",
+      "متى ينتهي تصريح إقامتي؟",
+      "تغيّر دخلي."
+     ],
+     "answer_index": 0,
+     "explanation_ar": "«Hoe vraag ik zorgtoeslag aan?» تعني: كيف أطلب بدل الرعاية الصحية؟ (النطق التقريبي: هو ڤراخ إك زورختوسلاخ آن؟)."
+    },
+    {
+     "id": "nl-a2-09-toeslagen-vergunning-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «أريد تمديد تصريحي.»؟",
+     "options": [
+      "Heb ik recht op huurtoeslag?",
+      "Ik wil mijn vergunning verlengen.",
+      "Hoe vraag ik zorgtoeslag aan?",
+      "Mijn inkomen is veranderd."
+     ],
+     "answer_index": 1,
+     "explanation_ar": "«Ik wil mijn vergunning verlengen.» تعني: أريد تمديد تصريحي. (النطق التقريبي: إك ڤيل ماين ڤيرخونينغ ڤيرلينغن)."
+    },
+    {
+     "id": "nl-a2-09-toeslagen-vergunning-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Heb ik ___ op huurtoeslag?",
+     "options": [
+      "recht",
+      "inkomen",
+      "brief",
+      "papieren"
+     ],
+     "answer_index": 0,
+     "answer": "recht",
+     "explanation_ar": "الحق في شيء: recht hebben op."
+    },
+    {
+     "id": "nl-a2-09-toeslagen-vergunning-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Ik wil mijn vergunning ___.",
+     "options": [
+      "veranderen",
+      "verlengen",
+      "aanvragen",
+      "verlopen"
+     ],
+     "answer_index": 1,
+     "answer": "verlengen",
+     "explanation_ar": "التمديد: verlengen."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-09-toeslagen-vergunning-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Heb ik recht op huurtoeslag?»؟",
+      "options": [
+       "كيف أطلب بدل الرعاية الصحية؟",
+       "هل لي حق في بدل الإيجار؟",
+       "هل سأتلقى رسالة عندما يصدر قرار؟",
+       "تغيّر دخلي."
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Heb ik recht op huurtoeslag?» تعني: هل لي حق في بدل الإيجار؟."
+     },
+     {
+      "id": "nl-a2-09-toeslagen-vergunning-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «تغيّر دخلي.»؟",
+      "options": [
+       "Mijn inkomen is veranderd.",
+       "Wanneer verloopt mijn verblijfsvergunning?",
+       "Heb ik recht op huurtoeslag?",
+       "Hoe vraag ik zorgtoeslag aan?"
+      ],
+      "answer_index": 0,
+      "explanation_ar": "«Mijn inkomen is veranderd.» تعني: تغيّر دخلي.."
+     },
+     {
+      "id": "nl-a2-09-toeslagen-vergunning-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Welke papieren heeft de IND nodig?»؟",
+      "options": [
+       "ما الأوراق التي تحتاج إليها دائرة الهجرة؟",
+       "تغيّر دخلي.",
+       "هل سأتلقى رسالة عندما يصدر قرار؟",
+       "كيف أطلب بدل الرعاية الصحية؟"
+      ],
+      "answer_index": 0,
+      "explanation_ar": "«Welke papieren heeft de IND nodig?» تعني: ما الأوراق التي تحتاج إليها دائرة الهجرة؟."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-10-huurcontract",
+   "title_ar": "عقد الإيجار والتكاليف",
+   "level": "A2",
+   "unit": "housing",
+   "items": [
+    {
+     "phrase": "Hoeveel is de huur per maand?",
+     "pron_ar": "هوڤيل إس ده هور بير مانت؟",
+     "meaning_ar": "كم الإيجار في الشهر؟"
+    },
+    {
+     "phrase": "Zijn de servicekosten inbegrepen?",
+     "pron_ar": "زاين ده سيرڤيسكوستن إنبيخريبن؟",
+     "meaning_ar": "هل تكاليف الخدمة مشمولة؟"
+    },
+    {
+     "phrase": "Hoe lang duurt het huurcontract?",
+     "pron_ar": "هو لانغ دورت هيت هوركونتراكت؟",
+     "meaning_ar": "ما مدة عقد الإيجار؟"
+    },
+    {
+     "phrase": "Hoeveel borg moet ik betalen?",
+     "pron_ar": "هوڤيل بورخ موت إك بيتالن؟",
+     "meaning_ar": "كم مبلغ التأمين الذي يجب أن أدفعه؟"
+    },
+    {
+     "phrase": "Wanneer kan ik de huur opzeggen?",
+     "pron_ar": "ڤانير كان إك ده هور أوبزيخن؟",
+     "meaning_ar": "متى يمكنني إنهاء الإيجار؟"
+    },
+    {
+     "phrase": "De huur wordt elk jaar hoger.",
+     "pron_ar": "ده هور ڤورت إلك يار هوخر",
+     "meaning_ar": "يرتفع الإيجار كل سنة."
+    },
+    {
+     "phrase": "Mag ik een huisdier houden?",
+     "pron_ar": "ماخ إك أُن هاوسدير هاودن؟",
+     "meaning_ar": "هل يُسمح لي بتربية حيوان أليف؟"
+    }
+   ],
+   "objectives_ar": [
+    "أن تسأل عن الإيجار والتكاليف الإضافية",
+    "أن تفهم مدة العقد والإلغاء",
+    "أن تسأل عن مبلغ التأمين"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-10-huurcontract-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Zijn de servicekosten inbegrepen?»؟",
+     "options": [
+      "متى يمكنني إنهاء الإيجار؟",
+      "كم الإيجار في الشهر؟",
+      "هل تكاليف الخدمة مشمولة؟",
+      "كم مبلغ التأمين الذي يجب أن أدفعه؟"
+     ],
+     "answer_index": 2,
+     "explanation_ar": "«Zijn de servicekosten inbegrepen?» تعني: هل تكاليف الخدمة مشمولة؟ (النطق التقريبي: زاين ده سيرڤيسكوستن إنبيخريبن؟)."
+    },
+    {
+     "id": "nl-a2-10-huurcontract-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «متى يمكنني إنهاء الإيجار؟»؟",
+     "options": [
+      "Hoeveel is de huur per maand?",
+      "Wanneer kan ik de huur opzeggen?",
+      "Hoe lang duurt het huurcontract?",
+      "Mag ik een huisdier houden?"
+     ],
+     "answer_index": 1,
+     "explanation_ar": "«Wanneer kan ik de huur opzeggen?» تعني: متى يمكنني إنهاء الإيجار؟ (النطق التقريبي: ڤانير كان إك ده هور أوبزيخن؟)."
+    },
+    {
+     "id": "nl-a2-10-huurcontract-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Hoeveel ___ moet ik betalen?",
+     "options": [
+      "huur",
+      "borg",
+      "maand",
+      "jaar"
+     ],
+     "answer_index": 1,
+     "answer": "borg",
+     "explanation_ar": "مبلغ التأمين: de borg."
+    },
+    {
+     "id": "nl-a2-10-huurcontract-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Wanneer kan ik de huur ___?",
+     "options": [
+      "betalen",
+      "opzeggen",
+      "houden",
+      "duren"
+     ],
+     "answer_index": 1,
+     "answer": "opzeggen",
+     "explanation_ar": "إنهاء الإيجار: opzeggen."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-10-huurcontract-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Hoeveel is de huur per maand?»؟",
+      "options": [
+       "هل يُسمح لي بتربية حيوان أليف؟",
+       "يرتفع الإيجار كل سنة.",
+       "كم الإيجار في الشهر؟",
+       "هل تكاليف الخدمة مشمولة؟"
+      ],
+      "answer_index": 2,
+      "explanation_ar": "«Hoeveel is de huur per maand?» تعني: كم الإيجار في الشهر؟."
+     },
+     {
+      "id": "nl-a2-10-huurcontract-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «ما مدة عقد الإيجار؟»؟",
+      "options": [
+       "Zijn de servicekosten inbegrepen?",
+       "Wanneer kan ik de huur opzeggen?",
+       "Mag ik een huisdier houden?",
+       "Hoe lang duurt het huurcontract?"
+      ],
+      "answer_index": 3,
+      "explanation_ar": "«Hoe lang duurt het huurcontract?» تعني: ما مدة عقد الإيجار؟."
+     },
+     {
+      "id": "nl-a2-10-huurcontract-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «De huur wordt elk jaar hoger.»؟",
+      "options": [
+       "كم الإيجار في الشهر؟",
+       "يرتفع الإيجار كل سنة.",
+       "كم مبلغ التأمين الذي يجب أن أدفعه؟",
+       "هل يُسمح لي بتربية حيوان أليف؟"
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«De huur wordt elk jaar hoger.» تعني: يرتفع الإيجار كل سنة.."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-11-onderhoud",
+   "title_ar": "الصيانة والأعطال",
+   "level": "A2",
+   "unit": "housing",
+   "items": [
+    {
+     "phrase": "De verwarming doet het niet.",
+     "pron_ar": "ده ڤيرڤارمينغ دوت هيت نيت",
+     "meaning_ar": "التدفئة لا تعمل."
+    },
+    {
+     "phrase": "Er lekt water in de badkamer.",
+     "pron_ar": "إر ليكت ڤاتر إن ده باتكامر",
+     "meaning_ar": "يوجد تسرّب ماء في الحمام."
+    },
+    {
+     "phrase": "De kraan in de keuken is kapot.",
+     "pron_ar": "ده كران إن ده كوكن إس كابوت",
+     "meaning_ar": "صنبور المطبخ معطّل."
+    },
+    {
+     "phrase": "De monteur komt tussen negen en twaalf uur.",
+     "pron_ar": "ده مونتير كومت توسن نيخن إن تفالف أور",
+     "meaning_ar": "يأتي عامل الصيانة بين التاسعة والثانية عشرة."
+    },
+    {
+     "phrase": "Moet ik thuis zijn voor de reparatie?",
+     "pron_ar": "موت إك تاوس زاين فور ده ريباراسي؟",
+     "meaning_ar": "هل يجب أن أكون في البيت من أجل التصليح؟"
+    },
+    {
+     "phrase": "Het raam sluit niet goed.",
+     "pron_ar": "هيت رام سلاوت نيت خوت",
+     "meaning_ar": "النافذة لا تُغلق جيدًا."
+    },
+    {
+     "phrase": "Kunt u dit deze week nog repareren?",
+     "pron_ar": "كونت أو ديت ديزه ڤيك نوخ ريباريرن؟",
+     "meaning_ar": "هل يمكنك إصلاح هذا خلال هذا الأسبوع؟"
+    }
+   ],
+   "objectives_ar": [
+    "أن تبلّغ عن عطل في البيت",
+    "أن تسأل متى يأتي عامل الصيانة",
+    "أن تتحدث عن التدفئة والماء"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-11-onderhoud-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Er lekt water in de badkamer.»؟",
+     "options": [
+      "التدفئة لا تعمل.",
+      "هل يمكنك إصلاح هذا خلال هذا الأسبوع؟",
+      "يوجد تسرّب ماء في الحمام.",
+      "صنبور المطبخ معطّل."
+     ],
+     "answer_index": 2,
+     "explanation_ar": "«Er lekt water in de badkamer.» تعني: يوجد تسرّب ماء في الحمام. (النطق التقريبي: إر ليكت ڤاتر إن ده باتكامر)."
+    },
+    {
+     "id": "nl-a2-11-onderhoud-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «هل يجب أن أكون في البيت من أجل التصليح؟»؟",
+     "options": [
+      "De kraan in de keuken is kapot.",
+      "Er lekt water in de badkamer.",
+      "Moet ik thuis zijn voor de reparatie?",
+      "De verwarming doet het niet."
+     ],
+     "answer_index": 2,
+     "explanation_ar": "«Moet ik thuis zijn voor de reparatie?» تعني: هل يجب أن أكون في البيت من أجل التصليح؟ (النطق التقريبي: موت إك تاوس زاين فور ده ريباراسي؟)."
+    },
+    {
+     "id": "nl-a2-11-onderhoud-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "De ___ doet het niet.",
+     "options": [
+      "verwarming",
+      "kraan",
+      "badkamer",
+      "keuken"
+     ],
+     "answer_index": 0,
+     "answer": "verwarming",
+     "explanation_ar": "التدفئة: de verwarming."
+    },
+    {
+     "id": "nl-a2-11-onderhoud-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Wanneer komt de ___?",
+     "options": [
+      "reparatie",
+      "monteur",
+      "week",
+      "kraan"
+     ],
+     "answer_index": 1,
+     "answer": "monteur",
+     "explanation_ar": "عامل الصيانة: de monteur."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-11-onderhoud-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «De verwarming doet het niet.»؟",
+      "options": [
+       "يوجد تسرّب ماء في الحمام.",
+       "النافذة لا تُغلق جيدًا.",
+       "التدفئة لا تعمل.",
+       "هل يجب أن أكون في البيت من أجل التصليح؟"
+      ],
+      "answer_index": 2,
+      "explanation_ar": "«De verwarming doet het niet.» تعني: التدفئة لا تعمل.."
+     },
+     {
+      "id": "nl-a2-11-onderhoud-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «صنبور المطبخ معطّل.»؟",
+      "options": [
+       "De kraan in de keuken is kapot.",
+       "Er lekt water in de badkamer.",
+       "Kunt u dit deze week nog repareren?",
+       "Het raam sluit niet goed."
+      ],
+      "answer_index": 0,
+      "explanation_ar": "«De kraan in de keuken is kapot.» تعني: صنبور المطبخ معطّل.."
+     },
+     {
+      "id": "nl-a2-11-onderhoud-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Het raam sluit niet goed.»؟",
+      "options": [
+       "يأتي عامل الصيانة بين التاسعة والثانية عشرة.",
+       "النافذة لا تُغلق جيدًا.",
+       "يوجد تسرّب ماء في الحمام.",
+       "هل يجب أن أكون في البيت من أجل التصليح؟"
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Het raam sluit niet goed.» تعني: النافذة لا تُغلق جيدًا.."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nl-a2-12-buren-buurt",
+   "title_ar": "الجيران والحي",
+   "level": "A2",
+   "unit": "housing",
+   "items": [
+    {
+     "phrase": "Goedemorgen, ik ben uw nieuwe buurman.",
+     "pron_ar": "خوده مورخن، إك بين أو نيوِه بورمان",
+     "meaning_ar": "صباح الخير، أنا جارك الجديد."
+    },
+    {
+     "phrase": "Sorry voor het lawaai gisteravond.",
+     "pron_ar": "سوري فور هيت لاڤاي خيستيرافنت",
+     "meaning_ar": "آسف على الضوضاء مساء أمس."
+    },
+    {
+     "phrase": "Waar kan ik het afval weggooien?",
+     "pron_ar": "ڤار كان إك هيت أفڤال ڤيخخويِن؟",
+     "meaning_ar": "أين يمكنني رمي النفايات؟"
+    },
+    {
+     "phrase": "Het plastic gaat in de oranje container.",
+     "pron_ar": "هيت بلاستيك خات إن ده أورانيه كونتينر",
+     "meaning_ar": "البلاستيك يوضع في الحاوية البرتقالية."
+    },
+    {
+     "phrase": "Is er een buurthuis in deze wijk?",
+     "pron_ar": "إس إر أُن بورتهاوس إن ديزه ڤايك؟",
+     "meaning_ar": "هل يوجد مركز اجتماعي في هذا الحي؟"
+    },
+    {
+     "phrase": "Mijn kinderen spelen graag op het plein.",
+     "pron_ar": "ماين كيندرن سبيلن خراخ أوب هيت بلاين",
+     "meaning_ar": "يحب أطفالي اللعب في الساحة."
+    },
+    {
+     "phrase": "Kunt u mijn pakket aannemen als ik er niet ben?",
+     "pron_ar": "كونت أو ماين باكيت آنيمن ألس إك إر نيت بين؟",
+     "meaning_ar": "هل يمكنك استلام طردي إذا لم أكن موجودًا؟"
+    }
+   ],
+   "objectives_ar": [
+    "أن تتحدث مع جيرانك بأدب",
+    "أن تسأل عن فرز النفايات",
+    "أن تعرف أين تطلب المساعدة في الحي"
+   ],
+   "exercises": [
+    {
+     "id": "nl-a2-12-buren-buurt-ex1",
+     "type": "multiple_choice",
+     "prompt_ar": "ما معنى «Sorry voor het lawaai gisteravond.»؟",
+     "options": [
+      "البلاستيك يوضع في الحاوية البرتقالية.",
+      "آسف على الضوضاء مساء أمس.",
+      "يحب أطفالي اللعب في الساحة.",
+      "أين يمكنني رمي النفايات؟"
+     ],
+     "answer_index": 1,
+     "explanation_ar": "«Sorry voor het lawaai gisteravond.» تعني: آسف على الضوضاء مساء أمس. (النطق التقريبي: سوري فور هيت لاڤاي خيستيرافنت)."
+    },
+    {
+     "id": "nl-a2-12-buren-buurt-ex2",
+     "type": "multiple_choice",
+     "prompt_ar": "كيف تقول بالهولندية: «هل يوجد مركز اجتماعي في هذا الحي؟»؟",
+     "options": [
+      "Kunt u mijn pakket aannemen als ik er niet ben?",
+      "Het plastic gaat in de oranje container.",
+      "Mijn kinderen spelen graag op het plein.",
+      "Is er een buurthuis in deze wijk?"
+     ],
+     "answer_index": 3,
+     "explanation_ar": "«Is er een buurthuis in deze wijk?» تعني: هل يوجد مركز اجتماعي في هذا الحي؟ (النطق التقريبي: إس إر أُن بورتهاوس إن ديزه ڤايك؟)."
+    },
+    {
+     "id": "nl-a2-12-buren-buurt-ex3",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Waar kan ik het ___ weggooien?",
+     "options": [
+      "afval",
+      "lawaai",
+      "plein",
+      "pakket"
+     ],
+     "answer_index": 0,
+     "answer": "afval",
+     "explanation_ar": "النفايات: het afval."
+    },
+    {
+     "id": "nl-a2-12-buren-buurt-ex4",
+     "type": "fill_blank",
+     "prompt_ar": "اختر الكلمة الصحيحة لإكمال الجملة:",
+     "sentence": "Sorry voor het ___ gisteravond.",
+     "options": [
+      "buurthuis",
+      "lawaai",
+      "plastic",
+      "plein"
+     ],
+     "answer_index": 1,
+     "answer": "lawaai",
+     "explanation_ar": "الضوضاء: het lawaai."
+    }
+   ],
+   "quiz": {
+    "pass_score": 2,
+    "questions": [
+     {
+      "id": "nl-a2-12-buren-buurt-quiz1",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Goedemorgen, ik ben uw nieuwe buurman.»؟",
+      "options": [
+       "البلاستيك يوضع في الحاوية البرتقالية.",
+       "صباح الخير، أنا جارك الجديد.",
+       "آسف على الضوضاء مساء أمس.",
+       "هل يوجد مركز اجتماعي في هذا الحي؟"
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Goedemorgen, ik ben uw nieuwe buurman.» تعني: صباح الخير، أنا جارك الجديد.."
+     },
+     {
+      "id": "nl-a2-12-buren-buurt-quiz2",
+      "type": "multiple_choice",
+      "prompt_ar": "كيف تقول بالهولندية: «أين يمكنني رمي النفايات؟»؟",
+      "options": [
+       "Sorry voor het lawaai gisteravond.",
+       "Waar kan ik het afval weggooien?",
+       "Mijn kinderen spelen graag op het plein.",
+       "Is er een buurthuis in deze wijk?"
+      ],
+      "answer_index": 1,
+      "explanation_ar": "«Waar kan ik het afval weggooien?» تعني: أين يمكنني رمي النفايات؟."
+     },
+     {
+      "id": "nl-a2-12-buren-buurt-quiz3",
+      "type": "multiple_choice",
+      "prompt_ar": "ما معنى «Mijn kinderen spelen graag op het plein.»؟",
+      "options": [
+       "صباح الخير، أنا جارك الجديد.",
+       "هل يمكنك استلام طردي إذا لم أكن موجودًا؟",
+       "أين يمكنني رمي النفايات؟",
+       "يحب أطفالي اللعب في الساحة."
+      ],
+      "answer_index": 3,
+      "explanation_ar": "«Mijn kinderen spelen graag op het plein.» تعني: يحب أطفالي اللعب في الساحة.."
+     }
+    ]
+   }
   }
  ],
  "de": [
