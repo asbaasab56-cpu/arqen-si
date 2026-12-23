@@ -44,21 +44,7 @@ function robotSVG(who) {
   const female = who === "lian";
   const main = female ? "#F97316" : "#0E7C86";
   const soft = female ? "#FFD9BE" : "#BFE6EB";
-  return `<svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="${esc(ASSISTANTS[who].name)}">
-    ${female ? `<path d="M28 52 Q14 20 60 14 Q106 20 92 52 L98 78 Q84 66 82 50 L38 50 Q36 66 22 78 Z" fill="#7C3AED" opacity=".85"/>` : ""}
-    <line x1="60" y1="10" x2="60" y2="26" stroke="${main}" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="60" cy="9" r="6" fill="#F97316"/>
-    <rect x="26" y="26" width="68" height="56" rx="20" fill="${main}"/>
-    <rect x="34" y="34" width="52" height="40" rx="14" fill="#073B42"/>
-    <circle cx="49" cy="52" r="5.5" fill="#7DF9FF"/><circle cx="71" cy="52" r="5.5" fill="#7DF9FF"/>
-    ${female ? `<path d="M42 44 l-5-4 M78 44 l5-4" stroke="#7DF9FF" stroke-width="3" stroke-linecap="round"/>` : ""}
-    <path d="M50 66 Q60 73 70 66" stroke="#7DF9FF" stroke-width="4" fill="none" stroke-linecap="round"/>
-    ${female ? `<circle cx="40" cy="62" r="4" fill="#F9A8D4" opacity=".8"/><circle cx="80" cy="62" r="4" fill="#F9A8D4" opacity=".8"/>` : ""}
-    <rect x="14" y="44" width="10" height="22" rx="5" fill="${soft}"/>
-    <rect x="96" y="44" width="10" height="22" rx="5" fill="${soft}"/>
-    <path d="M38 96 Q60 84 82 96 L86 112 L34 112 Z" fill="${main}"/>
-    <circle cx="60" cy="100" r="6" fill="#F97316"/>
-  </svg>`;
+  return `<img class="avatar" src="assets/${who}.webp" alt="${esc(ASSISTANTS[who].name)}" loading="lazy">`;
 }
 
 /* ---------- الحالة ---------- */
@@ -100,9 +86,9 @@ function saveProgress(sync = true) {
 }
 function renderSyncPill(state) {
   const el = $("#sync-pill"); if (!el) return;
-  if (!user || user.mode === "guest") el.textContent = "💾 محفوظ على الجهاز";
-  else if (user.mode === "local") el.textContent = "💾 حساب محلي";
-  else el.textContent = state === "ok" ? "☁️ متزامن" : state === "err" ? "⚠️ تعذّرت المزامنة" : "☁️ سحابي";
+  if (!user || user.mode === "guest") el.textContent = "محفوظ على الجهاز";
+  else if (user.mode === "local") el.textContent = "حساب محلي";
+  else el.textContent = state === "ok" ? "متزامن" : state === "err" ? "تعذّرت المزامنة" : "سحابي";
 }
 function renderTopStats() {
   if (!P) return;
@@ -427,7 +413,7 @@ function renderHome() {
   const a = ASSISTANTS[P.assistant];
   $("#view-home").innerHTML = `
     <div class="hero">${robotSVG(P.assistant)}
-      <div><h2>مرحبًا ${esc(user.name)} 👋</h2>
+      <div><h2>مرحبًا ${esc(user.name)} </h2>
       <p>أنا ${a.name}، مساعدك في تعلّم ${LANGS[lang].name}. ${nxt
         ? `درس اليوم: «${esc(nxt.lesson.title)}».`
         : "أحسنت! أكملت كل الدروس المتاحة، راجعها أو جرّب اللغة الأخرى."}</p>
@@ -435,16 +421,16 @@ function renderHome() {
       </div></div>
     <div class="stat-grid">
       <div class="card stat-card"><div class="num">${P.points}</div><div class="lbl">⭐ نقطة</div></div>
-      <div class="card stat-card"><div class="num">${P.streak.count}</div><div class="lbl">🔥 يوم متتالٍ</div></div>
-      <div class="card stat-card"><div class="num">${doneCount}/${list.length}</div><div class="lbl">📚 درس مكتمل (${LANGS[lang].name})</div></div>
-      <div class="card stat-card"><div class="num">${Object.keys(P.learned).length}</div><div class="lbl">🗣️ عبارة تعلّمتها</div></div>
+      <div class="card stat-card"><div class="num">${P.streak.count}</div><div class="lbl">يوم متتالٍ</div></div>
+      <div class="card stat-card"><div class="num">${doneCount}/${list.length}</div><div class="lbl">درس مكتمل (${LANGS[lang].name})</div></div>
+      <div class="card stat-card"><div class="num">${Object.keys(P.learned).length}</div><div class="lbl">عبارة تعلّمتها</div></div>
     </div>
     <div class="card">
       <h3>تقدّمك في ${LANGS[lang].name} — ${pct}٪</h3>
       <div class="progressbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
       <div class="row" style="margin-top:16px">
         <button class="btn teal" id="home-lessons">كل الدروس</button>
-        <button class="btn ghost" id="home-chat">تدرّب مع ${a.name} 💬</button>
+        <button class="btn ghost" id="home-chat">تدرّب مع ${a.name} </button>
         <button class="btn ghost" id="home-switch-lang">بدّل إلى ${LANGS[lang === "nl" ? "de" : "nl"].name} ${LANGS[lang === "nl" ? "de" : "nl"].flag}</button>
       </div>
     </div>`;
@@ -471,7 +457,7 @@ function renderLessons() {
       const best = P.quizBest[l.id];
       return `<button type="button" class="card lesson-item ${done ? "done" : ""} ${open ? "" : "locked"}"
           data-lesson="${i}" ${open ? "" : "disabled aria-disabled='true'"}>
-        <span class="idx">${done ? "✓" : open ? i + 1 : "🔒"}</span>
+        <span class="idx">${done ? "" : open ? i + 1 : ""}</span>
         <span class="grow"><h3>${esc(l.title)}</h3>
           <span class="meta">${l.items.length} عبارات · المستوى ${esc(l.level)}${best != null ? ` · أفضل نتيجة ${best}٪` : ""}</span></span>
         ${done ? `<span class="badge">مكتمل</span>` : open ? `<span class="badge teal">ابدأ</span>` : `<span class="badge">مقفل</span>`}
@@ -496,16 +482,16 @@ function renderLesson() {
     <p class="muted">استمع إلى كل عبارة وكرّرها بصوت مرتفع، ثم علّمها بأنها تعلّمتها. (${learnedCount}/${lesson.items.length})</p>
     ${lesson.items.map((it) => `
       <div class="card sentence">
-        <button class="icon-btn speak" data-speak="${esc(it.phrase)}" aria-label="استمع إلى العبارة">🔊</button>
+        <button class="icon-btn speak" data-speak="${esc(it.phrase)}" aria-label="استمع إلى العبارة"></button>
         <div class="grow">
           <div class="phrase" dir="ltr">${esc(it.phrase)}</div>
           <div class="pron">النطق: ${esc(it.pron)}</div>
           <div class="meaning">المعنى: ${esc(it.meaning)}</div>
         </div>
         <button class="icon-btn ${P.learned[it.id] ? "learned" : ""}" data-learn="${esc(it.id)}"
-          aria-label="${P.learned[it.id] ? "تعلّمتها" : "علّمها كمتعلَّمة"}" aria-pressed="${Boolean(P.learned[it.id])}">✓</button>
+          aria-label="${P.learned[it.id] ? "تعلّمتها" : "علّمها كمتعلَّمة"}" aria-pressed="${Boolean(P.learned[it.id])}"></button>
       </div>`).join("")}
-    <button class="btn primary big" id="lesson-quiz">ابدأ التمرين والاختبار ✍️</button>
+    <button class="btn primary big" id="lesson-quiz">ابدأ التمرين والاختبار </button>
     <p class="fineprint">نقطتان لكل عبارة تتعلّمها، وخمس نقاط لكل إجابة صحيحة، وعشرون نقطة مكافأة عند إكمال الدرس.</p>`;
   $("#lesson-back").onclick = () => show("lessons");
   $$("#view-lesson [data-speak]").forEach((b) => b.onclick = () => speak(b.dataset.speak, lang));
@@ -556,7 +542,7 @@ function renderQuiz() {
     <div class="card" style="margin-top:18px">
       <div class="quiz-q">${esc(q.prompt)}
         ${q.phrase ? `<span class="phrase" dir="ltr">${esc(q.phrase)}</span>
-          <button class="icon-btn speak" id="quiz-speak" aria-label="استمع">🔊</button>` : ""}
+          <button class="icon-btn speak" id="quiz-speak" aria-label="استمع"></button>` : ""}
       </div>
       ${q.type === "typing" ? `
         <input class="type-input" id="quiz-input" dir="ltr" autocomplete="off" autocapitalize="off"
@@ -593,7 +579,7 @@ function answerQuiz(given, btn) {
   const check = $("#quiz-check"); if (check) check.disabled = true;
   $("#quiz-feedback").innerHTML = `
     <div class="feedback ${ok ? "good" : "bad"}">${ok
-      ? "أحسنت! إجابة صحيحة (+٥ نقاط) 🎉"
+      ? "أحسنت! إجابة صحيحة (+٥ نقاط) "
       : `ليست الإجابة الصحيحة. الصواب: <span dir="ltr"><b>${esc(q.type === "meaning" || q.type === "pron" ? q.answer : q.item.phrase)}</b></span>
          — النطق: ${esc(q.item.pron)} · المعنى: ${esc(q.item.meaning)}`}</div>
     <button class="btn primary big" id="quiz-next">${quiz.i + 1 >= quiz.qs.length ? "عرض النتيجة" : "السؤال التالي ←"}</button>`;
@@ -616,11 +602,11 @@ function renderQuizResult() {
   const nxt = lessons[quiz.lang][quiz.idx + 1];
   $("#view-quiz").innerHTML = `
     <div class="card" style="text-align:center;padding:34px 22px">
-      <div style="font-size:3.4rem">${pass ? "🏆" : "💪"}</div>
+      <div style="font-size:3.4rem">${pass ? "" : ""}</div>
       <h2>${pass ? "مبارك! أكملت الدرس" : "محاولة جيدة، واصل التدريب"}</h2>
       <p class="muted">نتيجتك في «${esc(quiz.lesson.title)}»: <b>${quiz.correct} من ${total} (${pct}٪)</b>
       ${firstPass ? "<br>حصلت على مكافأة إكمال الدرس: +٢٠ نقطة ⭐" : ""}
-      ${pass && nxt ? `<br>فُتح الدرس التالي: «${esc(nxt.title)}» 🔓` : ""}
+      ${pass && nxt ? `<br>فُتح الدرس التالي: «${esc(nxt.title)}» ` : ""}
       ${!pass ? "<br>تحتاج إلى ٦٠٪ على الأقل لفتح الدرس التالي. راجع العبارات ثم أعد الاختبار." : ""}</p>
       <div class="row" style="justify-content:center;margin-top:16px">
         ${pass && nxt ? `<button class="btn primary" id="res-next">الدرس التالي: ${esc(nxt.title)} ←</button>` : ""}
@@ -674,7 +660,7 @@ function assistantReply(raw) {
     const target = chatPending; chatPending = null;
     if (norm && (norm === normLatin(target.phrase) || norm === normLatin(target.phrase.split("—")[0]))) {
       addPoints(5, "إجابة صحيحة في الدردشة"); saveProgress();
-      return { text: "إجابة صحيحة، أحسنت! +٥ نقاط 🎉 هل تريد عبارة أخرى؟ قل: علّمني عبارة جديدة.",
+      return { text: "إجابة صحيحة، أحسنت! +٥ نقاط هل تريد عبارة أخرى؟ قل: علّمني عبارة جديدة.",
         phrase: target.phrase, pron: target.pron, meaning: target.meaning };
     }
     return { text: `ليست الإجابة الدقيقة. الصواب هو ما يلي، كرّره بصوت مرتفع ثم حاول كتابته مجددًا:`,
@@ -689,7 +675,7 @@ function assistantReply(raw) {
   const exact = items.find((it) => norm && norm === normLatin(it.phrase));
   if (exact) {
     if (!P.learned[exact.id]) { P.learned[exact.id] = today(); addPoints(2, "عبارة استخدمتها صحيحة"); saveProgress(); }
-    return { text: `ممتاز! عبارتك صحيحة تمامًا ✅ معناها: ${exact.meaning} جرّب الآن عبارة من درس «${exact.lesson.title}» أو قل: اختبرني.`,
+    return { text: `ممتاز! عبارتك صحيحة تمامًا معناها: ${exact.meaning} جرّب الآن عبارة من درس «${exact.lesson.title}» أو قل: اختبرني.`,
       phrase: exact.phrase, pron: exact.pron, meaning: exact.meaning };
   }
 
@@ -761,16 +747,16 @@ function renderChat() {
     </div>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
     <div class="chips">
-      <button class="chip" data-chip="علّمني عبارة جديدة">✨ علّمني عبارة جديدة</button>
-      <button class="chip" data-chip="اختبرني">✍️ اختبرني</button>
-      <button class="chip" data-chip="كيف أقول: شكرًا؟">🤔 كيف أقول: شكرًا؟</button>
+      <button class="chip" data-chip="علّمني عبارة جديدة">علّمني عبارة جديدة</button>
+      <button class="chip" data-chip="اختبرني">اختبرني</button>
+      <button class="chip" data-chip="كيف أقول: شكرًا؟">كيف أقول: شكرًا؟</button>
     </div>
     <form class="chat-form" id="chat-form">
       <input id="chat-input" autocomplete="off" placeholder="اكتب عبارتك ب${LANGS[P.lang].name} أو سؤالك بالعربية…"
         aria-label="رسالتك إلى المساعد" maxlength="300">
       <button class="btn primary send" type="submit">إرسال</button>
     </form>
-    <p class="fineprint">ردود ${a.name} تعليمية وقد تخطئ أحيانًا. إن لاحظت خطأً فاستخدم زر التبليغ ⚑ أسفل الردّ.</p>`;
+    <p class="fineprint">ردود ${a.name} تعليمية وقد تخطئ أحيانًا. إن لاحظت خطأً فاستخدم زر التبليغ أسفل الردّ.</p>`;
   drawChat();
   $$("#view-chat [data-chip]").forEach((b) => b.onclick = () => sendChat(b.dataset.chip));
   $("#chat-form").onsubmit = (e) => {
@@ -788,8 +774,8 @@ function drawChat() {
           <div class="pron">النطق: ${esc(m.pron || "")}</div>
           <div class="meaning">المعنى: ${esc(m.meaning || "")}</div>` : ""}
         <div class="msg-tools">
-          ${m.phrase ? `<button type="button" data-say="${i}" aria-label="استمع إلى العبارة">🔊 استمع</button>` : ""}
-          <button type="button" class="report-btn" data-report="${i}" aria-label="تبليغ عن هذا الرد">⚑ تبليغ</button>
+          ${m.phrase ? `<button type="button" data-say="${i}" aria-label="استمع إلى العبارة">استمع</button>` : ""}
+          <button type="button" class="report-btn" data-report="${i}" aria-label="تبليغ عن هذا الرد">تبليغ</button>
         </div></div>`).join("");
   $$("#chat-log [data-say]").forEach((b) => b.onclick = () => speak(P.chat[+b.dataset.say].phrase, P.lang));
   $$("#chat-log [data-report]").forEach((b) => b.onclick = () => openReport(P.chat[+b.dataset.report]));
@@ -817,7 +803,7 @@ function sendChat(text) {
   }, 550);
 }
 
-/* ---------- التبليغ ⚑ ---------- */
+/* ---------- التبليغ ---------- */
 function openReport(msg) {
   reportTarget = msg;
   $("#report-text").textContent = [msg.text, msg.phrase].filter(Boolean).join(" — ");
@@ -844,8 +830,8 @@ async function sendReport() {
       sent = true;
     } catch { /* يبقى محفوظًا محليًا */ }
   }
-  toast(sent ? "شكرًا! وصلنا تبليغك وسنراجعه. ⚑"
-             : "شكرًا! حُفظ تبليغك على هذا الجهاز وسيُراجَع عند تفعيل المزامنة. ⚑", 4200);
+  toast(sent ? "شكرًا! وصلنا تبليغك وسنراجعه. "
+             : "شكرًا! حُفظ تبليغك على هذا الجهاز وسيُراجَع عند تفعيل المزامنة. ", 4200);
   reportTarget = null;
 }
 
@@ -865,7 +851,7 @@ function inNativeApp() {
 function renderSubscribe() {
   const native = inNativeApp();
   $("#view-subscribe").innerHTML = `
-    <h2>أركان بريميوم 👑</h2>
+    <h2>أركان بريميوم </h2>
     <p class="muted">ادعم تطوير أركان واستمتع بتجربة كاملة. الاشتراك يتم داخل التطبيق فقط
       عبر Google Play على أندرويد أو App Store على آيفون — لا روابط شراء خارجية.</p>
     <div class="plan-grid">
@@ -924,9 +910,9 @@ async function purchase(productId) {
     const result = await plugin.purchase({ productId });
     const verified = await verifyWithServer({ ...result, productId });
     status.textContent = verified
-      ? "تم الاشتراك وتفعيله على حسابك. شكرًا لك! 👑"
+      ? "تم الاشتراك وتفعيله على حسابك. شكرًا لك! "
       : "أتممت الشراء من المتجر. سيُفعَّل على حسابك فور اكتمال التحقق من الخادم.";
-    toast("شكرًا لاشتراكك في أركان بريميوم 👑");
+    toast("شكرًا لاشتراكك في أركان بريميوم ");
   } catch (err) {
     status.textContent = /cancel/i.test(String(err && err.message || err))
       ? "أُلغيت عملية الشراء، لم يُخصم منك شيء."
@@ -948,7 +934,7 @@ async function restorePurchases() {
     const list = Array.isArray(r) ? r : (r.purchases || []);
     if (!list.length) { status.textContent = "لم نجد اشتراكًا سابقًا على هذا الحساب في المتجر."; return; }
     for (const p of list) await verifyWithServer(p);
-    status.textContent = "استُعيد اشتراكك بنجاح. مرحبًا بعودتك! 👑";
+    status.textContent = "استُعيد اشتراكك بنجاح. مرحبًا بعودتك! ";
   } catch (err) {
     status.textContent = "تعذّرت الاستعادة: " + (err && err.message || err);
   }
@@ -960,12 +946,12 @@ function renderSettings() {
     : user.mode === "local" ? "حساب محلي على هذا الجهاز فقط"
     : "زائر — تقدّمك محفوظ على هذا الجهاز";
   $("#view-settings").innerHTML = `
-    <h2>الإعدادات ⚙️</h2>
+    <h2>الإعدادات </h2>
     <div class="card">
       <div class="setting-row"><div><b>${esc(user.name)}</b>
         <div class="desc" dir="ltr" style="text-align:right">${esc(user.email || "")}</div>
         <div class="desc">${modeText}</div></div>
-        <span class="badge ${user.mode === "cloud" ? "teal" : ""}">${user.mode === "cloud" ? "☁️ سحابي" : "💾 محلي"}</span></div>
+        <span class="badge ${user.mode === "cloud" ? "teal" : ""}">${user.mode === "cloud" ? "سحابي" : "محلي"}</span></div>
       <div class="setting-row"><div><b>المساعد الشخصي</b><div class="desc">من يرافقك في الدروس والدردشة؟</div></div>
         <div class="row">
           ${Object.entries(ASSISTANTS).map(([k, a]) =>
@@ -976,7 +962,7 @@ function renderSettings() {
           ${Object.entries(LANGS).map(([k, l]) =>
             `<button class="btn ${P.lang === k ? "teal" : "ghost"}" data-set-lang="${k}">${l.flag} ${l.name}</button>`).join("")}
         </div></div>
-      <div class="setting-row"><div><b>النطق الصوتي</b><div class="desc">تشغيل صوت العبارات عند الضغط على 🔊</div></div>
+      <div class="setting-row"><div><b>النطق الصوتي</b><div class="desc">تشغيل صوت العبارات عند الضغط على </div></div>
         <label class="switch"><input type="checkbox" id="set-tts" ${P.settings.tts ? "checked" : ""} aria-label="النطق الصوتي"><i></i></label></div>
       <div class="setting-row"><div><b>الوضع الليلي</b><div class="desc">مظهر داكن مريح للعين</div></div>
         <label class="switch"><input type="checkbox" id="set-theme" ${P.settings.theme === "dark" ? "checked" : ""} aria-label="الوضع الليلي"><i></i></label></div>
@@ -1036,8 +1022,8 @@ function renderSettings() {
 /* ---------- الإقلاع ---------- */
 function init() {
   $("#auth-mode").innerHTML = CLOUD
-    ? "☁️ الحساب السحابي مفعّل: تقدّمك يُحفظ ويُزامَن بين أجهزتك."
-    : "💾 <b>وضع الحساب المحلي:</b> لم تُهيّأ المزامنة السحابية بعد، فيُحفظ حسابك وتقدّمك على هذا الجهاز فقط.";
+    ? "الحساب السحابي مفعّل: تقدّمك يُحفظ ويُزامَن بين أجهزتك."
+    : "<b>وضع الحساب المحلي:</b> لم تُهيّأ المزامنة السحابية بعد، فيُحفظ حسابك وتقدّمك على هذا الجهاز فقط.";
   $("#auth-mode").classList.toggle("cloud", CLOUD);
   $("#tab-login").onclick = () => setAuthMode("login");
   $("#tab-signup").onclick = () => setAuthMode("signup");
@@ -1061,7 +1047,7 @@ function init() {
     $("#onboard-screen").classList.add("hidden");
     $("#app").classList.remove("hidden");
     renderTopStats(); show("home");
-    toast(`أهلًا بك في أركان! ${ASSISTANTS[P.assistant].name} جاهز لمرافقتك 🎉`);
+    toast(`أهلًا بك في أركان! ${ASSISTANTS[P.assistant].name} جاهز لمرافقتك `);
   };
   $$(".bottom-nav button").forEach((b) => b.onclick = () => show(b.dataset.nav));
   $("#report-send").onclick = sendReport;
@@ -1070,7 +1056,7 @@ function init() {
     if (e.target.id === "report-modal") $("#report-modal").classList.add("hidden");
   });
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; });
-  window.addEventListener("online", () => { toast("عاد الاتصال بالإنترنت 🌐"); if (CLOUD && user && user.mode === "cloud") syncProgressUp(); });
+  window.addEventListener("online", () => { toast("عاد الاتصال بالإنترنت "); if (CLOUD && user && user.mode === "cloud") syncProgressUp(); });
   window.addEventListener("offline", () => toast("انقطع الاتصال — دروسك وتقدّمك متاحان دون اتصال."));
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
