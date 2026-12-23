@@ -220,3 +220,5 @@ html[data-theme="dark"] .btn.google{background:#fff;color:#1f1f1f}
 .g-logo{width:22px;height:22px;flex:none}
 .auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0 2px;color:var(--muted,#666);font-size:.9rem}
 .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--border)}
+
+.g-logo{width:20px;height:20px;flex:none}
