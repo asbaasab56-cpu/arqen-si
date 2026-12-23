@@ -44,7 +44,7 @@ function robotSVG(who) {
   const female = who === "lian";
   const main = female ? "#F97316" : "#0E7C86";
   const soft = female ? "#FFD9BE" : "#BFE6EB";
-  return `<img class="avatar" src="assets/${who}.webp" alt="${esc(ASSISTANTS[who].name)}" loading="lazy">`;
+  return `<img class="avatar" src="assets/${female ? "lian-light" : "rami-dark"}.webp" alt="${esc(ASSISTANTS[who].name)}" loading="lazy">`;
 }
 
 /* ---------- الحالة ---------- */
@@ -73,7 +73,18 @@ const progressKey = () => "arqen-progress-" + (user ? user.id : "guest");
 function loadProgress() {
   P = Object.assign(freshProgress(), store.get(progressKey(), {}));
   P.settings = Object.assign({ tts: true, theme: "light" }, P.settings || {});
-  document.documentElement.dataset.theme = P.settings.theme;
+  applyTheme(P.settings.theme);
+}
+function applyTheme(theme) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  store.set("arqen-theme", dark ? "dark" : "light");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = dark ? "#050B22" : "#FFF8EC";
+  $$(".theme-toggle").forEach((b) => { b.textContent = dark ? "☀" : "☾"; b.setAttribute("aria-pressed", String(dark)); });
+  const robot = $("#auth-robot");
+  if (robot) { robot.src = dark ? "assets/rami-dark.webp" : "assets/lian-light.webp";
+    robot.alt = dark ? "رامي، مدربك في أركان" : "ليان، مساعدتك في أركان"; }
 }
 let syncTimer = null;
 function saveProgress(sync = true) {
@@ -1112,7 +1123,7 @@ function renderSettings() {
   $("#set-tts").onchange = (e) => { P.settings.tts = e.target.checked; saveProgress(); };
   $("#set-theme").onchange = (e) => {
     P.settings.theme = e.target.checked ? "dark" : "light";
-    document.documentElement.dataset.theme = P.settings.theme; saveProgress();
+    applyTheme(P.settings.theme); saveProgress();
   };
   const inst = $("#set-install");
   if (inst) inst.onclick = async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; renderSettings(); };
@@ -1171,6 +1182,12 @@ function init() {
     toast(`أهلًا بك في أركان! ${ASSISTANTS[P.assistant].name} جاهز لمرافقتك `);
   };
   $$(".bottom-nav button").forEach((b) => b.onclick = () => show(b.dataset.nav));
+  $$(".theme-toggle").forEach((b) => b.onclick = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    if (P) { P.settings.theme = next; saveProgress(false); }
+  });
+  applyTheme(document.documentElement.dataset.theme);
   $("#report-send").onclick = sendReport;
   $("#report-cancel").onclick = () => { $("#report-modal").classList.add("hidden"); reportTarget = null; };
   $("#report-modal").addEventListener("click", (e) => {

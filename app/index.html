@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أركان Arqen — تعلّم الهولندية والألمانية</title>
 <meta name="description" content="تعلّم الهولندية والألمانية بالعربية الفصحى: دروس متدرجة، تمارين واختبارات، ودردشة تعليمية مع رامي أو ليان.">
-<meta name="theme-color" content="#0B5563">
+<meta name="theme-color" content="#FFF8EC">
+<script>try{var t=JSON.parse(localStorage.getItem("arqen-theme")||'"light"');if(t==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#050B22"}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -19,6 +21,7 @@
 
 <!-- ===== شاشة الحساب ===== -->
 <section id="auth-screen" class="auth" aria-label="تسجيل الدخول أو إنشاء حساب">
+  <button class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والفاتح" aria-pressed="false">☾</button>
   <div class="auth-hero">
     <img class="auth-logo" src="icons/icon.svg" alt="شعار أركان" width="84" height="84">
     <h1>أركان <span class="latin" dir="ltr">Arqen</span></h1>
@@ -29,6 +32,7 @@
       <li>تمارين واختبارات ونقاط تحفّزك كل يوم</li>
       <li>دردشة تعليمية تصحّح جملك وتشرحها</li>
     </ul>
+    <img id="auth-robot" class="auth-robot" src="assets/lian-light.webp" alt="ليان، مساعدتك في أركان">
   </div>
 
   <div class="auth-card card">
@@ -72,6 +76,7 @@
 
 <!-- ===== التهيئة: المساعد واللغة ===== -->
 <section id="onboard-screen" class="onboard hidden" aria-label="اختيار المساعد واللغة">
+  <button class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والفاتح" aria-pressed="false">☾</button>
   <h2>اختر مساعدك الشخصي</h2>
   <p class="muted">سيرافقك في الدروس والدردشة ويصحّح جملك. يمكنك تغييره لاحقًا من الإعدادات.</p>
   <div class="assistant-grid" id="onboard-assistants"></div>
@@ -85,12 +90,13 @@
   <header class="topbar">
     <div class="brand">
       <img src="icons/icon.svg" alt="" width="34" height="34">
-      <strong>أركان</strong>
+      <span><strong>أركان</strong><small>ARQEN</small></span>
     </div>
     <div class="top-stats" aria-label="نقاطك وسلسلة أيامك">
       <span class="pill" title="النقاط">نقاط <b id="stat-points">0</b></span>
       <span class="pill" title="أيام متتالية">سلسلة <b id="stat-streak">0</b></span>
       <span id="sync-pill" class="pill sync" title="حالة حفظ التقدّم"></span>
+      <button class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والفاتح" aria-pressed="false">☾</button>
     </div>
   </header>
 
