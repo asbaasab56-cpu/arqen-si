@@ -253,9 +253,12 @@ function setChatState(state, holdMs = 0) {
   if (holdMs) chatStateTimer = setTimeout(() => setChatState("idle"), holdMs);
 }
 function speak(text, lang) {
-  if (!P.settings.tts) return;
-  if (window.ArqenVoice && ArqenVoice.speak(text, LANGS[lang].tts))
+  if (!P.settings.tts) return false;
+  if (window.ArqenVoice && ArqenVoice.speak(text, LANGS[lang].tts)) {
     setChatState("speaking", Math.min(7000, Math.max(1800, String(text).length * 95)));
+    return true;
+  }
+  return false;
 }
 
 /* ---------- الحساب: Supabase REST أو محلي ---------- */
@@ -1117,9 +1120,9 @@ function renderChat() {
 function drawChat() {
   const log = $("#chat-log"); if (!log) return;
   log.innerHTML = P.chat.map((m, i) => m.who === "me"
-    ? `<div class="msg me">${esc(m.text)}</div>`
-    : `<div class="msg-row">${robotSVG(P.assistant)}<div class="msg bot">${esc(m.text)}
-        ${m.phrase ? `<div class="phrase" dir="ltr">${esc(m.phrase)}</div>
+    ? `<div class="msg me" dir="auto">${esc(m.text)}</div>`
+    : `<div class="msg-row">${robotSVG(P.assistant)}<div class="msg bot" dir="auto">${esc(m.text)}
+        ${m.phrase ? `<div class="phrase" dir="ltr"><bdi>${esc(m.phrase)}</bdi></div>
           <div class="pron">النطق: ${esc(m.pron || "")}</div>
           <div class="meaning">المعنى: ${esc(m.meaning || "")}</div>` : ""}
         <div class="msg-tools">
@@ -1177,18 +1180,22 @@ async function sendChat(text) {
   typing.innerHTML = `${robotSVG(P.assistant)}<div class="msg bot typing-msg">يكتب…</div>`;
   log.appendChild(typing); setChatState("thinking");
   typing.scrollIntoView({ behavior: "smooth", block: "end" });
-  let reply;
+  let reply, replied = false, speaking = false;
   try {
-    reply = await liveReply(text);
-    liveChatState = "live";
-  } catch {
-    // fallback صريح وفوري: الرد المحلي يظهر دائما، بلا صمت وبلا كذبة مصدر
-    if (liveChatState !== "live") liveChatState = "unavailable";
-    try { reply = { ...assistantReply(text), source: "local" }; }
-    catch { reply = { text: "أنا هنا معك. جرّب أن تقول: علّمني عبارة جديدة، أو اكتب عبارة بالهولندية لأصحّحها لك.", source: "local" }; }
-  } finally { typing.remove(); }
-  P.chat.push({ who: "bot", ...reply });
-  if (reply.phrase) speak(reply.phrase, P.lang); else setChatState("idle");
+    try {
+      reply = await liveReply(text);
+      liveChatState = "live";
+    } catch {
+      if (liveChatState !== "live") liveChatState = "unavailable";
+      try { reply = { ...assistantReply(text), source: "local" }; }
+      catch { reply = { text: "أنا هنا معك. جرّب أن تقول: علّمني عبارة جديدة، أو اكتب عبارة بالهولندية لأصحّحها لك.", source: "local" }; }
+    }
+    if (!replied) { replied = true; P.chat.push({ who: "bot", ...reply }); }
+    speaking = Boolean(reply.phrase && speak(reply.phrase, P.lang));
+  } finally {
+    typing.remove();
+    if (!speaking) setChatState("idle"); // الحالة ترجع «جاهز للحديث» دائما بعد الرد
+  }
   P.chat = P.chat.slice(-80);
   touchStreak(); saveProgress(); drawChat();
   const st = $("#chat-status"); if (st) st.textContent = chatStatusText();

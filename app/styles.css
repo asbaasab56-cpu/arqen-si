@@ -656,3 +656,24 @@ html[data-theme="dark"] .chat-state-label{color:#FFC79A}
   .voice-wave{height:36px}
   .mic-big{min-height:56px;padding:12px 32px}
 }
+
+/* ===== Phase 7: دردشة بلا تداخل (اختبار حي 23/12 19:02) =====
+   آخر رد كامل فوق النموذج والتنقل، وزر إرسال ظاهر دائما. */
+#view-chat{min-height:100dvh}
+.chat-log{min-height:0;padding-bottom:calc(190px + env(safe-area-inset-bottom));
+  scroll-padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+.chat-log .msg-row:last-child,.chat-log .msg:last-child{
+  scroll-margin-bottom:calc(190px + env(safe-area-inset-bottom))}
+.chat-form{position:sticky;z-index:30;
+  bottom:calc(96px + env(safe-area-inset-bottom))}
+.chat-form .send{flex:none;position:relative;z-index:31;min-height:52px}
+@media(max-width:680px){
+  .chat-log{padding-bottom:calc(250px + env(safe-area-inset-bottom));
+    scroll-padding-bottom:calc(250px + env(safe-area-inset-bottom))}
+  .chat-log .msg-row:last-child,.chat-log .msg:last-child{
+    scroll-margin-bottom:calc(250px + env(safe-area-inset-bottom))}
+  .chat-form{flex-wrap:nowrap}
+  .chat-form input{flex:1 1 auto;min-width:0}
+  .chat-form .mic-btn{flex:none;padding-inline:14px}
+  .chat-form .send{flex:none;padding-inline:20px}
+}
